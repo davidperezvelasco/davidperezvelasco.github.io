@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Comprueba que `erdeivih.github.io` sirve exactamente lo que hay en `publicado/`.
+"""Comprueba que `davidperezvelasco.github.io` sirve exactamente lo que hay en `publicado/`.
 
-Se publica en la raíz del sitio de usuario (rama `gh-pages` de `erdeivih.github.io`), no en
+Se publica en la raíz del sitio de usuario (rama `gh-pages` de `davidperezvelasco.github.io`), no en
 `/portfolio/` (esa ruta debe dar 404). Este script hace peticiones reales, compara el sha256 del
 cuerpo con el fichero desplegado y falla si la web no está actualizada.
 
@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-BASE = "https://erdeivih.github.io"
+BASE = "https://davidperezvelasco.github.io"
 PUBLICADO = Path(__file__).resolve().parent.parent.parent / "publicado"
 CABECERAS = {"User-Agent": "verificador-publicacion/1.0", "Cache-Control": "no-cache", "Pragma": "no-cache"}
 
@@ -125,4 +125,4 @@ if fallos:
     for f in fallos:
         print("  -", f)
     sys.exit(1)
-print("VERDE: la raíz de erdeivih.github.io sirve el build de publicado/ y /portfolio/ da 404")
+print("VERDE: la raíz de davidperezvelasco.github.io sirve el build de publicado/ y /portfolio/ da 404")

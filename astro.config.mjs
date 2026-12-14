@@ -6,7 +6,7 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://erdeivih.github.io",
+  site: "https://davidperezvelasco.github.io",
   // Salida 100% estática -> apta para GitHub Pages (gratis).
   output: "static",
   trailingSlash: "always",

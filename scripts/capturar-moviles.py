@@ -7,7 +7,7 @@ Uso: python scripts/capturar-moviles.py
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-BASE = "https://erdeivih.github.io/"
+BASE = "https://davidperezvelasco.github.io/"
 OUT = Path(__file__).resolve().parent.parent / "public" / "projects"
 
 # (slug, nombre, url, acción) — acción: None, ("texto", "texto del botón") o ("js", selector)

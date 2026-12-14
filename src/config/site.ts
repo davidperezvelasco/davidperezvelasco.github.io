@@ -2,7 +2,7 @@
 const jobTitle = "Ingeniero Informático · IA y datos";
 
 export const site = {
-  // Nombre real de la persona. "ErDeivih" se usa solo para lo que es de GitHub.
+  // Nombre real de la persona. "davidperezvelasco" se usa solo para lo que es de GitHub.
   name: "David Pérez Velasco",
   brand: "David",
   jobTitle,
@@ -12,11 +12,11 @@ export const site = {
   author: "David Pérez Velasco",
   lang: "es",
   locale: "es-ES",
-  url: "https://erdeivih.github.io",
+  url: "https://davidperezvelasco.github.io",
 } as const;
 
 // Perfiles / redes. El footer y el hero los usan para los enlaces.
-// "ErDeivih" es el usuario de GitHub — personal y GitHub son cosas distintas.
+// "davidperezvelasco" es el usuario de GitHub — personal y GitHub son cosas distintas.
 export type Social = {
   github: string;
   githubHandle: string;
@@ -24,8 +24,8 @@ export type Social = {
   email?: string;
 };
 export const social: Social = {
-  github: "https://github.com/ErDeivih",
-  githubHandle: "@ErDeivih",
+  github: "https://github.com/davidperezvelasco",
+  githubHandle: "@davidperezvelasco",
   linkedin: "https://www.linkedin.com/in/david-p%C3%A9rez-velasco",
   email: "mailto:davidpeve01@gmail.com",
 };

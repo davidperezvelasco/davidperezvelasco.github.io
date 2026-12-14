@@ -10,7 +10,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urljoin, urlparse
 
-BASE = "https://erdeivih.github.io"
+BASE = "https://davidperezvelasco.github.io"
 CAB = {"User-Agent": "verificador-enlaces/1.0", "Cache-Control": "no-cache"}
 
 
@@ -28,7 +28,7 @@ def paginas_sitemap():
     code, xml = pedir(BASE + "/sitemap-0.xml")
     if code != 200:
         return ["/", "/proyectos/", "/datos/", "/analisis/", "/formacion/", "/en/"]
-    rutas = re.findall(r"<loc>https://erdeivih\.github\.io([^<]*)</loc>", xml)
+    rutas = re.findall(r"<loc>https://davidperezvelasco\.github\.io([^<]*)</loc>", xml)
     return sorted(set(rutas or ["/"]))
 
 
@@ -42,7 +42,7 @@ for ruta in paginas:
         if href.startswith(("mailto:", "tel:", "javascript:")):
             continue
         absoluto = urljoin(BASE + ruta, href)
-        if urlparse(absoluto).netloc != "erdeivih.github.io":
+        if urlparse(absoluto).netloc != "davidperezvelasco.github.io":
             continue
         enlaces.setdefault(absoluto, set()).add(ruta)
 

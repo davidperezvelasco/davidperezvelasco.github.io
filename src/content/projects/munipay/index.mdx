@@ -4,7 +4,7 @@ title: MuniPay
 description: Aplicación web y Android para llevar las multas, pagos y gastos compartidos
   de un equipo deportivo.
 tagline: Consultar las cuentas del equipo sin depender de una hoja de cálculo.
-repo: https://github.com/ErDeivih/MuniPay
+repo: https://github.com/davidperezvelasco/MuniPay
 color: '#3655f5'
 status: active
 year: 2025–26
@@ -52,7 +52,7 @@ Los resúmenes se actualizan cuando cambian los datos. También se pueden export
 
 ## Descarga y puesta en marcha
 
-La [descarga está en GitHub](https://github.com/ErDeivih/MuniPay/releases/tag/v2.0.0): APK para Android y versión web, desde la misma base de código en Flutter. Ya no hay una demo en vivo con mis datos: al primer arranque, sin conexión guardada, la app muestra la pantalla «Conecta tu Firebase» y pide la configuración del proyecto **del propio usuario** (plan gratuito Spark), que valida antes de guardar en el dispositivo.
+La [descarga está en GitHub](https://github.com/davidperezvelasco/MuniPay/releases/tag/v2.0.0): APK para Android y versión web, desde la misma base de código en Flutter. Ya no hay una demo en vivo con mis datos: al primer arranque, sin conexión guardada, la app muestra la pantalla «Conecta tu Firebase» y pide la configuración del proyecto **del propio usuario** (plan gratuito Spark), que valida antes de guardar en el dispositivo.
 
 El backend se despliega con un comando (script para Windows y para Linux/macOS): reglas e índices de Firestore y Storage en el proyecto del usuario, con enlaces directos a los dos ajustes manuales de la consola. Quien crea su cuenta y su primer equipo queda como administrador por construcción (las reglas solo conceden ese papel al creador, en los 5 minutos siguientes a crear el equipo); nadie puede autoascenderse desde la app. La conexión se puede cambiar o borrar en Ajustes, y los datos quedan en el proyecto del usuario.
 

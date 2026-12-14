@@ -5,7 +5,7 @@ title: DocumentChain
 description: A final degree project on encrypted documents, version history and permissions
   with Ethereum and IPFS.
 tagline: Store encrypted documents and keep a record of versions and permissions.
-repo: https://github.com/ErDeivih/DocumentChain
+repo: https://github.com/davidperezvelasco/DocumentChain
 color: '#f0522d'
 status: complete
 year: '2026'
@@ -74,7 +74,7 @@ The project combines client-side encryption, Solidity contracts and distributed 
 
 ## Availability
 
-The academic project is complete. [The repository](https://github.com/ErDeivih/DocumentChain) contains the code and instructions to reproduce its environment.
+The academic project is complete. [The repository](https://github.com/davidperezvelasco/DocumentChain) contains the code and instructions to reproduce its environment.
 
 There is no deployed public application. It uses a development network and remains an academic prototype.
 
@@ -92,7 +92,7 @@ for details.
 All you need is **Docker Desktop** and Git. The repository starts in one command and ships with demo data:
 
 ```bash
-git clone https://github.com/ErDeivih/DocumentChain.git
+git clone https://github.com/davidperezvelasco/DocumentChain.git
 cd DocumentChain
 docker compose up --build      # or iniciar.cmd / iniciar.ps1 / iniciar.sh
 ```
@@ -104,7 +104,7 @@ It starts PostgreSQL, a local blockchain node (Anvil) with the contract deployed
 - **The chain persists** across restarts; verification checks against the chain, and startup warns if the database and the chain do not match.
 - **Checked:** start from a clean clone, 20 of 20 automated checks (`verify-demo.js`) and the full browser walkthrough: sign in, view versions, verify an authentic and a tampered document, upload and version.
 
-It is a demo for your own machine: ports only listen on `127.0.0.1`. The [README](https://github.com/ErDeivih/DocumentChain#readme) covers the two-minute walkthrough, how to stop, resume and wipe, and common problems.
+It is a demo for your own machine: ports only listen on `127.0.0.1`. The [README](https://github.com/davidperezvelasco/DocumentChain#readme) covers the two-minute walkthrough, how to stop, resume and wipe, and common problems.
 
 ## Approach and what it does not
 

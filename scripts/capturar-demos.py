@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "projects"
 META = ROOT / "src" / "data" / "capturas.json"
 
-BASE = "https://erdeivih.github.io/"
+BASE = "https://davidperezvelasco.github.io/"
 DEMOS = {
     "facylf": {
         "titulo": "Fondo Popular",
@@ -112,7 +112,7 @@ DEMOS = {
 
 def capturar(pagina, url, destino, ancho, alto, accion=None):
     pagina.set_viewport_size({"width": ancho, "height": alto})
-    destino_url = url if url.startswith("http") else "https://erdeivih.github.io/" + url
+    destino_url = url if url.startswith("http") else "https://davidperezvelasco.github.io/" + url
     pagina.goto(destino_url, wait_until="networkidle", timeout=90000)
     pagina.wait_for_timeout(1200)
     if accion:

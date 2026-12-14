@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Comprueba con curl lo que hay publicado de verdad, no el build local.
 set -euo pipefail
-BASE="https://erdeivih.github.io"
+BASE="https://davidperezvelasco.github.io"
 fallos=0
 comprobar() { # ruta, texto
   local cuerpo

@@ -2,7 +2,7 @@
 
 Porfolio personal de **David Pérez Velasco**, Ingeniero Informático (Grado en Ingeniería Informática,
 USAL, 2025) y estudiante del Máster en Ingeniería Informática en la USAL. Construido con Astro y
-salida 100 % estática; publicado en **https://erdeivih.github.io/**.
+salida 100 % estática; publicado en **https://davidperezvelasco.github.io/**.
 
 El sitio enseña software y sistemas que ha construido, con capturas reales, enlace a la demo solo si
 responde 200 y el estado honesto de cada proyecto. Tiene una sección aparte de **datos y análisis**
@@ -50,4 +50,4 @@ python scripts/copiar-cv.py           # PDF en español e inglés desde ../cv/
 ## Despliegue
 
 Se publica el contenido de `dist/` en la rama `gh-pages` del repositorio
-`ErDeivih/erdeivih.github.io`. Estado y URLs verificadas en `../PORTFOLIO.md`.
+`davidperezvelasco/davidperezvelasco.github.io`. Estado y URLs verificadas en `../PORTFOLIO.md`.

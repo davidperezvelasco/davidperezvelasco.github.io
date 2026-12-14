@@ -8,7 +8,7 @@ import script from "../../scripts/analisis-datos.py?raw";
 
 export type Idioma = "es" | "en";
 
-export const scriptUrl = "https://github.com/ErDeivih/erdeivih.github.io/blob/main/scripts/analisis-datos.py";
+export const scriptUrl = "https://github.com/davidperezvelasco/davidperezvelasco.github.io/blob/main/scripts/analisis-datos.py";
 export const comandoScript = "python scripts/analisis-datos.py";
 
 export type AnalisisTexto = {

@@ -9,7 +9,7 @@ export const dist = join(root, "dist");
 export const page = (p) => (existsSync(join(dist, p)) ? readFileSync(join(dist, p), "utf8") : "");
 export const resultados = JSON.parse(readFileSync(join(root, "src/data/analisis-resultados.json"), "utf8"));
 export const script = readFileSync(join(root, "scripts/analisis-datos.py"), "utf8");
-export const scriptUrl = "https://github.com/ErDeivih/erdeivih.github.io/blob/main/scripts/analisis-datos.py";
+export const scriptUrl = "https://github.com/davidperezvelasco/davidperezvelasco.github.io/blob/main/scripts/analisis-datos.py";
 
 export function formato(idioma) {
   const local = idioma === "es" ? "es-ES" : "en-GB";

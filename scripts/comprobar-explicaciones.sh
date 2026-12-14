@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Comprueba en la web publicada que cada ficha explica qué hizo David y qué no.
 set -euo pipefail
-BASE="https://erdeivih.github.io/proyectos"
+BASE="https://davidperezvelasco.github.io/proyectos"
 FICHAS="facylf compra-alimentacion data-school opofuente cue-digital entrenolab garmin munipay documentchain"
 fallos=0
 for slug in $FICHAS; do

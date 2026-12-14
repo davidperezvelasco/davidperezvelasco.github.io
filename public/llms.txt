@@ -6,13 +6,13 @@ Idiomas: español (por defecto) e inglés bajo /en/.
 Este archivo existe para que un agente o un LLM pueda resumir el porfolio sin raspar el HTML.
 
 ## Páginas
-- [Portada](https://erdeivih.github.io/): presentación, cuatro proyectos destacados, método de trabajo, formación y experiencia.
-- [Proyectos](https://erdeivih.github.io/proyectos/): diez proyectos con estado, stack, demo y repositorio.
-- [Proyectos de datos](https://erdeivih.github.io/datos/): fichas de datos con pregunta, fuente, proceso, hallazgo y qué falta.
-- [Análisis](https://erdeivih.github.io/analisis/): dos análisis con datos reales de Fondo Popular (cobertura del catálogo y ventaja de local), con método, intervalo, límites y el código que los calcula.
-- [Formación](https://erdeivih.github.io/formacion/): grado, máster y cursos previstos (nada se presenta como terminado si no lo está).
-- [English](https://erdeivih.github.io/en/): English version of the whole site.
-- [CV (PDF)](https://erdeivih.github.io/David-Perez-Velasco-CV.pdf)
+- [Portada](https://davidperezvelasco.github.io/): presentación, cuatro proyectos destacados, método de trabajo, formación y experiencia.
+- [Proyectos](https://davidperezvelasco.github.io/proyectos/): diez proyectos con estado, stack, demo y repositorio.
+- [Proyectos de datos](https://davidperezvelasco.github.io/datos/): fichas de datos con pregunta, fuente, proceso, hallazgo y qué falta.
+- [Análisis](https://davidperezvelasco.github.io/analisis/): dos análisis con datos reales de Fondo Popular (cobertura del catálogo y ventaja de local), con método, intervalo, límites y el código que los calcula.
+- [Formación](https://davidperezvelasco.github.io/formacion/): grado, máster y cursos previstos (nada se presenta como terminado si no lo está).
+- [English](https://davidperezvelasco.github.io/en/): English version of the whole site.
+- [CV (PDF)](https://davidperezvelasco.github.io/David-Perez-Velasco-CV.pdf)
 
 ## Proyectos
 Cada ficha dice qué hace, cómo está construido y qué falta. No hay métricas sin fuente.
@@ -30,4 +30,4 @@ También:
 - Las cifras (por ejemplo 91,1 % de precisión en Merke) están medidas y explicadas en su ficha.
 
 ## Contacto
-GitHub: https://github.com/ErDeivih — LinkedIn: https://www.linkedin.com/in/david-pérez-velasco — Email: davidpeve01@gmail.com
+GitHub: https://github.com/davidperezvelasco — LinkedIn: https://www.linkedin.com/in/david-pérez-velasco — Email: davidpeve01@gmail.com
