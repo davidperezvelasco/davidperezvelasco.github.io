@@ -4,6 +4,7 @@ export const defaultLocale: Locale = "es";
 
 export const ui = {
   es: {
+    cvUrl: "/David-Perez-Velasco-CV.pdf",
     metaTitle: "David Pérez Velasco — Ingeniero de IA y datos",
     metaDescription: "Porfolio de David Pérez Velasco, ingeniero de IA y datos: productos que llevan datos reales de la fuente a la interfaz, con resultados medidos y desplegados. Ingeniero Informático (USAL, 2025) y Máster en curso.",
     nav: { home: "Inicio", projects: "Proyectos", analysis: "Datos", about: "Sobre mí", contact: "Contacto", cv: "CV", language: "Idioma" },
@@ -143,6 +144,7 @@ export const ui = {
     },
   },
   en: {
+    cvUrl: "/David-Perez-Velasco-CV-en.pdf",
     metaTitle: "David Pérez Velasco — AI and Data Engineer",
     metaDescription: "Portfolio of David Pérez Velasco, AI and data engineer: products that take real data from the source to the interface, with measured and deployed results. Computer Engineer (USAL, 2025), Master's in progress.",
     nav: { home: "Home", projects: "Projects", analysis: "Data", about: "About", contact: "Contact", cv: "CV", language: "Language" },

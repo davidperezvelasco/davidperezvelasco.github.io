@@ -17,7 +17,7 @@ analyst) está escrita y marcada como **pendiente de visto bueno** en `../PRESEN
 
 - `/` portada; `/proyectos/` archivo; `/proyectos/<slug>/` ficha de cada proyecto.
 - `/analisis/` datos y análisis (español); `/en/...` todas las versiones inglesas.
-- `/David-Perez-Velasco-CV.pdf`: el CV, copiado desde el Escritorio con `scripts/copiar-cv.py`.
+- `/David-Perez-Velasco-CV.pdf` y `/David-Perez-Velasco-CV-en.pdf`: CV en español e inglés, copiados desde `../cv/` con `scripts/copiar-cv.py`.
 
 ## Contenido
 
@@ -44,7 +44,7 @@ python scripts/verificar-fichas.py    # imagen, capturas con alt y pie, enlaces 
 python scripts/medir.py               # 390×844 y 1280×900 (sirviendo dist/)
 python scripts/capturar-demos.py      # capturas de las demos publicadas
 python scripts/analisis-datos.py      # regenera los gráficos de /analisis/
-python scripts/copiar-cv.py           # CV desde el Escritorio
+python scripts/copiar-cv.py           # PDF en español e inglés desde ../cv/
 ```
 
 ## Despliegue

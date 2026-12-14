@@ -1,9 +1,7 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import { cursos } from "../data/formacion";
-import ProjectCard from "../components/ProjectCard.astro";
 import Capitulos from "../components/Capitulos.astro";
 import Ecosistema from "../components/Ecosistema.astro";
 import IAenTrabajo from "../components/IAenTrabajo.astro";
@@ -12,13 +10,6 @@ import { localePath, useTranslations } from "../i18n/ui";
 const locale = "es";
 const t = useTranslations(locale);
 const idioma = "es" as const;
-const projects = (await getCollection("projects", ({ data }) => data.type === "project" && (data.lang ?? "es") === locale))
-  .sort((a, b) => a.data.order - b.data.order);
-const ELEGIDOS = ["documentchain", "facylf", "compra-alimentacion"];
-const destacados = ELEGIDOS.flatMap((slug) => {
-  const p = projects.find((x) => x.id.split("/")[0] === slug);
-  return p ? [p] : [];
-});
 ---
 
 <BaseLayout>
@@ -39,7 +30,7 @@ const destacados = ELEGIDOS.flatMap((slug) => {
         <p class="mt-4 max-w-2xl text-lg font-semibold">{t.experience.lead}</p>
         <p class="mt-2 max-w-2xl text-lg text-muted">{t.experience.text}</p>
       </div>
-      <a href="/David-Perez-Velasco-CV.pdf" class="button-primary">{t.experience.cv} <span class="ml-2" aria-hidden="true">→</span></a>
+      <a href={t.cvUrl} class="button-primary">{t.experience.cv} <span class="ml-2" aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -78,7 +69,7 @@ const destacados = ELEGIDOS.flatMap((slug) => {
             </div>
           ))}
         </dl>
-        <p class="mt-8"><a href="/David-Perez-Velasco-CV.pdf" class="button-secondary">{t.about.cv}</a></p>
+        <p class="mt-8"><a href={t.cvUrl} class="button-secondary">{t.about.cv}</a></p>
         <p class="mt-4"><a href={localePath(locale, "/formacion/")} class="inline-flex min-h-11 items-center font-mono text-[11px] font-bold uppercase tracking-wide underline underline-offset-4 hover:text-primary">{t.formacion.title} →</a></p>
       </div>
     </div>

@@ -50,7 +50,7 @@ const socialImage = image === undefined ? new URL("/og.jpg", site.url) : image ?
       "@type": "Person",
       name: site.name,
       url: site.url,
-      jobTitle: "Ingeniero Informático",
+      jobTitle: site.jobTitle,
       description: desc,
       alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad de Salamanca" },
       sameAs: [social.github, social.linkedin].filter(Boolean),

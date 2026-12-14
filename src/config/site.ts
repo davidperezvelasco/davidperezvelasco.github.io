@@ -1,9 +1,12 @@
 // Metadatos y enlaces del sitio — edítalos para tu marca.
+const jobTitle = "Ingeniero Informático · IA y datos";
+
 export const site = {
   // Nombre real de la persona. "ErDeivih" se usa solo para lo que es de GitHub.
   name: "David Pérez Velasco",
   brand: "David",
-  title: "David Pérez Velasco — Ingeniero Informático",
+  jobTitle,
+  title: `David Pérez Velasco — ${jobTitle}`,
   description:
     "Porfolio de David Pérez Velasco: Ingeniero Informático por la Universidad de Salamanca (2025) y estudiante del Máster en Ingeniería Informática. Proyectos de software, sistemas y datos.",
   author: "David Pérez Velasco",

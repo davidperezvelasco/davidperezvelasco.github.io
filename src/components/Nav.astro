@@ -12,7 +12,7 @@ const navItems = [
   { label: t.experience.title, href: localized("/#experiencia") },
   { label: t.nav.about, href: localized("/#sobre-mi") },
   { label: t.nav.contact, href: localized("/#contacto") },
-  { label: t.nav.cv, href: "/David-Perez-Velasco-CV.pdf" },
+  { label: t.nav.cv, href: t.cvUrl },
 ];
 const withPrefix = (loc: string) => {
   // Ruta actual sin el prefijo de idioma, y de ahí a la ruta en el idioma pedido.

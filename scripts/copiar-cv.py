@@ -1,11 +1,10 @@
-# -*- coding: utf-8 -*-
-"""Copia el CV bueno (el del Escritorio) al sitio como /David-Perez-Velasco-CV.pdf."""
+"""Copia al sitio los PDF aprobados que se mantienen en portfolio/cv/."""
 import shutil
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-ORIGEN = Path(r"C:\Users\David\OneDrive\Escritorio\David_Pérez_Velasco_CV.pdf")
-DESTINO = ROOT / "public" / "David-Perez-Velasco-CV.pdf"
-
-shutil.copyfile(ORIGEN, DESTINO)
-print("CV copiado:", DESTINO, DESTINO.stat().st_size, "bytes")
+web = Path(__file__).resolve().parents[1]
+for idioma in ("", "-en"):
+    origen = web.parent / "cv" / f"CV{idioma}.pdf"
+    destino = web / "public" / f"David-Perez-Velasco-CV{idioma}.pdf"
+    shutil.copyfile(origen, destino)
+    print(f"{destino.name}: {destino.stat().st_size} bytes")

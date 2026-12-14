@@ -60,14 +60,6 @@ export const cursos: ItemFormacion[] = [
     coste: { es: "Curso gratuito", en: "Free course" },
   },
   {
-    nombre: { es: "Google Analytics 4", en: "Google Analytics 4" },
-    entidad: "Google Skillshop",
-    url: "https://skillshop.withgoogle.com/",
-    estado: "prevista",
-    certificado: { es: "Certificado gratuito (Skillshop)", en: "Free certificate (Skillshop)" },
-    coste: { es: "Curso y certificación gratuitos", en: "Free course and certification" },
-  },
-  {
     nombre: { es: "DP-900 · Azure Data Fundamentals", en: "DP-900 · Azure Data Fundamentals" },
     entidad: "Microsoft Learn",
     url: "https://learn.microsoft.com/es-es/credentials/certifications/azure-data-fundamentals/",

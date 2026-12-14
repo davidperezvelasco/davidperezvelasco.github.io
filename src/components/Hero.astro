@@ -5,7 +5,7 @@ import { heroExtra } from "../i18n/hero";
 
 const locale = Astro.currentLocale ?? "es";
 const idioma = locale === "en" ? "en" : "es";
-const { hero } = useTranslations(idioma);
+const { hero, cvUrl } = useTranslations(idioma);
 const extra = heroExtra[idioma];
 const palabras = hero.headline.split(" ");
 const marquee = [...extra.marquee, ...extra.marquee];
@@ -40,7 +40,7 @@ const marquee = [...extra.marquee, ...extra.marquee];
         <p class="max-w-2xl text-xl leading-snug text-muted sm:text-2xl">{hero.intro}</p>
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a href={localePath(idioma, "/proyectos/")} class="button-primary">{hero.viewProjects} <span class="ml-2" aria-hidden="true">↘</span></a>
-          <a href="/David-Perez-Velasco-CV.pdf" class="button-secondary">{hero.downloadCv}</a>
+          <a href={cvUrl} class="button-secondary">{hero.downloadCv}</a>
           <a href={social.github} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-mono text-[11px] font-bold uppercase tracking-[.08em] underline underline-offset-4 hover:text-primary">GitHub ↗</a>
         </div>
       </div>

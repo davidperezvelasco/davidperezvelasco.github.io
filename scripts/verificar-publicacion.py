@@ -27,6 +27,7 @@ PAGINAS = [
     ("/en/proyectos/", "en/proyectos/index.html"),
     ("/en/formacion/", "en/formacion/index.html"),
     ("/David-Perez-Velasco-CV.pdf", "David-Perez-Velasco-CV.pdf"),
+    ("/David-Perez-Velasco-CV-en.pdf", "David-Perez-Velasco-CV-en.pdf"),
 ]
 
 
@@ -79,7 +80,7 @@ texto_formacion = formacion_html.decode("utf-8", "replace")
 MARCHA = ["Proyectos en marcha", "Lyfta (Garmin)", "Fondo Popular (FACYLF)", "Cesta", "CUE Digital",
           "EntrenoLab", "OpoFuente", "Data School", "Datos · finanzas", "Datos · Fórmula 1", "Datos · fútbol"]
 CURSOS = ["Introduction to Data Science", "Pandas", "Intro to Machine Learning", "Intro to SQL",
-          "Google Analytics 4", "DP-900"]
+          "DP-900"]
 for texto in MARCHA:
     if texto not in texto_proyectos:
         fallos.append(f"/proyectos/ no muestra «{texto}»")

@@ -114,11 +114,11 @@ for texto in ("En desarrollo", "En preparación"):
     if texto not in proyectos_html:
         fallos.append(f"/proyectos/: falta el estado «{texto}»")
 
-# 8) formación: seis cursos y marcas de certificado/coste
+# 8) formación: cursos previstos y marcas de certificado/coste
 formacion_html = (DIST / "formacion" / "index.html").read_text(encoding="utf-8", errors="replace")
 CURSOS = [
     "Introduction to Data Science", "Pandas", "Intro to Machine Learning", "Intro to SQL",
-    "Google Analytics 4", "DP-900",
+    "DP-900",
 ]
 for curso in CURSOS:
     if curso not in formacion_html:
@@ -182,13 +182,17 @@ if 'href="/David-Perez-Velasco-CV.pdf"' not in (DIST / "index.html").read_text(e
     fallos.append("la portada no enlaza el PDF del CV")
 if 'href="/David-Perez-Velasco-CV.pdf"' not in (DIST / "404.html").read_text(encoding="utf-8", errors="replace"):
     fallos.append("la página 404 no enlaza el PDF del CV")
-cv = ROOT / "public" / "David-Perez-Velasco-CV.pdf"
-if not cv.is_file():
-    fallos.append("falta public/David-Perez-Velasco-CV.pdf")
-elif not cv.read_bytes().startswith(b"%PDF-"):
-    fallos.append("public/David-Perez-Velasco-CV.pdf no es un PDF")
-elif cv.stat().st_size < 100_000:
-    fallos.append(f"el PDF del CV parece vacío ({cv.stat().st_size} bytes)")
+for prefijo, sufijo in (("", ""), ("en/", "-en")):
+    nombre = f"David-Perez-Velasco-CV{sufijo}.pdf"
+    pagina = (DIST / prefijo / "index.html").read_text(encoding="utf-8")
+    if f'href="/{nombre}"' not in pagina:
+        fallos.append(f"/{prefijo} no enlaza {nombre}")
+    pdf = DIST / nombre
+    if not pdf.is_file() or not pdf.read_bytes().startswith(b"%PDF-"):
+        fallos.append(f"falta un PDF válido en dist/{nombre}")
+    elif pdf.read_bytes() != (ROOT / "public" / nombre).read_bytes():
+        fallos.append(f"dist/{nombre} difiere de public/{nombre}")
+
 
 if fallos:
     print(f"ROJO: {len(fallos)} problema(s)")
