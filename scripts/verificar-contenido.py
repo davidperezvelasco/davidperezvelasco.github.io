@@ -19,7 +19,7 @@ DIST = ROOT / "dist"
 
 PROYECTOS = {
     "compra-alimentacion", "cue-digital", "data-school", "documentchain",
-    "entrenolab", "facylf", "garmin", "munipay", "opofuente",
+    "entrenolab", "facylf", "garmin", "munipay", "testario",
 }
 RETIRADOS = {"panel", "impresion3d", "cdmplab", "chollos", "airport-fx"}
 FRASES = [
@@ -105,7 +105,7 @@ for ficha in fichas:
 proyectos_html = (DIST / "proyectos" / "index.html").read_text(encoding="utf-8", errors="replace")
 EN_MARCHA = [
     "Proyectos en marcha", "Lyfta (Garmin)", "Fondo Popular (FACYLF)", "Cesta", "CUE Digital",
-    "EntrenoLab", "OpoFuente", "Data School", "Datos · finanzas", "Datos · Fórmula 1", "Datos · fútbol",
+    "EntrenoLab", "Testario", "Data School", "Datos · finanzas", "Datos · Fórmula 1", "Datos · fútbol",
 ]
 for texto in EN_MARCHA:
     if texto not in proyectos_html:

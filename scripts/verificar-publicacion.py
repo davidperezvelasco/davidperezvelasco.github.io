@@ -78,7 +78,7 @@ _, formacion_html, _ = descargar("/formacion/")
 texto_proyectos = proyectos_html.decode("utf-8", "replace")
 texto_formacion = formacion_html.decode("utf-8", "replace")
 MARCHA = ["Proyectos en marcha", "Lyfta (Garmin)", "Fondo Popular (FACYLF)", "Cesta", "CUE Digital",
-          "EntrenoLab", "OpoFuente", "Data School", "Datos · finanzas", "Datos · Fórmula 1", "Datos · fútbol"]
+          "EntrenoLab", "Testario", "Data School", "Datos · finanzas", "Datos · Fórmula 1", "Datos · fútbol"]
 CURSOS = ["Introduction to Data Science", "Pandas", "Intro to Machine Learning", "Intro to SQL",
           "DP-900"]
 for texto in MARCHA:

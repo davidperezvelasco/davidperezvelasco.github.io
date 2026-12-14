@@ -9,7 +9,7 @@
   {
     "slug": "compra-alimentacion",
     "campo": "repo",
-    "url": "https://github.com/davidperezvelasco/cesta",
+    "url": "https://github.com/davidperezvelasco/merke",
     "code": 200,
     "comprobado": "2026-11-14T17:45:36Z"
   },
@@ -91,9 +91,9 @@
     "comprobado": "2026-11-14T17:45:41Z"
   },
   {
-    "slug": "opofuente",
+    "slug": "testario",
     "campo": "demo",
-    "url": "https://davidperezvelasco.github.io/opofuente-demo/",
+    "url": "https://davidperezvelasco.github.io/testario-demo/",
     "code": 200,
     "comprobado": "2026-11-14T17:45:42Z"
   }

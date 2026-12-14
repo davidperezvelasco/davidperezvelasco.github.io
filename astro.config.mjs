@@ -16,6 +16,10 @@ export default defineConfig({
     // El español vive en la raíz (/ y /proyectos/) y el inglés con prefijo (/en/).
     routing: { prefixDefaultLocale: false },
   },
+  redirects: {
+    "/proyectos/opofuente/": "/proyectos/testario/",
+    "/en/proyectos/opofuente/": "/en/proyectos/testario/",
+  },
   integrations: [mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

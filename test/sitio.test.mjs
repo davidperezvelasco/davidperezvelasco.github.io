@@ -42,6 +42,7 @@ const resolve = (from, href) => {
 
 for (const [path, text] of html) {
   const rel = relative(dist, path).replace(/\\/g, "/");
+  if (/http-equiv="refresh"/.test(text)) continue; // página de redirección generada por Astro, sin contenido
   const h1 = (text.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) problems.push(`${rel}: ${h1} etiquetas h1`);
 

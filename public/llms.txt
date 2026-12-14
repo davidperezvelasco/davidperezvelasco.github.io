@@ -17,7 +17,7 @@ Este archivo existe para que un agente o un LLM pueda resumir el porfolio sin ra
 ## Proyectos
 Cada ficha dice qué hace, cómo está construido y qué falta. No hay métricas sin fuente.
 Destacados:
-- OpoFuente (opofuente) — temario y práctica de oposiciones: 66 temas y 15.774 preguntas explicadas y enlazadas al temario; Android sin conexión.
+- Testario (testario) — temario y práctica de oposiciones: 66 temas y 15.774 preguntas explicadas y enlazadas al temario; Android sin conexión.
 - CDMPLab (cdmplab) — pizarra táctica de fútbol en uso por un club: ejercicios, biblioteca y sesiones.
 - Fondo Popular (facylf) — fútbol federado de Castilla y León y Extremadura convertido en base de datos consultable.
 - Merke (compra-alimentacion, antes Cesta) — comparador de la compra entre cadenas, con precio por unidad.

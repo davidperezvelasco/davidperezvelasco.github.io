@@ -7,7 +7,7 @@ const locale = Astro.currentLocale ?? "es";
 const idioma = locale === "en" ? "en" : "es";
 const t = useTranslations(idioma);
 const todos = await getCollection("projects", (p) => p.data.type === "project" && (p.data.lang ?? "es") === idioma);
-const slugs = ["opofuente", "cdmplab", "facylf", "compra-alimentacion"];
+const slugs = ["testario", "cdmplab", "facylf", "compra-alimentacion"];
 const destacados = slugs.map((s) => todos.find((p) => p.id.split("/")[0] === s)).filter((p) => p !== undefined);
 ---
 

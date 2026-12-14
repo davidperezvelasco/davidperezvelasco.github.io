@@ -62,17 +62,17 @@
       }
     ]
   },
-  "opofuente": {
-    "titulo": "Opofuente",
+  "testario": {
+    "titulo": "Testario",
     "fuente": "academia actual en vista horizontal",
     "capturas": [
       {
-        "archivo": "/projects/opofuente/tablet-temario.png",
+        "archivo": "/projects/testario/tablet-temario.png",
         "alt": "Temario organizado por bloques",
         "pie": "Práctica, resumen y PDF en cada tema."
       },
       {
-        "archivo": "/projects/opofuente/tablet-correccion.png",
+        "archivo": "/projects/testario/tablet-correccion.png",
         "alt": "Corrección con el apartado del PDF al lado",
         "pie": "Vista horizontal de la corrección y la lectura durante la práctica."
       }

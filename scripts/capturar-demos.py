@@ -47,12 +47,12 @@ DEMOS = {
         ],
         "movil": "01-portada",
     },
-    "opofuente": {
-        "titulo": "OpoFuente",
+    "testario": {
+        "titulo": "Testario",
         "shots": [
-            ("01-portada", BASE + "opofuente-demo/", None, "Portada de la demo con las convocatorias y la cobertura del temario."),
-            ("02-cobertura", BASE + "opofuente-demo/#/cobertura", None, "Mapa de cobertura de los 40 temas: completos y pendientes."),
-            ("03-practicas", BASE + "opofuente-demo/", "Prácticas", "Lista de prácticas con su estado de avance."),
+            ("01-portada", BASE + "testario-demo/", None, "Portada de la demo con las convocatorias y la cobertura del temario."),
+            ("02-cobertura", BASE + "testario-demo/#/cobertura", None, "Mapa de cobertura de los 40 temas: completos y pendientes."),
+            ("03-practicas", BASE + "testario-demo/", "Prácticas", "Lista de prácticas con su estado de avance."),
         ],
         "movil": "01-portada",
     },
