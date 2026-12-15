@@ -23,7 +23,7 @@ stack:
 - Docker
 - GitHub Actions
 - uv
-order: 8
+order: 7
 featured: false
 captures:
 - src: /projects/airport-fx/ensayos.png
@@ -47,7 +47,7 @@ thumb: /projects/airport-fx/thumb.png
 
 ## El problema
 
-Una oficina de cambio necesita saber cuánto efectivo de cada moneda tendrá mañana cada aeropuerto. Si la ingesta de tipos de cambio falla en silencio —un servidor que devuelve 503, una respuesta lenta, un proceso muerto a mitad de escritura—, el dato «de hoy» puede ser el de ayer sin que nadie lo note.
+Una oficina de cambio necesita saber cuánto efectivo de cada moneda tendrá mañana cada aeropuerto. Si la ingesta de tipos de cambio falla en silencio (un servidor que devuelve 503, una respuesta lenta o un proceso muerto a mitad de escritura), el dato «de hoy» puede ser el de ayer sin que nadie lo note.
 
 ## Enfoque
 
@@ -65,8 +65,8 @@ Una oficina de cambio necesita saber cuánto efectivo de cada moneda tendrá ma�
 - **Volumen creíble:** backfill vivo de 365 días (738 particiones, 2.268 filas, 3,91 MB en ~5 min, a ~3,7 peticiones/s). Matado a mitad (44 fechas hechas) y reanudado el mismo rango: estado final idéntico al de la carga sin interrumpir, 738/738 particiones y mismas huellas → **RPO 0**; el peor caso (disco perdido) se rehace en ~5 min, porque manda la re-descarga: la huella ahorra escritura, no red.
 - **Puertas:** 76 pruebas en verde más el contrato vivo contra la API real, `ruff` limpio, validación de diseño 23/23 y `pip-audit` sin vulnerabilidades.
 
-## Estado real
+## Disponibilidad y límites
 
 **Hecho y comprobable:** ingesta, salud, los tres ensayos, el backfill de un año con kill y reanudación, Docker en un comando y CI escrita (su primera corrida en GitHub la activa la publicación de la rama).
 
-**Límite honesto:** una fecha del backfill (2026-05-31) quedó `degradado` por causa determinista de la fuente —un banco publicó un tipo con 6 días de antigüedad y la política admite hasta 5— y así debe quedar hasta que la fuente corrija. La salud en fichero conserva el `ok` anterior tras un kill; la señal roja es el marcador de carga en curso.
+**Límite:** una fecha del backfill (2026-05-31) quedó `degradado` por causa determinista de la fuente (un banco publicó un tipo con 6 días de antigüedad y la política admite hasta 5) y así debe quedar hasta que la fuente corrija. La salud en fichero conserva el `ok` anterior tras un kill; la señal roja es el marcador de carga en curso.

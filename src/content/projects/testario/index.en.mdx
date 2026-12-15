@@ -23,8 +23,8 @@ stack:
 - PDF.js
 - LaTeX
 - Playwright
-order: 1
-featured: true
+order: 5
+featured: false
 captures:
 - src: /projects/testario/tablet-temario.png
   alt: Library organized by exam programme, subject and topic
@@ -47,8 +47,8 @@ Testario brings together study notes, quizzes and practical cases for Spain's TA
 
 The question bank combines exam papers, answer keys, study notes, card decks and scans. Sources are catalogued and compared by file hash and content. Answer keys are checked against the relevant papers and corrections. Ambiguous questions are flagged for review. The workflow builds the question bank and reading indexes from versioned data and records the source of each published section, figure or exercise.
 
-Evidence for disputed questions is retrieved locally from 12,066 syllabus fragments, with source provenance and version, and attached to the publication without changing the key. Measured on the cross-checked review set (36 questions with a decisive fragment; 35 confirmed wrong keys), BM25 using the question stem alone reaches recall@5 = 0.861 (95% CI 0.713–0.939); end to end, the decisive evidence is found for 31 of 98 firm disputes (32%). Deciding which option the evidence supports caught only 3 of 35 errors: the bottleneck is adjudication, not retrieval, and a tested neural cross-encoder was not adopted. See the "Verifiable evidence" tab for the detail.
+Evidence for disputed questions is retrieved locally from 12,066 syllabus fragments, with source provenance and version, and attached to the publication without changing the key. Measured on the cross-checked review set (36 questions with a decisive fragment; 35 confirmed wrong keys), BM25 using the question stem alone reaches recall@5 = 0.861 (95% CI 0.713–0.939). Across the full pipeline, the decisive evidence is found for 31 of 98 firm disputes (32%). Deciding which option the evidence supports caught only 3 of 35 errors: the bottleneck is adjudication, not retrieval, and a tested neural cross-encoder was not adopted. See the "Verifiable evidence" tab for the detail.
 
-## Scope and status
+## Scope and availability
 
 The December 8, 2026 edition contains 34 TAI topics and 32 IT support topics, with 15,774 scored questions with explanations, 100 interactive cases and 40 written cases. The [Testario source code](https://github.com/davidperezvelasco/testario) is public. The edition containing the study library is private. The [historical demo](https://davidperezvelasco.github.io/testario-demo/) shows the earlier syllabus-coverage prototype.

@@ -26,17 +26,17 @@ stack:
 - SQLite
 - PostgreSQL
 - AutoFirma
-order: 10
+order: 11
 featured: false
 captures:
 - src: /projects/cue-digital/390-hoy.png
-  alt: Pantalla de hoy del cuaderno de campo
+  alt: Field notebook daily overview screen
   caption: 'Today''s screen on mobile: what is due and the farm status.'
 - src: /projects/cue-digital/390-tierras.png
-  alt: Parcelas y tierras de la explotación
+  alt: Farm plots and crops view
   caption: The plots view at 390 px with fields and crops.
 - src: /projects/cue-digital/390-cuaderno.png
-  alt: Cuaderno de campo con los apuntes
+  alt: Field notebook entries screen
   caption: The notebook on mobile with entries and validations that block illegal
     records.
 repo: https://github.com/davidperezvelasco/CueDigital
@@ -54,7 +54,7 @@ entry and explains in plain Spanish what is missing before an inspection arrives
 
 **What I built.** The farm data model, the validations that block an incorrect entry, plot import from the CAP geographic system, invoices and the public demo with made-up data.
 
-**Decision I can point to:** The validations that block an illegal record live in the data model, not only in the form: the API rejects it too.
+**Decision I can point to:** The validations that block an illegal record live in the data model and API as well as the form.
 
 **What I did not do.** The CAP geographic data and the regulation are official; what is mine is the model, the validations and the application. The submission to the regional government (IUWS) is implemented and tested against the annex, but it has not been connected in production. Demo data is made up.
 
@@ -108,7 +108,7 @@ inspection.
 - **KPIs and metrics:** notebook completeness calculated from the data (what is missing and why), not
   typed by hand.
 
-## Real state
+## Availability and limits
 
 **Done and verifiable:** mandatory records, validations, signature with fingerprint and checked CAdES,
 plots from SIGPAC and the regional notebook, invoices and the official interface client. The public
@@ -118,6 +118,6 @@ documented. 6,116 Python tests and 1,322 JavaScript tests in the project suite.
 
 **Pending:** the import JSON is not sent to the government yet: the catalogue values, access to the
 integration environment and the domain certificate are missing. The CAdES trust chain is not checked,
-the app sends no email and the expansion into full farm management is still in development. Tests with
+the app sends no email and expanding into full farm management remains pending. Tests with
 real farmers are still needed. The repository is public (github.com/davidperezvelasco/CueDigital) and
 returns 200.

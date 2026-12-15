@@ -4,7 +4,7 @@ lang: en
 title: Merke
 description: 'A weekly grocery comparison across seven supermarkets: price per unit,
   price history and measured data quality.'
-tagline: Prototype · Compare the weekly shop across seven supermarkets by price per unit, without
+tagline: Compare the weekly shop across seven supermarkets by price per unit, without
   counting conditional offers as a discount.
 image: /projects/compra-alimentacion/buscar-leche-11dic.png
 imageAlt: Semi-skimmed milk search in Merke with price per litre and supermarket comparison
@@ -24,8 +24,8 @@ stack:
 - DuckDB
 - PostgreSQL
 - FastAPI
-order: 4
-featured: true
+order: 6
+featured: false
 captures:
 - src: /projects/compra-alimentacion/buscar-leche-11dic.png
   alt: Results for "leche semidesnatada" in Merke, with price per litre and cheapest chain
@@ -46,8 +46,8 @@ clave: Compares the weekly shop across seven chains by unit price; 91.1% matchin
 thumb: /projects/compra-alimentacion/thumb.png
 ---
 
-Merke (formerly Cesta) answers one concrete question: "this shopping list — where is it cheapest, and how much do I
-save?". Without inventing prices, without counting conditional offers as a real discount and without
+Merke (formerly Cesta) answers one concrete question: for a given shopping list, where is it cheapest and how much do I
+save? Without inventing prices, without counting conditional offers as a real discount and without
 comparing euros per kilo with euros per litre.
 
 ## What it is, what it is for and what I built
@@ -112,8 +112,8 @@ carefully.
 
 - **KPIs and metrics:** daily coverage and freshness, comparability per chain and a quality figure
   per date.
-- **Data quality and debugging:** identity by EAN, unit rules, coverage guards and a measured — not
-  estimated — matching precision.
+- **Data quality and debugging:** identity by EAN, unit rules, coverage guards and measured (not
+  estimated) matching precision.
 - **ETL:** seven sources collected, normalised into a shared contract and published into a daily
   history.
 - **Data models and Data Marts:** price history, comparable catalogue and comparison aggregates.
@@ -123,11 +123,11 @@ carefully.
   cheapest price (dearest-price base: €24.15). It counts unconfirmed equivalents and does not
   subtract conditional offers. It is a snapshot of that day, not a guaranteed saving.
 
-## Real state
+## Availability and limits
 
-**Published demo:** [cesta-demo](https://davidperezvelasco.github.io/cesta-demo/) (verified 200 on 14/11/2026). It covers the four states —normal, empty, loading and error— served by the demo itself via `?demo=vacio`, `?demo=carga` and `?demo=error`; measured at 390 px with no horizontal scroll and no covered controls (0/14, 0/5, 0/0 and 0/1).
+**Published demo:** [cesta-demo](https://davidperezvelasco.github.io/cesta-demo/) (verified 200 on 14/11/2026). It covers normal, empty, loading and error states served by the demo itself via `?demo=vacio`, `?demo=carga` and `?demo=error`; measured at 390 px with no horizontal scroll and no covered controls (0/14, 0/5, 0/0 and 0/1).
 
-**Done and verifiable:** functional end to end, checked on 2026-11-10 against the production app and
+**Done and verifiable:** checked on 2026-11-10 against the production app and
 the day's real catalogue (enter, list, compare, suggestions and CSV export), with the automated flow
 passing 11 of 11 steps and the daily pass published. 1,502 Python tests, 269 web component tests and
 404 JavaScript logic tests are green.

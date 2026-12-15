@@ -23,18 +23,18 @@ stack:
 - Supabase
 - PostgreSQL
 - RLS
-order: 9
+order: 12
 featured: false
 image: /projects/entrenolab/02-plantilla.png
 captures:
 - src: /projects/entrenolab/390-inicio.png
-  alt: Inicio de EntrenoLab con el club de ejemplo
+  alt: EntrenoLab home screen with the sample club
   caption: The demo home on mobile with the sample club and summary.
 - src: /projects/entrenolab/390-plantilla.png
-  alt: Plantilla del club con minutos y partidos
+  alt: Club squad view with minutes and matches
   caption: The squad at 390 px with minutes, matches and each player's status.
 - src: /projects/entrenolab/390-sesiones.png
-  alt: Sesiones de entrenamiento del club
+  alt: Club training sessions view
   caption: Sessions on mobile with the exercise catalogue and the open session.
 imageAlt: EntrenoLab sample club squad with the players and their details
 thumb: /projects/entrenolab/thumb.png
@@ -69,8 +69,7 @@ notebook, and none of it can be checked from the pitch.
 - **Sports management:** squad, matches with minutes, goals and cards, and fines with their types.
 - **Session preparation:** an exercise catalogue, a full-page exercise builder and a saved session
   with that exercise.
-- **Plans and limits:** free 1 club and 1 team, pro 3 and 5, club 10 and 20, enforced on the server
-  rather than only in the interface.
+- **Plans and limits:** free 1 club and 1 team, pro 3 and 5, club 10 and 20, enforced on the server.
 
 ## Data and data model
 
@@ -92,12 +91,12 @@ notebook, and none of it can be checked from the pitch.
 - **Quality and verification:** server-side RLS and RPCs, plan limits checked outside the interface
   and 1,746 unit tests.
 
-## Real state
+## Availability and limits
 
-**Done and verifiable:** a public demo that works end to end, with sign-up and login, plans, a sample
+**Done and verifiable:** a public demo with sign-up and login, plans, a sample
 club, squad, matches with minutes, fines, catalogue, exercise builder and saved session. The full
 flow passed 10 of 10 checks in a real browser at 390 px; 9 of 9 checks against the real Supabase
-backend, including isolation between users; 1,746 unit tests and 7 of 7 end-to-end responsive
+backend, including isolation between users; 1,746 unit tests and 7 of 7 E2E responsive
 management tests.
 
 **Pending:** it is not a production SaaS: there is no real payment gateway (plans are simulated) and
