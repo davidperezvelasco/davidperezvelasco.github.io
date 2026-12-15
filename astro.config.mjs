@@ -19,8 +19,19 @@ export default defineConfig({
   redirects: {
     "/proyectos/opofuente/": "/proyectos/testario/",
     "/en/proyectos/opofuente/": "/en/proyectos/testario/",
+    "/proyectos/entrenolab/": "/proyectos/trainlab/",
+    "/en/proyectos/entrenolab/": "/en/proyectos/trainlab/",
   },
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) => {
+        const ruta = new URL(page).pathname;
+        const ocultas = ["/privado/", "/proyectos/airport-fx/", "/proyectos/agentlab/", "/proyectos/pulso/", "/proyectos/cue-digital/", "/proyectos/garmin/", "/proyectos/opofuente/", "/proyectos/entrenolab/"];
+        return !ocultas.some((r) => ruta === r || ruta.startsWith(r) || ruta === `/en${r}`);
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
     build: { assetsInlineLimit: 0 },

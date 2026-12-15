@@ -7,30 +7,26 @@ Este archivo resume el sitio para lectura automática sin procesar el HTML.
 
 ## Páginas
 - [Inicio](https://davidperezvelasco.github.io/): presentación, habilidades técnicas (Lenguajes, Tecnologías, Herramientas, Conocimientos), experiencia, formación, resumen de proyectos y contacto.
-- [Proyectos](https://davidperezvelasco.github.io/proyectos/): listado de proyectos ordenados por afinidad con desarrollo, datos e IA, con fichas técnicas individuales.
+- [Proyectos](https://davidperezvelasco.github.io/proyectos/): listado de proyectos ordenados de los más completos a los que tienen más piezas pendientes, con fichas técnicas individuales.
 - [Fichas de datos](https://davidperezvelasco.github.io/datos/): tres análisis con datos reales (Red Eléctrica, Fórmula 1 y fútbol federado de Castilla y León).
 - [Análisis](https://davidperezvelasco.github.io/analisis/): análisis reproducibles en Python sobre Fondo Popular (cobertura y ventaja de local).
-- [Formación](https://davidperezvelasco.github.io/formacion/): titulación universitaria y formación complementaria.
+- [Formación](https://davidperezvelasco.github.io/formacion/): titulación universitaria y cursos complementarios.
 - [English](https://davidperezvelasco.github.io/en/): versión en inglés de todo el sitio.
 - [CV ES (PDF)](https://davidperezvelasco.github.io/David-Perez-Velasco-CV.pdf)
 - [CV EN (PDF)](https://davidperezvelasco.github.io/David-Perez-Velasco-CV-en.pdf)
 
 ## Proyectos con ficha
-- Radar IA (radar-ia): búsqueda sobre 8.303 repositorios para agentes de IA con evaluación de embeddings ONNX frente a BM25.
-- Pulso (pulso): plataforma local de datos abiertos de Salamanca y España con DuckDB, dbt, Dagster, FastAPI y MLflow.
-- AgentLab (agentlab): banco de tareas en sandbox con pruebas ocultas e intervalos de confianza para comparar agentes de IA.
-- Fondo Popular (facylf): base de datos canónica de fútbol federado de Castilla y León con demo web pública.
+- Fondo Popular (facylf): base de datos y web de consulta del fútbol y el fútbol sala federado de Castilla y León, con demo pública.
+- Radar IA (radar-ia): catálogo de repositorios de GitHub con buscador por significado y resumen diario; incluye el catálogo Inforepositorios y su búsqueda local.
+- CDMPLab (cdmplab): pizarra táctica de fútbol en Angular y Supabase usada por el CDM Pizarrales.
 - Testario (testario): aplicación Android sin conexión para oposiciones de informática con 66 temas y 15.774 preguntas explicadas.
 - Merke (compra-alimentacion): comparador de precios por unidad entre siete supermercados (91,1 % de precisión de emparejamiento).
-- airport-fx (airport-fx): ingesta diaria idempotente de tipos de cambio en Parquet con ensayos de fallo y Docker.
-- CDMPLab (cdmplab): pizarra táctica de fútbol en Angular y Supabase usada por el CDM Pizarrales.
 - DocumentChain (documentchain): TFG sobre documentos cifrados en IPFS y registro de versiones y permisos en Ethereum.
 - Data School (data-school): portal de estudio de datos e IA con 459 fichas y conjuntos de datos descargables.
-- CUE Digital (cue-digital): cuaderno de campo agrícola con validaciones normativas y firma con AutoFirma.
-- EntrenoLab (entrenolab): gestión de club de fútbol base con Supabase y permisos RLS por entrenador.
+- TrainLab (trainlab): gestión de un club de fútbol base con Supabase y permisos RLS por entrenador.
 - MuniPay (munipay): app web y Android en Flutter para cuentas de un equipo sobre el Firebase del usuario.
-- Lyfta (garmin): app de entrenamiento de fuerza conectada a reloj Garmin mediante Connect IQ.
 - Salamanca abierta (salamanca-abierta): explorador 3D en navegador construido a partir de datos de OpenStreetMap.
+- Plataforma DevOps (plataforma-devops): plataforma interna con una aplicación de tareas desplegada con Docker Compose y Kubernetes, observabilidad, GitOps, políticas de admisión y Terraform.
 
 ## Contacto
 GitHub: https://github.com/davidperezvelasco · LinkedIn: https://www.linkedin.com/in/david-pérez-velasco · Correo: davidpeve01@gmail.com

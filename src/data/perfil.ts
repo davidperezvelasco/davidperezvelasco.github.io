@@ -126,32 +126,15 @@ export const education = [
   },
 ] as const;
 
-/** Orden de proyectos por relevancia para un puesto de desarrollo, datos o IA. */
-export const projectRelevanceOrder: string[] = [
-  "radar-ia",
-  "pulso",
-  "agentlab",
-  "facylf",
-  "testario",
-  "compra-alimentacion",
-  "airport-fx",
-  "cdmplab",
-  "documentchain",
-  "data-school",
-  "cue-digital",
-  "entrenolab",
-  "munipay",
-  "garmin",
-  "salamanca-abierta",
-  "plataforma-devops",
-];
-
-/** Proyectos mostrados en el resumen de la portada (los seis más representativos). */
+/**
+ * Proyectos mostrados en el resumen de la portada.
+ * El orden efectivo sale del campo `orden` de cada ficha (1 = más completo), no de esta lista.
+ */
 export const homeProjectSlugs: string[] = [
-  "radar-ia",
-  "pulso",
-  "agentlab",
   "facylf",
+  "radar-ia",
+  "cdmplab",
   "testario",
   "compra-alimentacion",
+  "documentchain",
 ];

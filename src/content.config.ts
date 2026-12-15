@@ -35,6 +35,12 @@ const projects = defineCollection({
       captures: z
         .array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() }))
         .default([]),
+      // `oculto: true` retira la ficha de listados, rutas, sitemap y resúmenes.
+      // Reversible: ponerlo en false (o quitar la línea) la vuelve a publicar.
+      oculto: z.boolean().default(false),
+      // Orden explícito de los proyectos visibles (1 = más completo; empate: más reciente).
+      // El criterio está resumido en src/content.config.ts y en el informe de ajustes.
+      orden: z.number().default(999),
       order: z.number().default(0),
       featured: z.boolean().default(false),
 

@@ -2,13 +2,17 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectDetail from "../../components/ProjectDetail.astro";
-import { projectRelevanceOrder } from "../../data/perfil";
 import { useTranslations } from "../../i18n/ui";
 
 export async function getStaticPaths() {
   const all = await getCollection("projects");
   return all
-    .filter((entry) => entry.data.type === "project" && (entry.data.lang ?? "es") === "es")
+    .filter(
+      (entry) =>
+        entry.data.type === "project" &&
+        !entry.data.oculto &&
+        (entry.data.lang ?? "es") === "es",
+    )
     .map((entry) => ({ params: { slug: entry.id.split("/")[0] } }));
 }
 
@@ -41,17 +45,14 @@ if (project) {
   }
 }
 
-const rank = (s: string) => {
-  const idx = projectRelevanceOrder.indexOf(s);
-  return idx === -1 ? 999 : idx;
-};
-
 const siblings = all
-  .filter((entry) => entry.data.type === "project" && (entry.data.lang ?? "es") === locale)
-  .sort((a, b) => {
-    const diff = rank(a.id.split("/")[0]) - rank(b.id.split("/")[0]);
-    return diff !== 0 ? diff : a.data.order - b.data.order;
-  });
+  .filter(
+    (entry) =>
+      entry.data.type === "project" &&
+      !entry.data.oculto &&
+      (entry.data.lang ?? "es") === locale,
+  )
+  .sort((a, b) => a.data.orden - b.data.orden || (b.data.year ?? "").localeCompare(a.data.year ?? ""));
 const siblingIndex = siblings.findIndex((entry) => entry.id.split("/")[0] === slug);
 const nextProject = siblingIndex >= 0 ? siblings[(siblingIndex + 1) % siblings.length] : undefined;
 const next = nextProject

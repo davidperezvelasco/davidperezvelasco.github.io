@@ -17,37 +17,43 @@
       "/en/datos/data-school-03/",
       "/en/formacion/",
       "/en/proyectos/",
-      "/en/proyectos/airport-fx/",
       "/en/proyectos/cdmplab/",
       "/en/proyectos/compra-alimentacion/",
-      "/en/proyectos/cue-digital/",
       "/en/proyectos/data-school/",
       "/en/proyectos/documentchain/",
       "/en/proyectos/entrenolab/",
       "/en/proyectos/facylf/",
-      "/en/proyectos/garmin/",
       "/en/proyectos/munipay/",
+      "/en/proyectos/opofuente/",
+      "/en/proyectos/plataforma-devops/",
+      "/en/proyectos/radar-ia/",
+      "/en/proyectos/salamanca-abierta/",
       "/en/proyectos/testario/",
+      "/en/proyectos/trainlab/",
       "/formacion/",
+      "/privado/certificaciones/",
       "/proyectos/",
-      "/proyectos/airport-fx/",
       "/proyectos/cdmplab/",
       "/proyectos/compra-alimentacion/",
-      "/proyectos/cue-digital/",
       "/proyectos/data-school/",
       "/proyectos/documentchain/",
       "/proyectos/entrenolab/",
       "/proyectos/facylf/",
-      "/proyectos/garmin/",
       "/proyectos/munipay/",
-      "/proyectos/testario/"
+      "/proyectos/opofuente/",
+      "/proyectos/plataforma-devops/",
+      "/proyectos/radar-ia/",
+      "/proyectos/salamanca-abierta/",
+      "/proyectos/testario/",
+      "/proyectos/trainlab/"
     ],
     "retiradasDeclaradas": []
   },
   "paridad": {
     "comentario": "Toda ruta ES tiene su pareja EN y viceversa, salvo excepciones con motivo.",
     "excepciones": [
-      { "ruta": "/404.html", "motivo": "Astro genera una sola página 404 sin prefijo de idioma" }
+      { "ruta": "/404.html", "motivo": "Astro genera una sola página 404 sin prefijo de idioma" },
+      { "ruta": "/privado/certificaciones/", "motivo": "Página privada no listada (noindex), fuera de sitemap y navegación; solo en español" }
     ]
   },
   "peso": {

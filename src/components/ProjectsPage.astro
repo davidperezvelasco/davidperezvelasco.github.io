@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import { projectRelevanceOrder } from "../data/perfil";
 import { localePath, useTranslations, type Locale } from "../i18n/ui";
 
 interface Props {
@@ -9,20 +8,15 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 
-const rank = (slug: string) => {
-  const idx = projectRelevanceOrder.indexOf(slug);
-  return idx === -1 ? 999 : idx;
-};
-
 const projects = (
   await getCollection(
     "projects",
-    ({ data }) => data.type === "project" && (data.lang ?? "es") === locale,
+    ({ data }) =>
+      data.type === "project" &&
+      !data.oculto &&
+      (data.lang ?? "es") === locale,
   )
-).sort((a, b) => {
-  const diff = rank(a.id.split("/")[0]) - rank(b.id.split("/")[0]);
-  return diff !== 0 ? diff : a.data.order - b.data.order;
-});
+).sort((a, b) => a.data.orden - b.data.orden || (b.data.year ?? "").localeCompare(a.data.year ?? ""));
 ---
 
 <section class="container-page py-12 sm:py-16">

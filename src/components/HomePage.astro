@@ -19,11 +19,15 @@ const t = useTranslations(locale);
 
 const allProjects = await getCollection(
   "projects",
-  ({ data }) => data.type === "project" && (data.lang ?? "es") === locale,
+  ({ data }) =>
+    data.type === "project" &&
+    !data.oculto &&
+    (data.lang ?? "es") === locale,
 );
 const selectedProjects = homeProjectSlugs
   .map((slug) => allProjects.find((entry) => entry.id.split("/")[0] === slug))
-  .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+  .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
+  .sort((a, b) => a.data.orden - b.data.orden);
 ---
 
 <section id="sobre-mi" class="container-page pt-12 pb-12 sm:pt-16 sm:pb-16">
