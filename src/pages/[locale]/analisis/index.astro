@@ -4,39 +4,48 @@ import { analisis } from "../../../data/analisis";
 import AnalisisLista from "../../../components/AnalisisLista.astro";
 import ProyectosDatos from "../../../components/ProyectosDatos.astro";
 import { useTranslations } from "../../../i18n/ui";
-export function getStaticPaths() { return [{ params: { locale: "en" } }]; }
-const locale = Astro.currentLocale ?? "en";
+
+export function getStaticPaths() {
+  return [{ params: { locale: "en" } }];
+}
+
+const locale = "en";
 const t = useTranslations(locale);
-const idioma = locale === "en" ? "en" : "es";
+const idioma = "en" as const;
 ---
 
 <BaseLayout title={t.analysis.title} description={t.analysis.intro}>
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: t.analysis.title,
-    itemListElement: analisis.map((a, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: a[idioma].titulo,
-      url: new URL(`${locale === "en" ? "/en" : ""}/analisis/#${a.slug}`, "https://davidperezvelasco.github.io").toString(),
-    })),
-  })} />
-  <section class="mx-auto max-w-[88rem] px-5 py-12 sm:px-8 sm:py-16">
-    <header class="max-w-3xl">
-      <h1 class="editorial-title">{t.analysis.title}<span class="text-primary">.</span></h1>
-      <p class="mt-6 text-xl leading-snug text-muted">{t.analysis.intro}</p>
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: t.analysis.title,
+      itemListElement: analisis.map((a, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: a[idioma].titulo,
+        url: new URL(`/en/analisis/#${a.slug}`, "https://davidperezvelasco.github.io").toString(),
+      })),
+    })}
+  />
+  <section class="container-page py-12 sm:py-16">
+    <header class="max-w-2xl">
+      <h1 class="page-title">{t.analysis.title}</h1>
+      <p class="mt-3 text-base leading-relaxed text-muted sm:text-lg">{t.analysis.intro}</p>
     </header>
-    <AnalisisLista locale={locale} />
 
+    <AnalisisLista locale={locale} />
     <ProyectosDatos locale={locale} />
 
-    <section class="mt-12 border border-foreground bg-surface p-6 sm:p-8">
-      <h2 class="text-2xl font-black tracking-[-.03em]">{t.datos.fichas}</h2>
-      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{t.datos.intro}</p>
-      <a href="/en/datos/" class="button-secondary mt-5">{t.datos.abrir} →</a>
+    <section class="mt-12 rounded-lg border border-border bg-surface/60 p-6">
+      <h2 class="font-display text-lg font-bold text-foreground">{t.datos.fichas}</h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{t.datos.intro}</p>
+      <a href="/en/datos/" class="button-secondary mt-4 text-sm">{t.datos.abrir} →</a>
     </section>
 
-    <p class="mt-14"><a href="/en/" class="button-secondary">{t.analysis.back}</a></p>
+    <p class="mt-12">
+      <a href="/en/" class="button-secondary">{t.analysis.back}</a>
+    </p>
   </section>
 </BaseLayout>

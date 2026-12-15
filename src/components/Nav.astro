@@ -6,52 +6,165 @@ const locale = Astro.currentLocale ?? "es";
 const t = useTranslations(locale);
 const { pathname } = Astro.url;
 const localized = (href: string) => localePath(locale, href);
+
 const navItems = [
+  { label: t.nav.skills, href: localized("/#habilidades") },
+  { label: t.nav.experience, href: localized("/#experiencia") },
+  { label: t.nav.education, href: localized("/formacion/") },
   { label: t.nav.projects, href: localized("/proyectos/") },
-  { label: t.datos.title, href: localized("/datos/") },
-  { label: t.experience.title, href: localized("/#experiencia") },
-  { label: t.nav.about, href: localized("/#sobre-mi") },
+  { label: t.nav.data, href: localized("/datos/") },
   { label: t.nav.contact, href: localized("/#contacto") },
   { label: t.nav.cv, href: t.cvUrl },
 ];
+
+const isCurrent = (href: string) => {
+  if (href.includes("#") || href.endsWith(".pdf")) return false;
+  return pathname === href || (href !== "/" && href !== "/en/" && pathname.startsWith(href));
+};
+
 const withPrefix = (loc: string) => {
-  // Ruta actual sin el prefijo de idioma, y de ahí a la ruta en el idioma pedido.
   const sinPrefijo = pathname.replace(/^\/(es|en)(?=\/|$)/, "") || "/";
-  // La 404 no existe en el otro idioma: el selector vuelve a la portada.
   const destino = sinPrefijo.replace(/\/404\/?$/, "/") || "/";
   return localePath(loc, destino);
 };
 ---
 
-<header class="sticky top-0 z-40 border-b border-foreground bg-background/95 backdrop-blur">
-  <nav class="mx-auto flex max-w-[88rem] items-center justify-between gap-4 px-5 py-4 sm:px-8" aria-label="Principal">
-    <a href={localized("/")} class="nav-brand font-display text-lg tracking-[-.05em]"><span class="hidden sm:inline">{site.name}</span><span class="sm:hidden">{site.brand}</span><span class="text-primary">/</span></a>
-    <div class="flex items-center gap-2 sm:gap-7">
-      <ul class="hidden items-center gap-7 md:flex">
-        {navItems.map(item => <li><a class="kicker underline-offset-4 hover:underline" href={item.href}>{item.label}</a></li>)}
+<header class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+  <nav class="container-page flex items-center justify-between gap-3 py-2" aria-label={locale === "es" ? "Navegación principal" : "Main navigation"}>
+    <a
+      href={localized("/")}
+      class="inline-flex min-h-11 items-center font-display text-base font-bold tracking-[-0.02em] text-foreground transition-colors hover:text-primary"
+    >
+      <span class="hidden sm:inline">{site.brand}</span>
+      <span class="sm:hidden">{site.shortBrand}</span>
+    </a>
+
+    <div class="flex items-center gap-1 sm:gap-5">
+      <ul class="hidden items-center gap-5 md:flex">
+        {navItems.map((item) => (
+          <li>
+            <a
+              class="nav-link"
+              href={item.href}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
-      <details class="relative md:hidden">
-        <summary class="kicker cursor-pointer py-2">{locale === "es" ? "Menú" : "Menu"}</summary>
-        <ul class="absolute right-0 top-full mt-3 min-w-56 border border-foreground bg-background p-4 shadow-lg">
-          {navItems.map(item => <li><a class="block py-3 text-sm" href={item.href}>{item.label}</a></li>)}
-        </ul>
-      </details>
-      <div class="flex items-center gap-1 font-mono text-[11px] font-bold" aria-label={t.nav.language}>
-        <a href={withPrefix("es")} data-lang-switch="es" class:list={["lang-link px-1", locale === "es" ? "text-primary" : "text-muted"]}>ES</a>
-        <span aria-hidden="true">/</span>
-        <a href={withPrefix("en")} data-lang-switch="en" class:list={["lang-link px-1", locale === "en" ? "text-primary" : "text-muted"]}>EN</a>
+
+      <div class="flex items-center gap-1">
+        <button
+          type="button"
+          data-theme-toggle
+          aria-label={t.nav.themeToggle}
+          title={t.nav.themeToggle}
+          class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-foreground"
+        >
+          <svg data-icon-sun class="hidden h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg data-icon-moon class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <div class="flex items-center font-mono text-xs" role="group" aria-label={t.nav.language}>
+          <a
+            href={withPrefix("es")}
+            data-lang-switch="es"
+            aria-current={locale === "es" ? "true" : undefined}
+            class:list={[
+              "inline-flex h-11 min-w-9 items-center justify-center rounded-md px-1.5 transition-colors hover:bg-surface",
+              locale === "es" ? "font-bold text-primary" : "text-muted hover:text-foreground",
+            ]}
+          >
+            ES
+          </a>
+          <span class="text-faint" aria-hidden="true">/</span>
+          <a
+            href={withPrefix("en")}
+            data-lang-switch="en"
+            aria-current={locale === "en" ? "true" : undefined}
+            class:list={[
+              "inline-flex h-11 min-w-9 items-center justify-center rounded-md px-1.5 transition-colors hover:bg-surface",
+              locale === "en" ? "font-bold text-primary" : "text-muted hover:text-foreground",
+            ]}
+          >
+            EN
+          </a>
+        </div>
+
+        <details class="relative md:hidden" data-mobile-menu>
+          <summary class="inline-flex h-11 cursor-pointer list-none items-center rounded-md px-2.5 text-sm font-medium text-foreground hover:bg-surface">
+            {t.nav.menu}
+          </summary>
+          <ul class="absolute right-0 top-full mt-2 min-w-48 rounded-lg border border-border bg-elevated p-2 shadow-md">
+            {navItems.map((item) => (
+              <li>
+                <a
+                  class="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-foreground hover:bg-surface"
+                  href={item.href}
+                  aria-current={isCurrent(item.href) ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </div>
   </nav>
 </header>
 
 <script>
-  document.addEventListener("click", event => {
-    const anchor = event.target instanceof Element ? event.target.closest("a") : null;
-    anchor?.closest("details")?.removeAttribute("open");
-    const link = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-lang-switch]") : null;
-    if (link) {
-      try { localStorage.setItem("lang", link.dataset.langSwitch || ""); } catch {}
+  const btn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const sun = btn?.querySelector<SVGElement>("[data-icon-sun]");
+  const moon = btn?.querySelector<SVGElement>("[data-icon-moon]");
+
+  function currentTheme(): "light" | "dark" {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "light" || attr === "dark") return attr;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function syncIcons() {
+    const dark = currentTheme() === "dark";
+    sun?.classList.toggle("hidden", !dark);
+    moon?.classList.toggle("hidden", dark);
+  }
+
+  syncIcons();
+
+  btn?.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+    syncIcons();
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+    if (target.closest("a")) {
+      document.querySelector<HTMLDetailsElement>("[data-mobile-menu]")?.removeAttribute("open");
+    }
+    const langLink = target.closest<HTMLElement>("[data-lang-switch]");
+    if (langLink) {
+      try {
+        localStorage.setItem("lang", langLink.dataset.langSwitch || "");
+      } catch {}
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      document.querySelector<HTMLDetailsElement>("[data-mobile-menu]")?.removeAttribute("open");
     }
   });
 </script>

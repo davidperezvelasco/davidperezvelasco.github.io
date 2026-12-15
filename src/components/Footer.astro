@@ -1,27 +1,40 @@
 ---
 import { site, social } from "../config/site";
 import { useTranslations } from "../i18n/ui";
+
 const locale = Astro.currentLocale ?? "es";
 const t = useTranslations(locale);
 ---
 
-<footer id="contacto" class="mt-24 border-t border-border bg-surface text-foreground">
-  <div class="mx-auto max-w-[88rem] px-5 py-14 sm:px-8 sm:py-20">
-    <p class="kicker text-tertiary">{t.footer.kicker}</p>
-    <div class="mt-5 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+<footer id="contacto" class="mt-20 border-t border-border bg-surface/60">
+  <div class="container-page py-12 sm:py-16">
+    <div class="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-start">
       <div>
-        <h2 class="section-title max-w-[11ch]">{t.footer.title}</h2>
-        <p class="mt-5 max-w-xl text-lg text-muted">{t.footer.text}</p>
+        <h2 class="section-heading">{t.footer.title}</h2>
+        <p class="mt-3 max-w-lg text-sm leading-relaxed text-muted sm:text-base">{t.footer.text}</p>
       </div>
-      <div class="flex flex-wrap gap-3">
-        {social.email && <a href={social.email} class="button-secondary !border-border-strong !text-foreground">Email ↗</a>}
-        {social.linkedin && <a href={social.linkedin} target="_blank" rel="noopener" class="button-secondary !border-border-strong !text-foreground">LinkedIn ↗</a>}
-        <a href={t.cvUrl} class="button-secondary !border-border-strong !text-foreground">CV</a>
+
+      <div class="flex flex-col gap-3 md:items-end">
+        <a href={social.email} class="text-link inline-flex min-h-11 items-center font-mono text-sm font-semibold">
+          {social.emailAddress}
+        </a>
+        <div class="flex flex-wrap gap-2.5">
+          <a href={social.github} target="_blank" rel="noopener" class="button-secondary text-sm">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a href={social.linkedin} target="_blank" rel="noopener" class="button-secondary text-sm">
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+          <a href={t.cvUrl} class="button-primary text-sm">
+            {locale === "es" ? "CV (PDF)" : "CV (PDF)"}
+          </a>
+        </div>
       </div>
     </div>
-    <div class="mt-16 flex flex-wrap justify-between gap-4 border-t border-border pt-5 font-mono text-[10px] uppercase tracking-wider text-faint">
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-xs text-faint">
       <p>© {new Date().getFullYear()} {site.name}</p>
-      <p>{t.footer.madeWith}</p>
-          </div>
+      <p>{t.footer.location}</p>
+    </div>
   </div>
 </footer>

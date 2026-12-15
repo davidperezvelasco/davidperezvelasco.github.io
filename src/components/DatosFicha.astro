@@ -14,25 +14,32 @@ const idioma = locale === "en" ? "en" : "es";
 const L = datosLabels[idioma];
 ---
 
-<dl class="datos-ficha mt-8 grid border-y border-foreground sm:grid-cols-3">
-  <div class="border-b border-foreground py-3 sm:border-b-0 sm:border-r sm:pr-5">
-    <dt class="kicker text-muted">{L.fuente}</dt>
-    <dd class="mt-1 font-bold">{source ?? "—"}</dd>
+<dl class="datos-ficha mt-8 grid gap-6 border-y border-border py-5 sm:grid-cols-3">
+  <div>
+    <dt class="text-xs font-medium text-faint">{L.fuente}</dt>
+    <dd class="mt-1 text-sm font-semibold text-foreground">{source ?? "—"}</dd>
   </div>
-  <div class="border-b border-foreground py-3 sm:border-b-0 sm:border-r sm:px-5">
-    <dt class="kicker text-muted">{L.datos}</dt>
-    <dd class="mt-1 font-bold">
+  <div>
+    <dt class="text-xs font-medium text-faint">{L.datos}</dt>
+    <dd class="mt-1 text-sm font-semibold text-foreground">
       <span class={`datos-tipo datos-tipo-${tipo}`}>{tipo === "reales" ? L.reales : L.sinteticos}</span>
-      {(n || fecha) && <span class="block text-sm font-normal text-muted">{[n, fecha].filter(Boolean).join(" · ")}</span>}
+      {(n || fecha) && (
+        <span class="mt-0.5 block text-xs font-normal text-muted">
+          {[n, fecha].filter(Boolean).join(" · ")}
+        </span>
+      )}
     </dd>
   </div>
-  <div class="py-3 sm:pl-5">
-    <dt class="kicker text-muted">{L.herramientas}</dt>
-    <dd class="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] font-bold uppercase tracking-wide">
-      {stack?.length ? stack.map((item) => <span>{item}</span>) : "—"}
+  <div>
+    <dt class="text-xs font-medium text-faint">{L.herramientas}</dt>
+    <dd class="mt-1.5 flex flex-wrap gap-1.5">
+      {stack?.length ? stack.map((item) => <span class="tag-pill">{item}</span>) : "—"}
     </dd>
   </div>
 </dl>
+
 {tipo === "sinteticos" && (
-  <p class="datos-aviso mt-4 border-l-4 border-primary bg-surface p-4 text-sm font-semibold">{L.avisoSintetico}</p>
+  <p class="datos-aviso mt-4 rounded-r-lg border-l-3 border-primary bg-surface px-4 py-3 text-sm font-medium text-foreground">
+    {L.avisoSintetico}
+  </p>
 )}

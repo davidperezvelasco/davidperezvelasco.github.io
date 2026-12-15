@@ -3,7 +3,7 @@ type: project
 title: Merke
 description: 'Comparador de la compra semanal entre siete supermercados: precio por
   unidad, histórico de precios y calidad del dato medida.'
-tagline: Prototipo · Comparar la compra de la semana entre siete supermercados con precio por unidad
+tagline: Comparar la compra de la semana entre siete supermercados con precio por unidad
   y sin contar ofertas condicionadas como descuento.
 image: /projects/compra-alimentacion/buscar-leche-11dic.png
 imageAlt: Búsqueda de leche semidesnatada en Merke con precio por litro y comparación entre supermercados
@@ -23,8 +23,8 @@ stack:
 - DuckDB
 - PostgreSQL
 - FastAPI
-order: 4
-featured: true
+order: 6
+featured: false
 captures:
 - src: /projects/compra-alimentacion/buscar-leche-11dic.png
   alt: Resultados de buscar «leche semidesnatada» en Merke, con precio por litro y cadena más barata
@@ -123,11 +123,11 @@ catálogo público y trabajar con él con criterio.
   y el más barato (base de máximos: 24,15 €). Cuenta equivalentes sin confirmar y no resta ofertas
   condicionadas. Es una foto de ese día, no un ahorro garantizado.
 
-## Estado real
+## Disponibilidad y límites
 
-**Demo publicada:** [cesta-demo](https://davidperezvelasco.github.io/cesta-demo/) (verificada 200 el 14/11/2026). Cubre los cuatro estados —normal, vacío, carga y error— servidos por la propia demo con `?demo=vacio`, `?demo=carga` y `?demo=error`; medidos a 390 px sin scroll horizontal y sin controles tapados (0/14, 0/5, 0/0 y 0/1).
+**Demo publicada:** [cesta-demo](https://davidperezvelasco.github.io/cesta-demo/) (verificada 200 el 14/11/2026). Cubre los estados normal, vacío, carga y error servidos por la propia demo con `?demo=vacio`, `?demo=carga` y `?demo=error`; medidos a 390 px sin scroll horizontal y sin controles tapados (0/14, 0/5, 0/0 y 0/1).
 
-**Hecho y comprobable:** funcional de punta a punta, comprobado el 10/11/2026 contra la app de
+**Hecho y comprobable:** comprobado el 10/11/2026 contra la app de
 producción y el catálogo real del día (entrar, lista, comparativa, sugerencias y exportar CSV), con
 el recorrido automatizado en 11 de 11 pasos y la pasada diaria publicada. 1.502 pruebas de Python,
 269 de componentes web y 404 de lógica JavaScript en verde.

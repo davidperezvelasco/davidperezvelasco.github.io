@@ -46,8 +46,8 @@ export const proyectosDatos: ProyectoDatos[] = [
   },
   {
     slug: "compra-alimentacion",
-    es: { titulo: "Cesta", linea: "Comparador de la compra semanal entre supermercados con precio por unidad y calidad del dato medida." },
-    en: { titulo: "Cesta", linea: "Weekly grocery comparison across supermarkets with unit price and measured data quality." },
+    es: { titulo: "Merke", linea: "Comparador de la compra semanal entre supermercados con precio por unidad y calidad del dato medida." },
+    en: { titulo: "Merke", linea: "Weekly grocery comparison across supermarkets with unit price and measured data quality." },
   },
   {
     slug: "data-school",

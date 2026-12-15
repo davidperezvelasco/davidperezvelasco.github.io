@@ -25,17 +25,17 @@ stack:
 - FastAPI
 - SQLite
 - Connect IQ
-order: 11
+order: 14
 featured: false
 captures:
 - src: /projects/garmin/390-sesion.png
-  alt: Sesión de fuerza con los pesos por serie
+  alt: Strength session with per-set weights
   caption: 'The session on mobile: sets, reps and the weight sent to the watch.'
 - src: /projects/garmin/390-editor.png
-  alt: Editor del plan de entrenamiento
+  alt: Training plan editor
   caption: The plan editor at 390 px with the week structure.
 - src: /projects/garmin/390-progreso.png
-  alt: Progreso de fuerza por ejercicio
+  alt: Strength progress by exercise
   caption: 'Progress on mobile: weight evolution per exercise.'
 repo: https://github.com/davidperezvelasco/garmin-athletics
 thumb: /projects/garmin/thumb.png
@@ -97,7 +97,7 @@ lost in a generic log and there is no convenient way to correct the real weight.
 - **Documented product decisions:** one URL and one origin, one backend per account, the plan over the
   last mark and privacy first.
 
-## Real state
+## Availability and limits
 
 **Done and verifiable:** working since 2026-11-09, with per-set weight planning, sending to Garmin,
 training, saving the session with the correct weights, correcting it afterwards, history, activities,
@@ -106,5 +106,6 @@ with a versioned report.
 
 **Pending:** the physical test with the Forerunner 255 on the wrist (sending is tested in validation
 mode), enabling HTTPS on the private network to install the app on Android and measuring the rep
-detector with real sets. There is no public demo and no public repository: the deployment is a
+detector with real sets. There is no public demo, though the repository is public
+(github.com/davidperezvelasco/garmin-athletics); the deployment is a
 private home server and is shown live.
