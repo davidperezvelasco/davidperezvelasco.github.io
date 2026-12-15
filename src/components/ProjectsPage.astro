@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { projectRelevanceOrder, upcomingProject } from "../data/perfil";
+import { projectRelevanceOrder } from "../data/perfil";
 import { localePath, useTranslations, type Locale } from "../i18n/ui";
 
 interface Props {
@@ -96,24 +96,6 @@ const projects = (
         </li>
       );
     })}
-
-    <li id={upcomingProject.slug} class="py-5 text-muted">
-      <div class="grid gap-2 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-8">
-        <div class="min-w-0">
-          <h2 class="font-display text-base font-semibold text-muted">
-            {upcomingProject.title[locale]}
-          </h2>
-          <p class="mt-1 max-w-2xl text-sm leading-relaxed text-faint">
-            {upcomingProject.summary[locale]}
-          </p>
-          <ul class="mt-2 flex flex-wrap gap-1.5">
-            {upcomingProject.stack.map((tech) => (
-              <li class="tag-pill">{tech}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </li>
   </ol>
 
   <nav class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted" aria-label={locale === "es" ? "Otras secciones" : "Other sections"}>

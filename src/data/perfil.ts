@@ -143,6 +143,7 @@ export const projectRelevanceOrder: string[] = [
   "munipay",
   "garmin",
   "salamanca-abierta",
+  "plataforma-devops",
 ];
 
 /** Proyectos mostrados en el resumen de la portada (los seis más representativos). */
@@ -154,14 +155,3 @@ export const homeProjectSlugs: string[] = [
   "testario",
   "compra-alimentacion",
 ];
-
-/** Entrada discreta al final del listado para la ficha futura de Plataforma DevOps. */
-export const upcomingProject = {
-  slug: "plataforma-devops",
-  title: { es: "Plataforma DevOps", en: "DevOps Platform" },
-  summary: {
-    es: "Automatización de despliegues, contenedores y observabilidad. La ficha técnica se añadirá más adelante.",
-    en: "Deployment automation, containers and observability. The project page will be added later.",
-  },
-  stack: ["Docker", "CI/CD", "Linux"],
-} as const;

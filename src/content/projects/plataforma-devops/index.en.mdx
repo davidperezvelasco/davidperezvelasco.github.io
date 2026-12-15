@@ -1,0 +1,58 @@
+---
+type: project
+lang: en
+title: DevOps Platform
+description: An internal platform with a task app (API, worker, web and Postgres) that goes through Compose, Kubernetes with Helm, GitOps with Argo CD, Kyverno policies, observability and Terraform.
+tagline: A reproducible base to deploy my other projects, with evidence for every piece.
+image: /projects/plataforma-devops/grafana-1280.png
+imageAlt: Grafana dashboard with healthy targets, HTTP requests and tasks created and completed
+thumb: /projects/plataforma-devops/thumb.png
+color: '#2f5d62'
+status: active
+year: '2026'
+role: 'Personal project: infrastructure and automation'
+highlight: 'An availability alert went to firing when the API was shut down in a kind cluster, and cleared when it was restored.'
+tags:
+- DevOps
+- Kubernetes
+- observability
+stack:
+- Docker
+- Kubernetes
+- Helm
+- Argo CD
+- Kyverno
+- Terraform
+order: 30
+featured: false
+captures:
+- src: /projects/plataforma-devops/grafana-1280.png
+  alt: Grafana dashboard with real data from the application
+  caption: Grafana with healthy targets, HTTP requests and tasks created and completed.
+- src: /projects/plataforma-devops/argo-cd-1280.png
+  alt: Argo CD with the taller-gitops-demo application in sync
+  caption: Argo CD syncs from a local git repository and leaves the application Synced and Healthy.
+- src: /projects/plataforma-devops/tempo-1280.png
+  alt: Trace of the POST /api/tareas request in Grafana Tempo
+  caption: The trace is found from the trace_id that appears in the Loki logs.
+---
+
+It is built so that every piece it claims comes with its command and its output. A task app (Python API, worker, nginx web panel and Postgres) goes through Compose locally, a kind cluster with ingress-nginx and Helm, Argo CD, Kyverno, Terraform and CI. Radar IA, Pulso and Salamanca abierta are meant to run as workloads on top of it.
+
+## What has been checked
+
+- **Kyverno with CEL.** The policies were migrated to `ValidatingPolicy`. In the cluster, a pod with no resource limits, one using `:latest` and an initContainer without resources are denied; a correct pod passes.
+- **A real SLO alert.** Scaling the API to zero replicas turned the Prometheus `ApiCaida` alert to `firing` after a minute, and restoring it left the alert list empty.
+- **Linked logs and traces.** The API writes `trace_id` in every log line. From Loki the trace opens in Tempo, and back to the logs.
+- **Retention.** Read from the live configuration: 7 days in Prometheus, Loki and Tempo. On a temporary Loki instance, a 48-hour-old log went from 2 entries to 0 in 40 seconds.
+- **Persistence.** The Loki and Tempo containers were recreated and the earlier log and trace were still there.
+- **GitOps.** Argo CD synced a local git repository and the application ended up `Synced` and `Healthy`.
+- **Terraform 1.9.8.** Clean `fmt`, `validate` in 3 environments, tests 3/3 and 1/1, and a `plan` of 2 resources to add, not applied.
+
+## A bug that showed up in testing
+
+In kind the web pod started as `1/1` but went into CrashLoop: nginx resolved the Compose name `api`, and the Kubernetes Service is named differently. An alias Service fixed it, and the `/api/readyz` proxy, which returned 404, was fixed too.
+
+## Availability and limits
+
+Working and tested locally, unpublished. The GitHub publish and promote steps (no GHCR, cosign or OIDC), `terraform apply`, real cert-manager certificates and accelerated Tempo retention were not run. Radar IA and Pulso do not emit Prometheus-format metrics, so their rules are defined but not operational. `act` cannot start the test job on this machine because of a Docker Desktop socket permission.

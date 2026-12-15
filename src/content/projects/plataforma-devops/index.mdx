@@ -1,0 +1,57 @@
+---
+type: project
+title: Plataforma DevOps
+description: Plataforma interna con una aplicación de tareas (API, worker, web y Postgres) que recorre Compose, Kubernetes con Helm, GitOps con Argo CD, políticas con Kyverno, observabilidad y Terraform.
+tagline: Una base reproducible para desplegar mis demás proyectos, con la prueba de cada pieza.
+image: /projects/plataforma-devops/grafana-1280.png
+imageAlt: Panel de Grafana con objetivos activos, peticiones HTTP y tareas creadas y completadas
+thumb: /projects/plataforma-devops/thumb.png
+color: '#2f5d62'
+status: active
+year: '2026'
+role: 'Proyecto personal de infraestructura y automatización'
+highlight: 'Una alerta de disponibilidad pasó a firing al apagar la API en un clúster kind y se resolvió al restaurarla.'
+tags:
+- DevOps
+- Kubernetes
+- observabilidad
+stack:
+- Docker
+- Kubernetes
+- Helm
+- Argo CD
+- Kyverno
+- Terraform
+order: 30
+featured: false
+captures:
+- src: /projects/plataforma-devops/grafana-1280.png
+  alt: Panel de Grafana con datos reales de la aplicación
+  caption: Grafana con objetivos activos, peticiones HTTP y tareas creadas y completadas.
+- src: /projects/plataforma-devops/argo-cd-1280.png
+  alt: Argo CD con la aplicación taller-gitops-demo sincronizada
+  caption: Argo CD sincroniza desde un repositorio git local y deja la aplicación en Synced y Healthy.
+- src: /projects/plataforma-devops/tempo-1280.png
+  alt: Traza de la petición POST /api/tareas en Grafana Tempo
+  caption: La traza se encuentra a partir del trace_id que aparece en los logs de Loki.
+---
+
+Es una plataforma pensada para que cada pieza que se afirma tenga su comando y su salida. Una aplicación de tareas (API en Python, worker, panel web con nginx y Postgres) recorre Compose en local, un clúster kind con ingress-nginx y Helm, Argo CD, Kyverno, Terraform y CI. Radar IA, Pulso y Salamanca abierta están pensados como cargas de trabajo sobre esta base.
+
+## Qué se ha comprobado
+
+- **Kyverno con CEL.** Las políticas se migraron a `ValidatingPolicy`. En el clúster, un pod sin límites de recursos, uno con `:latest` y un initContainer sin recursos se deniegan; un pod correcto pasa.
+- **SLO con alerta real.** Al escalar la API a cero réplicas, la alerta `ApiCaida` de Prometheus pasó a `firing` pasado un minuto, y al restaurarla la lista de alertas quedó vacía.
+- **Logs y trazas enlazados.** La API escribe `trace_id` en cada log. Desde Loki se abre la traza en Tempo y de vuelta a los logs.
+- **Retención.** Leída de la configuración en vivo: 7 días en Prometheus, Loki y Tempo. En una instancia temporal de Loki, un log de hace 48 h pasó de 2 entradas a 0 en 40 segundos.
+- **Persistencia.** Se recrearon los contenedores de Loki y Tempo y se recuperaron el log y la traza anteriores.
+- **GitOps.** Argo CD sincronizó un repositorio git local y la aplicación quedó en `Synced` y `Healthy`.
+- **Terraform 1.9.8.** `fmt` limpio, `validate` en 3 entornos, pruebas 3/3 y 1/1, y un `plan` de 2 recursos a crear sin aplicar.
+
+## Un fallo que apareció al probar
+
+En kind la web arrancaba como `1/1` pero entraba en CrashLoop: nginx resolvía el nombre `api` de Compose y el Service de Kubernetes se llama distinto. Se añadió un Service alias, y también se corrigió el proxy de `/api/readyz`, que devolvía 404.
+
+## Disponibilidad y límites
+
+Funciona y está probado en local, sin publicar. No se han ejecutado la publicación y la promoción en GitHub (sin GHCR, cosign ni OIDC), el `terraform apply`, los certificados reales de cert-manager ni la retención acelerada de Tempo. Radar IA y Pulso no emiten métricas en formato Prometheus, así que sus reglas están definidas pero no operativas. `act` no arranca el job de pruebas en este equipo por un permiso del socket de Docker Desktop.
