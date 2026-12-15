@@ -275,6 +275,7 @@ if (!existsSync(dist)) {
   for (const f of paginas()) {
     const rel = relative(dist, f).split(sep).join("/");
     const texto = readFileSync(f, "utf8");
+    if (/<meta[^>]+http-equiv="refresh"/i.test(texto)) continue; // página de redirección
     for (const m of texto.matchAll(/<img\b[^>]*>/g)) {
       if (!/\salt=/.test(m[0])) { fallos.push(`${rel}: imagen sin alt`); break; }
     }
