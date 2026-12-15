@@ -2,10 +2,13 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { cursos } from "../../data/formacion";
 import { education } from "../../data/perfil";
+import { certificacionesPublicas } from "../../data/certifications";
 import { useTranslations } from "../../i18n/ui";
 
 const locale = "es" as const;
 const t = useTranslations(locale);
+const cursosVisibles = cursos.filter((item) => !item.oculto);
+const certificaciones = certificacionesPublicas();
 ---
 
 <BaseLayout title={t.formacion.title} description={t.formacion.intro}>
@@ -33,11 +36,28 @@ const t = useTranslations(locale);
       </p>
     </section>
 
+    {certificaciones.length > 0 && (
+      <section class="mt-14" aria-labelledby="certificaciones">
+        <h2 id="certificaciones" class="section-heading">{t.formacion.certificaciones}</h2>
+        <ul class="mt-5 divide-y divide-border border-y border-border">
+          {certificaciones.map((item) => (
+            <li class="py-4">
+              <p class="font-display text-base font-bold text-foreground">{item.title}</p>
+              <p class="mt-0.5 text-sm text-muted">{item.issuer} · {item.date}</p>
+              <a href={item.verification} target="_blank" rel="noopener" class="text-link mt-2 inline-flex min-h-11 items-center text-sm">
+                {t.formacion.verificacion} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     <section class="mt-14" aria-labelledby="cursos">
       <h2 id="cursos" class="section-heading">{t.formacion.cursos}</h2>
       <p class="mt-2 max-w-2xl text-sm text-muted">{t.formacion.cursosIntro}</p>
       <ul class="mt-5 divide-y divide-border border-y border-border">
-        {cursos.map((item) => (
+        {cursosVisibles.map((item) => (
           <li class="py-4">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
               <div>
@@ -54,10 +74,6 @@ const t = useTranslations(locale);
               </div>
               <p class="text-xs font-medium text-faint">{item.coste[locale]}</p>
             </div>
-            <p class="mt-2 text-xs text-muted">
-              <strong class="font-semibold text-foreground">{t.formacion.certificadoLabel}:</strong>{" "}
-              {item.certificado[locale]}
-            </p>
           </li>
         ))}
       </ul>

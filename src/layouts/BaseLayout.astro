@@ -9,9 +9,10 @@ interface Props {
   title?: string;
   description?: string;
   image?: string | null;
+  noindex?: boolean;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, noindex = false } = Astro.props;
 const locale = Astro.currentLocale ?? "es";
 const t = useTranslations(locale);
 const fullTitle = title ? `${title} · ${site.name}` : t.metaTitle;
@@ -32,6 +33,7 @@ const socialImage =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para agentes (llms.txt)" />

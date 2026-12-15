@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /privado/
 Sitemap: https://davidperezvelasco.github.io/sitemap-index.xml
 # Resumen legible por agentes: https://davidperezvelasco.github.io/llms.txt

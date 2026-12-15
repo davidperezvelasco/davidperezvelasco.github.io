@@ -6,6 +6,7 @@ const locale = Astro.currentLocale ?? "es";
 const t = useTranslations(locale);
 const { pathname } = Astro.url;
 const localized = (href: string) => localePath(locale, href);
+const esRutaPrivada = pathname.startsWith("/privado/");
 
 const navItems = [
   { label: t.nav.skills, href: localized("/#habilidades") },
@@ -71,31 +72,33 @@ const withPrefix = (loc: string) => {
           </svg>
         </button>
 
-        <div class="flex items-center font-mono text-xs" role="group" aria-label={t.nav.language}>
-          <a
-            href={withPrefix("es")}
-            data-lang-switch="es"
-            aria-current={locale === "es" ? "true" : undefined}
-            class:list={[
-              "inline-flex h-11 min-w-9 items-center justify-center rounded-md px-1.5 transition-colors hover:bg-surface",
-              locale === "es" ? "font-bold text-primary" : "text-muted hover:text-foreground",
-            ]}
-          >
-            ES
-          </a>
-          <span class="text-faint" aria-hidden="true">/</span>
-          <a
-            href={withPrefix("en")}
-            data-lang-switch="en"
-            aria-current={locale === "en" ? "true" : undefined}
-            class:list={[
-              "inline-flex h-11 min-w-9 items-center justify-center rounded-md px-1.5 transition-colors hover:bg-surface",
-              locale === "en" ? "font-bold text-primary" : "text-muted hover:text-foreground",
-            ]}
-          >
-            EN
-          </a>
-        </div>
+        {!esRutaPrivada && (
+          <div class="flex items-center font-mono text-xs" role="group" aria-label={t.nav.language}>
+            <a
+              href={withPrefix("es")}
+              data-lang-switch="es"
+              aria-current={locale === "es" ? "true" : undefined}
+              class:list={[
+                "inline-flex h-11 min-w-9 items-center justify-center rounded-md px-1.5 transition-colors hover:bg-surface",
+                locale === "es" ? "font-bold text-primary" : "text-muted hover:text-foreground",
+              ]}
+            >
+              ES
+            </a>
+            <span class="text-faint" aria-hidden="true">/</span>
+            <a
+              href={withPrefix("en")}
+              data-lang-switch="en"
+              aria-current={locale === "en" ? "true" : undefined}
+              class:list={[
+                "inline-flex h-11 min-w-9 items-center justify-center rounded-md px-1.5 transition-colors hover:bg-surface",
+                locale === "en" ? "font-bold text-primary" : "text-muted hover:text-foreground",
+              ]}
+            >
+              EN
+            </a>
+          </div>
+        )}
 
         <details class="relative md:hidden" data-mobile-menu>
           <summary class="inline-flex h-11 cursor-pointer list-none items-center rounded-md px-2.5 text-sm font-medium text-foreground hover:bg-surface">

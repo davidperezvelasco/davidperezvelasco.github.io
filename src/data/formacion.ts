@@ -1,5 +1,6 @@
 // Formación académica y cursos. Enlaces comprobados con petición real antes de publicar.
-// «Certificado» distingue lo que es gratis de lo que no, sin prometer nada que no exista.
+// `certificado` se conserva como dato oculto: la web pública no muestra acreditaciones.
+// La ruta de certificaciones vive en src/data/certifications.ts y en /privado/certificaciones/.
 export type ItemFormacion = {
   nombre: { es: string; en: string };
   entidad: string;
@@ -7,6 +8,7 @@ export type ItemFormacion = {
   estado: "en-curso" | "prevista" | "terminado";
   certificado: { es: string; en: string };
   coste: { es: string; en: string };
+  oculto?: boolean;
 };
 
 export const academica: ItemFormacion[] = [
@@ -66,5 +68,6 @@ export const cursos: ItemFormacion[] = [
     estado: "prevista",
     certificado: { es: "Badge de Microsoft Learn gratuito; el examen de certificación no", en: "Free Microsoft Learn badge; the certification exam is not" },
     coste: { es: "Curso y badge gratis · examen de pago", en: "Free course and badge · paid exam" },
+    oculto: true,
   },
 ];
