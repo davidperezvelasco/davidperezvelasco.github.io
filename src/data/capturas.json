@@ -143,17 +143,17 @@
   },
   "munipay": {
     "titulo": "MuniPay",
-    "fuente": "demo publicada, 390×844",
+    "fuente": "app autoalojada, capturas reales",
     "capturas": [
       {
-        "archivo": "/projects/munipay/390-acceso.png",
-        "alt": "Pantalla de acceso de MuniPay",
-        "pie": "La pantalla de acceso de MuniPay a 390 px."
+        "archivo": "/projects/munipay/login-390.png",
+        "alt": "Pantalla de acceso de MuniPay en 390 px",
+        "pie": "El acceso a MuniPay en móvil, con correo y contraseña."
       },
       {
-        "archivo": "/projects/munipay/390-acceso-abajo.png",
-        "alt": "Acceso de MuniPay, parte inferior",
-        "pie": "La misma pantalla de acceso desplazada, con el aviso de privacidad."
+        "archivo": "/projects/munipay/inicio-1280.png",
+        "alt": "Resumen de finanzas del equipo Atlético Demo",
+        "pie": "La pantalla de inicio con el resumen del equipo."
       }
     ]
   },

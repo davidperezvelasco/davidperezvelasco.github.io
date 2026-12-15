@@ -96,11 +96,11 @@ add("Fútbol: modalidades suman el total", u.modalidades.sala.partidos + u.modal
 // Móvil 390 px: la rejilla de la ficha no impone mínimo a la columna de contenido.
 const fichaEs = readFileSync(join(root, "src/pages/datos/[slug].astro"), "utf8");
 const fichaEn = readFileSync(join(root, "src/pages/[locale]/datos/[slug].astro"), "utf8");
-add("fichas: rejilla ES con minmax(0,…)", fichaEs.includes("minmax(0,47rem)") && fichaEs.includes("minmax(0,1fr)"));
-add("fichas: rejilla EN con minmax(0,…)", fichaEn.includes("minmax(0,47rem)") && fichaEn.includes("minmax(0,1fr)"));
+add("fichas: rejilla ES con minmax(0,…)", fichaEs.includes("minmax(0,42rem)") && fichaEs.includes("minmax(0,1fr)"));
+add("fichas: rejilla EN con minmax(0,…)", fichaEn.includes("minmax(0,42rem)") && fichaEn.includes("minmax(0,1fr)"));
 
 // Listas: tres fichas, sin duplicar.
-const cuenta = (h) => (h.match(/<article class="block border/g) || []).length;
+const cuenta = (h) => (h.match(/<article class="flex flex-col rounded-lg border/g) || []).length;
 add("EN lista: tres fichas, sin duplicar", cuenta(page("en/datos/index.html")) === 3);
 add("ES lista: tres fichas, sin duplicar", cuenta(page("datos/index.html")) === 3);
 add("ES lista: muestra datos reales y n", texto(page("datos/index.html")).includes(`Reales · ${formato("es").num(u.partidos)} partidos`));

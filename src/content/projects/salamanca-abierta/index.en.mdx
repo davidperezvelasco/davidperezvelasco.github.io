@@ -3,16 +3,17 @@ type: project
 orden: 10
 lang: en
 title: Salamanca abierta
-description: An open-city explorer in the browser with the real Salamanca, built from OpenStreetMap data and modelled procedurally in 3D.
-tagline: Walk, drive and complete missions through a city made from its real streets and buildings.
-image: /projects/salamanca-abierta/plaza-mayor-1280.png
-imageAlt: The Plaza Mayor of Salamanca in 3D with a car in the foreground
+description: A browser exploration game set in the real Salamanca, built from OpenStreetMap data and modelled procedurally in 3D.
+tagline: Walk, drive and complete missions around Salamanca without installing anything or creating an account.
+demo: https://davidperezvelasco.github.io/salamanca-abierta-demo/
+image: /projects/salamanca-abierta/plaza-mayor-1280.webp
+imageAlt: The Plaza Mayor of Salamanca in 3D with a car in the foreground and the objective, time and speed HUD
 thumb: /projects/salamanca-abierta/thumb.png
 color: '#8a5a2b'
 status: active
 year: '2026'
 role: 'Personal project: 3D graphics, geographic data and performance'
-highlight: '10,424 real buildings and 25,560 street segments; 223 tests and 60 FPS on a GTX 1660 SUPER.'
+highlight: '10,418 real buildings and 25,560 streets, eleven landmarks modelled in code and five missions; 60 FPS on a GTX 1660 SUPER.'
 tags:
 - 3D
 - geographic data
@@ -24,46 +25,61 @@ stack:
 - Vite
 - Playwright
 captures:
-- src: /projects/salamanca-abierta/plaza-mayor-1280.png
-  alt: 'Procedurally modelled Plaza Mayor of Salamanca with arches and balconies and the objective, time and speed HUD'
+- src: /projects/salamanca-abierta/plaza-mayor-1280.webp
+  alt: 'Procedurally modelled Plaza Mayor of Salamanca with arches and balconies, a blue car and the time and speed HUD'
   caption: 'The Plaza Mayor, with arches and balconies generated from data and rules.'
 - src: /projects/salamanca-abierta/menu-1280.webp
-  alt: 'Salamanca abierta main menu with Explore Salamanca, Choose a mission and Settings, plus the OpenStreetMap ODbL attribution'
-  caption: 'The main menu shows the OpenStreetMap ODbL attribution before the city loads.'
-- src: /projects/salamanca-abierta/calle-1280.webp
-  alt: 'Narrow old-town street in Salamanca with extruded buildings and a parked car in the 3D view'
-  caption: 'Rúa Mayor, between the Plaza Mayor and the Casa de las Conchas, with buildings generated from real OpenStreetMap footprints.'
-- src: /projects/salamanca-abierta/coche-1280.webp
-  alt: 'Blue car driving along Calle Consuelo at 51 km/h with traffic and street furniture'
-  caption: 'Driving along Calle Consuelo: the physics engine loads the first time you get into the car.'
-- src: /projects/salamanca-abierta/mapa-2d-1280.png
-  alt: '2D map with real buildings, streets and points of interest'
-  caption: 'The 2D map works offline and marks the monuments.'
-- src: /projects/salamanca-abierta/movil-juego-390.webp
-  alt: 'Game view on a 390 px mobile screen with touch controls, joystick and car, map and pause buttons'
+  alt: 'Salamanca abierta start screen with controls, the 1.2 MB initial data notice and the Play, Choose a mission and Settings buttons'
+  caption: 'The start screen explains the controls and what is downloaded on launch before entering the game.'
+- src: /projects/salamanca-abierta/casa-conchas-1280.webp
+  alt: 'Casa de las Conchas modelled in 3D with its decorated facade, a street beside it and the church tower in the background'
+  caption: 'Casa de las Conchas, with its window and stone facades generated in code.'
+- src: /projects/salamanca-abierta/palacio-monterrey-1280.webp
+  alt: 'Palacio de Monterrey modelled in 3D with its towers and spires, surrounded by city buildings'
+  caption: 'Palacio de Monterrey, one of the new landmarks modelled in code.'
+- src: /projects/salamanca-abierta/puente-romano-1280.webp
+  alt: 'Roman Bridge over the Tormes river with pillars and blue water on both sides and the old town in the background'
+  caption: 'The Roman Bridge and the Tormes river; the camera and car follow the slope of the bridge deck.'
+- src: /projects/salamanca-abierta/mision-1280.webp
+  alt: 'Active mission in the Plaza Mayor with the Objective 36 m ahead notice, a vertical beacon at the stop and the blue car in the foreground'
+  caption: 'A running mission: the HUD gives distance and direction to the objective and the beacon marks the stop.'
+- src: /projects/salamanca-abierta/mapa-1280.webp
+  alt: '2D map of Salamanca in the game with buildings, streets and landmark markers such as the Plaza Mayor, Casa de las Conchas and Roman Bridge'
+  caption: 'The 2D map with real buildings and streets, points of interest and the list of landmarks.'
+- src: /projects/salamanca-abierta/movil-390.webp
+  alt: 'Game view on a 390 px mobile screen with the touch pad and car or on-foot, map and pause buttons'
   caption: 'The mobile game view with touch controls and no overlaps in the HUD.'
 ---
 
-Salamanca abierta is a browser app that rebuilds the city from real OpenStreetMap data: 10,424 buildings and 25,560 street segments turned into a 3D map. You can walk, drive, watch traffic and pedestrians, visit eight monuments and complete three missions without installing anything or creating an account. It all runs in the browser, with no server and no telemetry.
+Salamanca abierta is a browser exploration game set in the real city of Salamanca: 10,418 buildings and 25,560 streets taken from OpenStreetMap (ODbL) and turned into 3D, plus eleven landmarks modelled in code, including the Plaza Mayor, the cathedrals, Casa de las Conchas, the Roman Bridge, Palacio de Monterrey, Torre del Clavero and Casa Lis. You can walk or drive, follow five guided missions, open a 2D map, watch the day and night cycle and play with touch controls. It needs no server and no account.
 
-## Technical decisions
+## How to play
 
-- **Real data:** streets, buildings and heights from OpenStreetMap, with the ODbL attribution visible in the app.
-- **Traffic and pedestrians run on the street graph**, with A* routing that respects one-way streets.
-- **Lazy physics:** the Rapier engine only loads the first time you drive.
-- **Procedural audio** with WebAudio, no sound files, and validated local saves.
-- **Performance:** cells, frustum culling and levels of detail. It went from 4 to about 20 FPS in low-quality software rendering.
+The public demo is at [davidperezvelasco.github.io/salamanca-abierta-demo](https://davidperezvelasco.github.io/salamanca-abierta-demo/). Open it in Chrome, Edge, Firefox or Safari with WebGL and press Play. It loads about 1.1 MB of map data upfront and fills in the rest of the city while you play.
+
+On foot, move with W, A, S and D, drag the mouse to look around and hold Shift to run. Press E to get in or out of the car, drive with W, A, S and D and brake with Space. M opens the map; Escape opens pause and settings. On touch screens a pad and buttons appear to switch between car and on foot, open the map and pause.
+
+## What has been improved
+
+- **Windowed facades:** a procedural stone, window and joint texture covers the walls of all 10,418 buildings; roofs keep their tile colour.
+- **Tormes river and Roman Bridge:** a procedural water surface follows the riverbed under the bridge, with a narrow channel of about 140 m and camera and car heights adapted to the bridge deck.
+- **Three new landmarks:** Palacio de Monterrey, Torre del Clavero and Casa Lis, modelled in code with towers, spires and an iron-and-glass gallery.
+- **Two new missions:** "Ruta de las fachadas" and "Paseo de la ribera", five in total, with an objective guide in the HUD and a 3D beacon at the active stop.
+- **Progressive loading:** startup requests 52 tiles around the start point (1.1 MB) and loads the remaining 1,520 in the background without duplicating buildings or streets. On-foot collision uses a 32 m spatial grid.
+- **New start screen:** explains what the game is, the controls, the data notice and the WebGL requirement, with the ODbL attribution visible.
 
 ## Measured
 
 | Environment | FPS |
 |---|---|
 | GTX 1660 SUPER | 60 |
-| Software rendering (SwiftShader), 1280×800 | 20–21 |
-| Mobile emulation 390×844 (SwiftShader) | 38–39 |
+| Software rendering (SwiftShader), low quality, 1280×800 | 19 |
+| Mobile emulation 390×844 (SwiftShader), low quality | 35 |
 
-Plus: 223 tests, clean typecheck, an E2E test with touch controls and no automated accessibility violations in the menus.
+Plus: 240 unit and integration tests pass (1 skipped because of Rapier on Node), clean `typecheck`, an E2E test on desktop and touch mobile (7 buttons, car, map, pause, mission and save), 0 console errors, 0 automated accessibility violations and 0 errors when checking the static demo. The initial load is 52 tiles and 1.1 MB; once background loading finishes, 1,520 tiles, 10,418 buildings and 25,560 streets are present.
 
-## Availability and limits
+## Limits and availability
 
-Playable and tested locally, unpublished. It has not been measured on integrated graphics or a physical phone: software rendering is a stand-in. Contrast over the canvas still needs a manual check.
+It has not been measured on integrated graphics or a physical phone: software rendering is a pessimistic bound and drops to about 19 FPS on desktop and 35 on mobile at low quality; on the GTX 1660 SUPER it holds 60 FPS. All five mission routes are covered by unit tests with A* over real data, but the E2E test covers starting, saving and restoring one mission, not a full in-browser traversal of the new routes.
+
+Traffic and pedestrians are generated from the initial tiles (the central area); later tiles bring buildings, streets, collision and map data, but no new agents. The river channel is synthetic and tuned to pass under the Roman Bridge; other OpenStreetMap roads or bridges cross it as flat ribbons. 748 buildings still have an estimated height and 6 OSM buildings are hidden under the four landmarks with excluded footprints. Automated accessibility reports 0 violations, with 2 incomplete contrast warnings over the canvas that need a manual check; it has not been tested with a real screen reader.

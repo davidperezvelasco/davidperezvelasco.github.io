@@ -1,4 +1,4 @@
-// Verificación de la portada: posicionamiento de IA, sin telemetría decorativa y Fondo Popular al frente.
+// Verificación de la portada actual: presentación personal, habilidades, secciones y proyectos visibles.
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -11,20 +11,26 @@ const add = (name, ok) => checks.push({ name, ok });
 
 const home = page("index.html");
 const en = page("en/index.html");
+const section = (id) => (home.split(`id="${id}"`)[1] ?? "").split("</section>")[0];
 
 add("home construida", home.length > 0);
-add("hero: marquesina", home.includes("marquee-track"));
-add("hero: perfil IA y datos, sin hablar de empleo", home.includes("Ingeniero de IA y datos") && !home.includes("Buscando primera oportunidad") && !/freelance/i.test(home));
-add("hero: Testario destacado", home.includes("Proyecto principal") && home.includes("Testario"));
-add("hero: sin banda de telemetría", !home.includes("PROYECTOS DOCUMENTADOS") && !home.includes("proyectos documentados"));
+add("hero: nombre y presentación", home.includes("David Pérez Velasco") && home.includes("Ingeniero Informático"));
+add("hero: enlace al CV", home.includes('href="/David-Perez-Velasco-CV.pdf"'));
+add("portada: secciones principales", ["sobre-mi", "habilidades", "experiencia", "formacion", "proyectos"].every((id) => home.includes(`id="${id}"`)));
+add("portada: contacto en el pie", home.includes('id="contacto"'));
+add("habilidades: cuatro grupos como en el CV", ["Lenguajes", "Tecnologías", "Herramientas", "Conocimientos"].every((name) => section("habilidades").includes(name)));
+add("proyectos: selección ordenada de más a menos completo", (() => {
+  const bloque = section("proyectos");
+  const slugs = ["facylf", "radar-ia", "cdmplab", "testario", "compra-alimentacion", "documentchain"];
+  const pos = slugs.map((slug) => bloque.indexOf(`/proyectos/${slug}/`));
+  return pos.every((x) => x >= 0) && pos.every((x, k) => k === 0 || x > pos[k - 1]);
+})());
+add("portada: sin proyectos ocultos ni retirados", !["agentlab", "airport-fx", "cue-digital", "garmin", "pulso", "RadioPV", "chollos", "genealog"].some((slug) => home.includes(`/proyectos/${slug}/`)));
+add("portada: sin etiquetas de estado", !["Proyectos en marcha", "En desarrollo", "Terminado y usable", "status-badge"].some((texto) => home.includes(texto)));
 add("portada: sin sección Método genérica", !home.includes('id="metodo"'));
-add("portada: sección de IA en el trabajo", home.includes('id="ia"'));
-add("portada: cuatro capítulos", (home.match(/class="capitulo/g) || []).length === 4);
-add("portada: orden Testario, CDMPLab, Fondo Popular, Merke", (() => { const c = home.split('id="capitulos"')[1] ?? ""; const i = ["Testario", "CDMPLab", "Fondo Popular", "Merke"].map((n) => c.indexOf(n)); return i.every((x) => x >= 0) && i.every((x, k) => k === 0 || x > i[k - 1]); })());
-add("portada: sin proyectos retirados", !/airport|RadioPV|chollos|genealog/i.test(home));
 add("agent-first: llms.txt", existsSync(join(dist, "llms.txt")));
 add("agent-first: JSON-LD", home.includes("application/ld+json"));
-add("EN: hero traducido", en.includes("Main project") && en.includes("Testario") && en.includes("How I use AI"));
+add("EN: portada traducida", en.includes("David Pérez Velasco") && en.includes("Computer Engineer") && en.includes('href="/David-Perez-Velasco-CV-en.pdf"') && en.includes("Technical skills"));
 
 const failed = checks.filter((c) => !c.ok);
 for (const c of checks) console.log(`${c.ok ? "PASS" : "FAIL"}  ${c.name}`);

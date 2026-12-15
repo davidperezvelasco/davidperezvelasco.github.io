@@ -2,16 +2,17 @@
 type: project
 orden: 10
 title: Salamanca abierta
-description: Explorador de ciudad abierta en el navegador con la Salamanca real, construida a partir de datos de OpenStreetMap y modelada de forma procedural en 3D.
-tagline: Pasear, conducir y completar misiones por una ciudad hecha con sus calles y edificios reales.
-image: /projects/salamanca-abierta/plaza-mayor-1280.png
-imageAlt: La Plaza Mayor de Salamanca en 3D con un coche en primer plano
+description: Juego de exploración en el navegador con la Salamanca real, construida a partir de datos de OpenStreetMap y modelada de forma procedural en 3D.
+tagline: Pasear, conducir y completar misiones por Salamanca sin instalar nada ni crear una cuenta.
+demo: https://davidperezvelasco.github.io/salamanca-abierta-demo/
+image: /projects/salamanca-abierta/plaza-mayor-1280.webp
+imageAlt: La Plaza Mayor de Salamanca en 3D con un coche en primer plano y el HUD de objetivo, hora y velocímetro
 thumb: /projects/salamanca-abierta/thumb.png
 color: '#8a5a2b'
 status: active
 year: '2026'
 role: 'Proyecto personal de gráficos 3D, datos geográficos y rendimiento'
-highlight: '10.424 edificios y 25.560 tramos de calle reales; 223 pruebas y 60 FPS en una GTX 1660 SUPER.'
+highlight: '10.418 edificios y 25.560 calles reales, once monumentos modelados por código y cinco misiones; 60 FPS en una GTX 1660 SUPER.'
 tags:
 - 3D
 - datos geográficos
@@ -23,46 +24,61 @@ stack:
 - Vite
 - Playwright
 captures:
-- src: /projects/salamanca-abierta/plaza-mayor-1280.png
-  alt: 'Plaza Mayor de Salamanca modelada de forma procedural con arcos y balcones, con el HUD de objetivo, hora y velocímetro'
+- src: /projects/salamanca-abierta/plaza-mayor-1280.webp
+  alt: 'Plaza Mayor de Salamanca modelada de forma procedural con arcos y balcones, con un coche azul y el HUD de hora y velocímetro'
   caption: 'La Plaza Mayor, con sus arcos y balcones generados a partir de datos y reglas.'
 - src: /projects/salamanca-abierta/menu-1280.webp
-  alt: 'Menú principal de Salamanca abierta con los botones Explorar Salamanca, Elegir misión y Ajustes y la atribución ODbL de OpenStreetMap'
-  caption: 'El menú principal muestra la atribución ODbL de OpenStreetMap antes de cargar la ciudad.'
-- src: /projects/salamanca-abierta/calle-1280.webp
-  alt: 'Calle estrecha del casco antiguo de Salamanca con edificios extruidos y un coche aparcado en la vista 3D'
-  caption: 'Calle Rúa Mayor, entre la Plaza Mayor y la Casa de las Conchas, con edificios generados desde las huellas reales de OpenStreetMap.'
-- src: /projects/salamanca-abierta/coche-1280.webp
-  alt: 'Coche azul conduciendo por la Calle Consuelo a 51 km/h con tráfico y mobiliario urbano'
-  caption: 'Conducción por la Calle Consuelo: el motor de física se carga la primera vez que se entra al coche.'
-- src: /projects/salamanca-abierta/mapa-2d-1280.png
-  alt: 'Mapa 2D con edificios y calles reales y puntos de interés'
-  caption: 'El mapa 2D funciona sin conexión y marca los monumentos.'
-- src: /projects/salamanca-abierta/movil-juego-390.webp
-  alt: 'Vista de juego en móvil a 390 px con controles táctiles, cruceta y botones de coche, mapa y pausa'
+  alt: 'Pantalla inicial de Salamanca abierta con los controles, el aviso de 1,2 MB de datos iniciales y los botones Jugar, Elegir misión y Ajustes'
+  caption: 'La pantalla inicial explica los controles y lo que se descarga al empezar antes de entrar al juego.'
+- src: /projects/salamanca-abierta/casa-conchas-1280.webp
+  alt: 'Casa de las Conchas modelada en 3D con su fachada decorada, una calle al lado y la torre de la iglesia al fondo'
+  caption: 'La Casa de las Conchas, con sus fachadas de ventanas y piedra generadas por código.'
+- src: /projects/salamanca-abierta/palacio-monterrey-1280.webp
+  alt: 'Palacio de Monterrey modelado en 3D con sus torres y chapiteles, rodeado de edificios de la ciudad'
+  caption: 'El Palacio de Monterrey, uno de los monumentos nuevos modelados por código.'
+- src: /projects/salamanca-abierta/puente-romano-1280.webp
+  alt: 'Puente Romano sobre el río Tormes con los pilares y el cauce azul a ambos lados y el casco antiguo al fondo'
+  caption: 'El Puente Romano y el río Tormes; la cámara y el coche siguen el relieve del tablero.'
+- src: /projects/salamanca-abierta/mision-1280.webp
+  alt: 'Misión activa en la Plaza Mayor con el aviso Objetivo a 36 m delante, una baliza vertical en el paso y el coche azul en primer plano'
+  caption: 'Una misión en marcha: el HUD indica la distancia y la dirección del objetivo y la baliza marca el paso.'
+- src: /projects/salamanca-abierta/mapa-1280.webp
+  alt: 'Mapa 2D de Salamanca en el juego con edificios, calles y marcadores de monumentos como la Plaza Mayor, la Casa de las Conchas y el Puente Romano'
+  caption: 'El mapa 2D con edificios y calles reales, puntos de interés y la lista de monumentos.'
+- src: /projects/salamanca-abierta/movil-390.webp
+  alt: 'Vista de juego en móvil a 390 px con la cruceta táctil y los botones de coche o a pie, mapa y pausa'
   caption: 'La vista de juego en móvil con controles táctiles y sin solapamientos en el HUD.'
 ---
 
-Salamanca abierta es una aplicación para el navegador que reconstruye la ciudad con datos reales de OpenStreetMap: 10.424 edificios y 25.560 tramos de calle convertidos en un mapa 3D. Sirve para pasear, conducir, ver el tráfico y los peatones, recorrer ocho monumentos y completar tres misiones sin instalar nada ni crear una cuenta. Todo corre en el navegador, sin servidor ni telemetría.
+Salamanca abierta es un juego de exploración en el navegador con la Salamanca real: 10.418 edificios y 25.560 calles tomados de OpenStreetMap (ODbL) y convertidos en 3D, y once monumentos modelados por código, entre ellos la Plaza Mayor, las catedrales, la Casa de las Conchas, el Puente Romano, el Palacio de Monterrey, la Torre del Clavero y la Casa Lis. Se juega a pie o en coche, con cinco misiones guiadas, mapa 2D, ciclo de día y noche y controles táctiles. No necesita servidor ni cuenta.
 
-## Decisiones técnicas
+## Cómo jugar
 
-- **Datos reales:** calles, edificios y alturas de OpenStreetMap, con la atribución ODbL visible en la aplicación.
-- **Tráfico y peatones sobre el grafo de calles**, con búsqueda de rutas A* y respeto de los sentidos de circulación.
-- **Física en diferido:** el motor Rapier solo se carga cuando se conduce por primera vez.
-- **Audio procedural** con WebAudio, sin ficheros de sonido, y guardado local validado.
-- **Rendimiento:** celdas, descarte por frustum y niveles de detalle. Pasó de 4 a unos 20 FPS en un renderizado por software de calidad baja.
+La demo pública está en [davidperezvelasco.github.io/salamanca-abierta-demo](https://davidperezvelasco.github.io/salamanca-abierta-demo/). Se abre en Chrome, Edge, Firefox o Safari con WebGL y se pulsa «Jugar». El arranque descarga unos 1,1 MB de datos de la ciudad y el resto se completa mientras se juega.
+
+A pie se mueve con W, A, S y D, se gira la vista arrastrando el ratón y se corre con Shift. Con E se entra o se sale del coche, se conduce con W, A, S y D y se frena con Espacio. M abre el mapa; Escape abre la pausa y los ajustes. En pantallas táctiles aparecen una cruceta y botones para cambiar entre coche y a pie, abrir el mapa y pausar.
+
+## Qué se ha mejorado
+
+- **Fachadas con ventanas:** una textura procedural de piedra, ventana y junta cubre las paredes de los 10.418 edificios; los tejados mantienen el color de teja.
+- **Río Tormes y Puente Romano:** una lámina de agua sigue el cauce bajo el puente, con un cauce estrecho de unos 140 m y la cámara y el coche adaptados al relieve del tablero.
+- **Tres monumentos nuevos:** Palacio de Monterrey, Torre del Clavero y Casa Lis, modelados por código con torres, chapiteles y galería de hierro y vidrio.
+- **Dos misiones nuevas:** «Ruta de las fachadas» y «Paseo de la ribera», hasta cinco en total, con una guía de objetivo en el HUD y una baliza 3D en el paso activo.
+- **Carga progresiva:** el arranque pide 52 teselas alrededor del inicio (1,1 MB) y carga las 1 520 restantes en segundo plano sin duplicar edificios ni calles. La colisión a pie usa una rejilla espacial de 32 m.
+- **Pantalla inicial nueva:** explica qué es, los controles, el aviso de datos y el requisito de WebGL, con la atribución ODbL visible.
 
 ## Medido
 
 | Entorno | FPS |
 |---|---|
 | GTX 1660 SUPER | 60 |
-| Renderizado por software (SwiftShader), 1280×800 | 20–21 |
-| Emulación de móvil 390×844 (SwiftShader) | 38–39 |
+| Renderizado por software (SwiftShader), calidad baja, 1280×800 | 19 |
+| Emulación de móvil 390×844 (SwiftShader), calidad baja | 35 |
 
-Además: 223 pruebas, `typecheck` sin errores, prueba E2E con controles táctiles y 0 violaciones de accesibilidad automáticas en menús.
+Además: 240 pruebas unitarias y de integración pasan (1 omitida por Rapier en Node), `typecheck` sin errores, prueba E2E con escritorio y móvil táctil (7 botones, coche, mapa, pausa, misión y guardado), 0 errores de consola, 0 violaciones de accesibilidad automáticas y 0 errores al verificar la demo estática. La carga inicial son 52 teselas y 1,1 MB; al completarse en segundo plano llegan 1 520 teselas, 10.418 edificios y 25.560 calles.
 
-## Disponibilidad y límites
+## Límites y disponibilidad
 
-Jugable y probado en local, sin publicar. No se ha medido en una gráfica integrada ni en un móvil físico: el renderizado por software es un sustituto. El contraste sobre el canvas necesita revisión manual.
+No se ha medido en una gráfica integrada ni en un móvil físico: el renderizado por software es una cota pesimista y baja a unos 19 FPS en escritorio y 35 en móvil en calidad baja; en la GTX 1660 SUPER se mantienen 60 FPS. Las cinco rutas de misión están cubiertas por pruebas unitarias con A* sobre datos reales, pero el E2E prueba el inicio, el guardado y la restauración de una misión, no el recorrido completo de las nuevas en navegador.
+
+El tráfico y los peatones se generan con las teselas iniciales (la zona céntrica); en las zonas que llegan después hay edificios, calles, colisión y mapa, pero no agentes nuevos. El cauce del río es sintético y está ajustado para pasar bajo el Puente Romano; otras vías o puentes de OpenStreetMap cruzan el cauce como cintas planas. 748 edificios mantienen una altura estimada y 6 edificios de OSM se ocultan bajo los cuatro monumentos con solares excluidos. La accesibilidad automática da 0 violaciones, con 2 avisos incompletos de contraste sobre el canvas que requieren revisión manual; no se ha probado con lector de pantalla real.

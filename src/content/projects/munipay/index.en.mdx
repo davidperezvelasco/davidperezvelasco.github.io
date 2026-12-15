@@ -3,50 +3,77 @@ type: project
 orden: 9
 lang: en
 title: MuniPay
-description: A web and Android application for a sports team's fines, payments and shared expenses.
-tagline: Check the team's accounts without relying on a spreadsheet.
+description: A web and Android application for a sports team's fines, payments and shared expenses, with its own server and local database.
+tagline: The team accounts in an app you can run on your own server, without Firebase.
 repo: https://github.com/davidperezvelasco/MuniPay
 color: '#3655f5'
 status: active
 year: 2025–26
 role: Product and full-stack development
-highlight: 'Self-deployable: each user connects their own free Firebase; APK and web download from GitHub (v2.0.0).'
+highlight: 'Self-hosted: its own API with SQLite or PostgreSQL, photos on disk and startup with Docker Compose on localhost:8080.'
 stack:
 - Flutter
 - Dart
-- Firebase Auth
-- Firestore
-- Provider
-image: /projects/munipay/conexion-firebase.png
-imageAlt: MuniPay "Connect your Firebase" screen on first launch
+- Node.js
+- SQLite
+- PostgreSQL
+- Docker
+image: /projects/munipay/inicio-1280.png
+imageAlt: Team finance summary for Atlético Demo in MuniPay, with money collected, debt, spending and available balance
 captures:
-- src: /projects/munipay/conexion-firebase.png
-  alt: 'MuniPay Firebase connection screen on first launch'
-  caption: 'First launch with no saved connection: the app asks for the user own Firebase configuration.'
-- src: /projects/munipay/390-acceso.png
-  alt: 'MuniPay sign-in screen'
-  caption: 'The MuniPay sign-in screen at 390 px.'
+- src: /projects/munipay/inicio-1280.png
+  alt: 'MuniPay home screen with Atlético Demo team finances and shortcuts to add a fine, record a payment, manage sanctions and members'
+  caption: 'The home screen with the team summary: collected, debt, spent and available.'
+- src: /projects/munipay/multas-1280.png
+  alt: 'MuniPay fines list with pending, partial and paid states, amount, paid and pending totals for each player'
+  caption: 'Team fines with their state, what has been paid and what is still pending.'
+- src: /projects/munipay/pagos-1280.png
+  alt: 'List of payments recorded in MuniPay with date, player and amount'
+  caption: 'Recorded payments with date, player and amount.'
+- src: /projects/munipay/equipos-1280.png
+  alt: 'MuniPay My Teams screen with Atlético Demo and its invitation code DEMO2026'
+  caption: 'Each player joins a team with an invitation code.'
+- src: /projects/munipay/ajustes-1280.png
+  alt: 'MuniPay settings screen with administrator options and team configuration'
+  caption: 'Settings: members, invitations, team photo and backup.'
+- src: /projects/munipay/login-390.png
+  alt: 'MuniPay sign-in screen at 390 px'
+  caption: 'Signing in to MuniPay on mobile, with email and password.'
 thumb: /projects/munipay/thumb.png
 ---
 
-MuniPay grew out of my football team's accounts: fines, payments and expenses kept in a spreadsheet. It lets an administrator record movements and each player check what they owe from a phone, with summaries and Excel export. It is a Flutter app for Android and web that connects to the user's own Firebase project.
+MuniPay grew out of my football team's accounts: fines, payments and expenses kept in a spreadsheet. It lets an administrator record movements and each player check what they owe from a phone, with summaries and Excel export. The current version removes Firebase: the Flutter app talks to its own API, which stores everything in the installation's database and keeps photos on disk.
 
 ## What it does
 
-Administrators record fines, payments and shared expenses. Players join a team with an invitation code and check their position. Summaries update when data changes and can be exported to Excel for review outside the app.
+An administrator creates the team, shares the invitation code and records sanctions, fines, payments and expenses. Players sign in and see their own balance and what the team owes. Summaries split money collected, pending, spent and available, and can be exported to Excel to review the accounts outside the app. It also supports temporary players, removals, debt transfer and a team photo.
 
-I kept the Excel export because the team already worked from a spreadsheet: the app replaces the mess, not the habit of checking the accounts. I also removed the dependency on my Firebase and my signing key. On first launch, with no saved connection, the app shows the "Connect your Firebase" screen and asks for the user's own project configuration (free Spark plan), which it validates before storing it on the device.
+Authentication is local: email and password sign-up, passwords hashed with bcrypt and sessions with an expiring token. Whoever creates a team becomes its administrator, and permissions are checked on the server. The app keeps its Flutter screens for web and Android.
 
-The backend deploys with one command (a script for Windows and one for Linux/macOS): Firestore and Storage rules and indexes on the user's project, with direct links to the two manual console steps. Whoever creates their account and first team becomes administrator by construction: the rules grant that role only to the creator, in the 5 minutes after creating the team, and nobody can promote themselves from inside the app. The connection can be changed or removed in Settings, and the data stays in the user's project.
+## How to try it
 
-## How it is organised
+Docker is all you need. The repository already ships this Firebase-free version on `main`:
 
-The application separates administrator and player actions. Firebase manages accounts and team data; the interface displays records and summaries.
+```bash
+git clone https://github.com/davidperezvelasco/MuniPay.git
+cd MuniPay
+docker compose up --build
+```
 
-## Download and limits
+Then open `http://localhost:8080` and sign in with `demo@munipay.local` / `DemoLocal2026!`. The sample team is Atlético Demo with invitation code `DEMO2026`. Data is stored in a Docker volume using SQLite and photos are kept on disk. To use PostgreSQL, set its address in `DATABASE_URL`. Without Docker it can also be started with `npm install`, `npm run seed` and `npm run dev`.
 
-[The download is on GitHub](https://github.com/davidperezvelasco/MuniPay/releases/tag/v2.0.0): an Android APK and a web version from the same Flutter codebase. There is no longer a live demo with my data.
+For Android, pass the API URL at build time with `API_URL` (for example `--dart-define=API_URL=http://192.168.1.50:8080`).
 
-Firebase and Flutter are third-party platforms; the product, the model and the export are mine. There are no real charges or payment gateway: it records movements. I have not reviewed it for commercial use or for many teams at once.
+## What has been checked
 
-Verified by running it: clean code analysis, 19 app tests and 45 Firebase-rules emulator tests green, and web and APK builds passing.
+- **API and main flow:** 9 automated tests pass; they cover sign-up, sessions, permissions, teams, invitations, sanctions, fines, payments with reversal, expenses, statistics, temporary players, removal with debt transfer, a photo on disk and the demo seed.
+- **Flutter app:** `flutter analyze` reports no issues, 9 unit tests pass and the web build succeeds.
+- **Docker:** the image builds, starts with the demo user, `/api/health` returns SQLite, a photo survives upload, download and deletion, and the health check still passes after restarting the container.
+- **PostgreSQL:** tested against a temporary `postgres:16-alpine` container (sign-in, team, statistics, sanction, fine, payment, expense and deletion).
+- **Screenshots:** the ones on this page are real, taken with Playwright against the running app and API on desktop and mobile.
+
+## Limits and what has not been tested
+
+It does not migrate data from Firebase: it starts with a fresh database. No new Android APK was built or tried on a physical phone in this round, and neither iOS nor macOS was tested. Google sign-in and email password recovery were removed because there is no external server; an administrator can use the `npm run reset-password` command instead.
+
+Changes from other devices arrive through polling every 4 seconds, with no WebSocket. Photos are served from `/uploads` without a session, although with a random name. HTTPS and automatic backups are not included; to expose it to the Internet, put it behind a proxy with a certificate and back up the data folder. SQLite is not meant for several replicas at once: use PostgreSQL for horizontal scaling. The full PostgreSQL profile in Docker Compose was not run in this round, although the adapter was tested against a temporary PostgreSQL instance. The invitation email is a code shared by hand. Sample data is made up.

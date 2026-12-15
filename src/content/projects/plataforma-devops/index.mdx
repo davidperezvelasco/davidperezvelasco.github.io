@@ -4,8 +4,8 @@ orden: 11
 title: Plataforma DevOps
 description: Plataforma interna con una aplicación de tareas (API, worker, panel web y Postgres) desplegada con Docker Compose y Kubernetes, con observabilidad, GitOps, políticas de admisión, Terraform y CI.
 tagline: Una base reproducible para desplegar mis otros proyectos, con la prueba de cada pieza y los límites a la vista.
-image: /projects/plataforma-devops/grafana-1280.png
-imageAlt: Panel de Grafana con objetivos activos, peticiones HTTP y tareas creadas y completadas
+image: /projects/plataforma-devops/grafana-dashboard.png
+imageAlt: Panel de Grafana de Taller con objetivos activos, peticiones HTTP por ruta y código, tareas creadas y completadas y la caída de disponibilidad durante la prueba de la alerta
 thumb: /projects/plataforma-devops/thumb.png
 color: '#2f5d62'
 status: active
@@ -24,19 +24,28 @@ stack:
 - Kyverno
 - Terraform
 captures:
-- src: /projects/plataforma-devops/grafana-1280.png
-  alt: 'Panel de Grafana con objetivos activos, peticiones HTTP y tareas creadas y completadas'
-  caption: 'Grafana con datos reales de la API y del worker: objetivos activos, peticiones HTTP y tareas creadas y completadas.'
-- src: /projects/plataforma-devops/web-panel.webp
-  alt: 'Panel web de Taller a 1280 px con una tarea completada por el worker'
-  caption: 'El panel de tareas servido por nginx en Docker Compose: una tarea creada en la web pasa a completada por el worker.'
-- src: /projects/plataforma-devops/argo-cd-1280.png
+- src: /projects/plataforma-devops/grafana-dashboard.png
+  alt: 'Panel de Grafana Taller - Resumen con cinco objetivos en verde, peticiones HTTP por ruta y código, tareas creadas y completadas y disponibilidad con una caída durante la prueba de la alerta'
+  caption: 'Grafana con datos reales de la API y del worker: peticiones por ruta y código, tareas creadas y completadas y la caída de disponibilidad de la prueba de la alerta.'
+- src: /projects/plataforma-devops/web-panel.png
+  alt: 'Panel web de Taller a 1280 px con seis tareas completadas por el worker y el estado de la API y la base de datos'
+  caption: 'El panel de tareas servido por nginx en Docker Compose: las tareas creadas en la web pasan a completadas por el worker.'
+- src: /projects/plataforma-devops/prometheus-alertas.png
+  alt: 'Página de alertas de Prometheus con el grupo taller-disponibilidad y la alerta ApiCaida en estado firing'
+  caption: 'Prometheus con la alerta ApiCaida en firing tras apagar la API; las otras cuatro reglas del grupo siguen inactivas.'
+- src: /projects/plataforma-devops/argo-cd.png
   alt: 'Argo CD con la Application taller-gitops-demo en estado Synced y Healthy'
   caption: 'Argo CD sincroniza una Application de demostración (un ConfigMap) desde un repositorio git local y la deja en Synced y Healthy; el chart completo de producción no se sincronizó.'
-- src: /projects/plataforma-devops/tempo-1280.png
+- src: /projects/plataforma-devops/tempo-traza.png
   alt: 'Traza de la petición POST /api/tareas de taller-api en Grafana Tempo'
   caption: 'Grafana Explore con Tempo muestra la traza POST /api/tareas de taller-api (15 ms), encontrada por el trace_id que aparece en los logs de Loki.'
-- src: /projects/plataforma-devops/grafana-movil.webp
+- src: /projects/plataforma-devops/estructura-repo.png
+  alt: 'Mapa de la estructura del repositorio plataforma-devops con 220 archivos agrupados por carpeta principal'
+  caption: 'Los 220 archivos versionados agrupados por carpeta: aplicación, Kubernetes, Terraform, observabilidad, scripts, documentación y CI.'
+- src: /projects/plataforma-devops/web-panel-movil.png
+  alt: 'El panel web de Taller en móvil a 390 px'
+  caption: 'El panel de tareas a 390 px.'
+- src: /projects/plataforma-devops/grafana-movil.png
   alt: 'El mismo panel de Grafana en móvil a 390 px'
   caption: 'La misma vista de Grafana a 390 px.'
 ---
@@ -47,15 +56,21 @@ Taller es una plataforma interna para practicar y demostrar cómo se lleva una a
 
 El recorrido empieza en el panel web: se crea una tarea, el worker la pasa de pendiente a completada y las métricas, los logs y las trazas llegan a la pila de observabilidad. En el clúster kind, la misma aplicación se sirve por ingress-nginx y Argo CD sincroniza una Application de demostración desde un repositorio git local.
 
-- **Grafana:** objetivos activos, peticiones HTTP y tareas creadas y completadas, con datos reales de la API y del worker.
-- **Panel web:** la tarea completada por el worker después de crearla desde la web.
+- **Grafana:** objetivos activos, peticiones HTTP separadas por ruta y código, tareas creadas y completadas y la disponibilidad de la API, con la caída registrada durante la prueba de la alerta.
+- **Panel web:** seis tareas completadas por el worker después de crearlas desde la web, con el estado de la API y de la base de datos.
+- **Prometheus:** la alerta `ApiCaida` en `firing` al apagar la API, dentro del grupo de cinco reglas `taller-disponibilidad`.
 - **Argo CD:** la Application de demostración `taller-gitops-demo` en estado `Synced` y `Healthy`, sincronizada desde un repositorio git local con un ConfigMap de ejemplo.
 - **Tempo:** la traza `POST /api/tareas` de `taller-api` (15 ms), localizada con el `trace_id` que aparece en los logs de Loki.
-- **Grafana en móvil:** la misma vista del panel a 390 px.
+- **Estructura:** los 220 archivos versionados agrupados por carpeta principal.
+- **Móvil:** el panel web y el tablero de Grafana a 390 px.
+
+## Cómo se prueba
+
+En local se levanta con Docker Compose; en unos diez minutos se crea una tarea en el panel, el worker la completa y las métricas, los logs y las trazas aparecen en Grafana. Comandos como `docker compose -f docker-compose.yml -f docker-compose.persist.yml -f docker-compose.otel.yml --profile obs up -d --build` arrancan los 11 contenedores. La página `docs/proyecto/index.html` del repositorio explica cada captura y qué se comprobó.
 
 ## Qué se ha comprobado
 
-- **Aplicación de tareas en Docker Compose:** base de datos, API, worker y panel web; una tarea creada en la web pasa a completada por el worker. Las 13 pruebas de la API con el SDK de OpenTelemetry pasan.
+- **Aplicación de tareas en Docker Compose:** base de datos, API, worker y panel web; una tarea creada en la web pasa a completada por el worker. El arranque funciona también después de `down` sobre el volumen existente. Las 13 pruebas de la API con el SDK de OpenTelemetry pasan.
 - **Clúster Kubernetes real:** kind v0.24.0 con Kubernetes v1.30.0. La aplicación completa queda desplegada en el namespace `taller` con db, api, worker y web en `1/1 Running`; el worker completa una tarea dentro del clúster e ingress-nginx responde HTTP 200 con `Host: taller.local`.
 - **Observabilidad:** la API escribe un `trace_id` en cada log y exporta trazas por OTLP. Los logs de Loki llevan al mismo `trace_id` en Tempo y la configuración de Grafana enlaza logs y trazas; esa configuración se verificó por la API de Grafana, no con un clic en la interfaz.
 - **Alerta de disponibilidad:** con Prometheus en kind y el grupo de reglas `taller-disponibilidad` (5 reglas), al escalar la API a cero réplicas la alerta `ApiCaida` pasó a `firing`; al restaurarla, la lista de alertas quedó vacía.
@@ -64,7 +79,7 @@ El recorrido empieza en el panel web: se crea una tarea, el worker la pasa de pe
 - **Kyverno v1.20 con CEL:** dos `ValidatingPolicy` (`require-resource-limits` y `forbid-latest-tag`) deniegan un pod sin límites de recursos, uno con `:latest` y un initContainer sin recursos, y aceptan un pod correcto. Las políticas se retiraron después de la prueba para desbloquear Argo CD.
 - **Radar IA como carga:** su chart Helm se instaló en kind y la deployment quedó `1/1 Ready`; la comprobación de salud devuelve `{"ok":true,"documentos":8303,"proveedor_vector":"tfidf-svd"}`. Las reglas SLO de las cargas están definidas, pero no son operativas porque Radar IA expone métricas en JSON y no en formato Prometheus.
 - **Terraform 1.9.8:** `fmt` limpio, `init -backend=false` y `validate` correctos en tres entornos, pruebas 3/3 y 1/1, y un `plan` de 2 recursos a crear sin aplicar. Nada se aplicó contra Hetzner.
-- **CI:** `actionlint` termina sin errores y los workflows definen pruebas, manifiestos, Terraform, imágenes con Trivy y SBOM, publicación en GHCR, firma con cosign y promoción del mismo digest. La ejecución local con `act` no llega a arrancar el job de pruebas porque este equipo deniega al proceso el acceso al named pipe de Docker Desktop.
+- **Manifiestos y CI:** `helm lint` pasa en los cuatro charts, `kubeconform` valida 21 recursos y `actionlint` termina sin errores. Trivy da 0 vulnerabilidades HIGH o CRITICAL en las tres imágenes y en configuración y repositorio. La ejecución local con `act` no llega a arrancar el job de pruebas porque este equipo deniega al proceso el acceso al named pipe de Docker Desktop.
 
 ## Un fallo que apareció al probar
 
@@ -72,6 +87,6 @@ En kind la web arrancaba como `1/1` pero entraba en CrashLoop: nginx resolvía e
 
 ## Límites y lo no verificado
 
-Funciona y está probado en local, sin publicar. No se han ejecutado la publicación y la promoción en GitHub (sin GHCR, cosign ni OIDC), el `terraform apply`, los certificados reales de cert-manager ni la retención acelerada de Tempo. La retención de 7 días se comprobó leyendo la configuración en vivo y con el borrado acelerado de Loki, no esperando siete días.
+Funciona y está probado en local; el repositorio no está publicado en GitHub. No se han ejecutado la publicación y la promoción en GitHub (sin GHCR, cosign ni OIDC), el `terraform apply`, los certificados reales de cert-manager ni la retención acelerada de Tempo. La retención de 7 días se comprobó leyendo la configuración en vivo y con el borrado acelerado de Loki, no esperando siete días.
 
 `act` no arranca el job de pruebas en este equipo por un permiso del socket de Docker Desktop. Las políticas de Kyverno se probaron en vivo y se retiraron al terminar; el nodo kind quedó parado. El tipo por defecto de Terraform, `cx22`, está descatalogado y el sucesor `CX23` está pendiente de decisión. La memoria de la VM de Docker Desktop (~4,8 GiB) obligó a parar otros stacks para trabajar con el clúster completo.
