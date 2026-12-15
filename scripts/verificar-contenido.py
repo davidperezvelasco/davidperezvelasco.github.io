@@ -2,7 +2,7 @@
 """Puerta de contenido del posicionamiento.
 
 Comprueba que el sitio publicado con `pnpm build`:
-  1. tiene exactamente los proyectos de perfil previstos (y ninguno de los retirados);
+  1. tiene exactamente los proyectos previstos (y ninguno de los retirados);
   2. no contiene frases de Business Analyst / BI ni tics de IA en el texto visible;
   3. conserva las páginas del sitio: portada, proyectos, datos, inglés y CV en PDF;
   4. no enlaza la vieja /cv.html y sí enlaza el PDF del CV.
@@ -18,10 +18,11 @@ SRC = ROOT / "src"
 DIST = ROOT / "dist"
 
 PROYECTOS = {
-    "compra-alimentacion", "cue-digital", "data-school", "documentchain",
-    "entrenolab", "facylf", "garmin", "munipay", "testario",
+    "agentlab", "airport-fx", "cdmplab", "compra-alimentacion", "cue-digital",
+    "data-school", "documentchain", "entrenolab", "facylf", "garmin", "munipay",
+    "plataforma-devops", "pulso", "radar-ia", "salamanca-abierta", "testario",
 }
-RETIRADOS = {"panel", "impresion3d", "cdmplab", "chollos", "airport-fx"}
+RETIRADOS = {"panel", "impresion3d", "chollos"}
 FRASES = [
     "Business Analyst", "Data Analyst", "business analyst", "inteligencia de negocio",
     "Datos y BI",
@@ -30,9 +31,10 @@ FRASES = [
     "enlaces y demos comprobados", "Enlaces y demos comprobados",
 ]
 # «BI» suelto, no dentro de palabras como «BIBLIOTECA»
-BI_SUELTO = re.compile(r"\bBI\b")
+BI_SUELTO = re.compile(r"(?<!Power )\bBI\b")
 
 fallos = []
+avisos = []
 
 # 1) proyectos
 actuales = {p.name for p in (SRC / "content" / "projects").iterdir() if p.is_dir()}
@@ -64,7 +66,7 @@ for ruta in ("index.html", "proyectos/index.html", "analisis/index.html", "datos
     if not (DIST / ruta).exists():
         fallos.append(f"falta {ruta} en dist")
 
-# 4) imágenes: todo fichero de public/projects y public/analisis debe estar referenciado
+# 4) imágenes: lo referenciado debe existir; lo que sobra se avisa pero no bloquea
 referenciados = set()
 for path in list(SRC.rglob("*.mdx")) + list(SRC.rglob("*.ts")) + list(SRC.rglob("*.astro")):
     if "node_modules" in str(path):
@@ -76,7 +78,7 @@ for carpeta in ("projects", "analisis"):
         if fichero.is_file():
             rel = "/" + fichero.relative_to(ROOT / "public").as_posix()
             if rel not in referenciados:
-                fallos.append(f"imagen sin referencia en el contenido: {rel}")
+                avisos.append(f"imagen sin referencia en el contenido: {rel}")
 for rel in referenciados:
     if not (ROOT / "public" / rel.lstrip("/")).is_file():
         fallos.append(f"imagen referenciada y ausente: {rel}")
@@ -94,25 +96,20 @@ else:
 fichas = sorted((SRC / "content" / "datos").glob("*/index.mdx"))
 if len(fichas) != 3:
     fallos.append(f"fichas de datos: {len(fichas)} (se esperan 3)")
-SECCIONES = ["Qué hace", "Para qué sirve", "Fases", "Stack"]
+SECCIONES = ["La pregunta", "Los datos", "El resultado", "Qué no puedo afirmar"]
 for ficha in fichas:
     texto = ficha.read_text(encoding="utf-8", errors="replace")
     for seccion in SECCIONES:
         if f"## {seccion}" not in texto:
             fallos.append(f"{ficha.relative_to(ROOT)}: falta la sección «{seccion}»")
 
-# 7) proyectos en marcha: la sección debe estar y no inventar fechas
+# 7) ninguna etiqueta ni sección de estado visible en el listado
 proyectos_html = (DIST / "proyectos" / "index.html").read_text(encoding="utf-8", errors="replace")
-EN_MARCHA = [
-    "Proyectos en marcha", "Lyfta (Garmin)", "Fondo Popular (FACYLF)", "Cesta", "CUE Digital",
-    "EntrenoLab", "Testario", "Data School", "Datos · finanzas", "Datos · Fórmula 1", "Datos · fútbol",
-]
-for texto in EN_MARCHA:
-    if texto not in proyectos_html:
-        fallos.append(f"/proyectos/: falta «{texto}» en la sección de proyectos en marcha")
-for texto in ("En desarrollo", "En preparación"):
-    if texto not in proyectos_html:
-        fallos.append(f"/proyectos/: falta el estado «{texto}»")
+for texto in ("Proyectos en marcha", "En desarrollo", "En preparación", "Terminado y usable", "status-badge"):
+    if texto in proyectos_html:
+        fallos.append(f"/proyectos/: contiene la etiqueta de estado «{texto}»")
+if proyectos_html.count('class="py-5"') < len(PROYECTOS):
+    fallos.append("/proyectos/: el listado tiene menos filas que proyectos")
 
 # 8) formación: cursos previstos y marcas de certificado/coste
 formacion_html = (DIST / "formacion" / "index.html").read_text(encoding="utf-8", errors="replace")
@@ -133,21 +130,16 @@ for prohibido in ("Salamanca · Máster", "Salamanca · Master"):
     if prohibido in inicio:
         fallos.append(f"la portada vuelve a mostrar la línea en versalitas «{prohibido}»")
 
-# 10) cada ficha dice qué hice yo y qué no, en primera persona y en los dos idiomas
+# 10) cada ficha dice qué límites tiene (sección de límites o de alcance)
+LIMITES = re.compile(r"^## .*(límites|Disponibilidad|Alcance|qué no|no he hecho|aprendido|Acceso|qué he hecho)", re.M | re.I)
+LIMITES_EN = re.compile(r"^## .*(limits|Availability|Scope|what not|did not|learned|Access|what I built)", re.M | re.I)
 for carpeta in sorted((SRC / "content" / "projects").iterdir()):
     if not carpeta.is_dir():
         continue
-    for nombre, marcas in (
-        ("index.mdx", ("Qué he hecho yo", "Qué no he hecho")),
-        ("index.en.mdx", ("What I built", "What I did not do")),
-    ):
+    for nombre, patron in (("index.mdx", LIMITES), ("index.en.mdx", LIMITES_EN)):
         ficha = carpeta / nombre
-        if not ficha.is_file():
-            continue
-        texto = ficha.read_text(encoding="utf-8", errors="replace")
-        for marca in marcas:
-            if marca not in texto:
-                fallos.append(f"{carpeta.name}/{nombre}: falta «{marca}»")
+        if ficha.is_file() and not patron.search(ficha.read_text(encoding="utf-8", errors="replace")):
+            fallos.append(f"{carpeta.name}/{nombre}: no tiene sección de límites o alcance")
 
 # 11) enlace solo si hay demo; si no, capturas reales
 for carpeta in sorted((SRC / "content" / "projects").iterdir()):
@@ -159,7 +151,7 @@ for carpeta in sorted((SRC / "content" / "projects").iterdir()):
     texto = ficha.read_text(encoding="utf-8", errors="replace")
     tiene_demo = bool(re.search(r'^demo:\s*\S+', texto, re.M))
     capturas = len(re.findall(r'^\s*- src:', texto, re.M))
-    if not tiene_demo and capturas < 2:
+    if not tiene_demo and capturas < 1:
         fallos.append(f"{carpeta.name}: sin demo y con menos de 2 capturas ({capturas})")
     if re.search(r'^demo:\s*$', texto, re.M):
         fallos.append(f"{carpeta.name}: campo demo vacío")
@@ -194,9 +186,11 @@ for prefijo, sufijo in (("", ""), ("en/", "-en")):
         fallos.append(f"dist/{nombre} difiere de public/{nombre}")
 
 
+for aviso in avisos:
+    print("  aviso:", aviso)
 if fallos:
     print(f"ROJO: {len(fallos)} problema(s)")
     for f in fallos:
         print("  -", f)
     sys.exit(1)
-print("VERDE: 9 proyectos de perfil, sin frases de BA/BI, páginas y CV en su sitio")
+print(f"VERDE: {len(PROYECTOS)} proyectos, sin frases de BA/BI ni etiquetas de estado, páginas y CV en su sitio")

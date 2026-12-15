@@ -29,6 +29,9 @@ captures:
 - src: /projects/airport-fx/ensayos.png
   alt: Salida de terminal de los tres ensayos de incidentes de airport-fx, todos superados
   caption: 'Los tres ensayos (servidor que falla, respuesta incompleta y kill real) en verde, con sus tiempos medidos.'
+- src: /projects/airport-fx/idempotencia.png
+  alt: 'Terminal con la ingesta de ejemplo ejecutada dos veces; la segunda reutiliza las particiones'
+  caption: 'Misma carga dos veces: la primera publica las particiones y la segunda las reutiliza, sin duplicar filas.'
 clave: 'Ingesta diaria de tipos de cambio idempotente y recuperable: matar el proceso a mitad no pierde ni duplica nada.'
 thumb: /projects/airport-fx/thumb.png
 ---

@@ -96,5 +96,19 @@
     "url": "https://davidperezvelasco.github.io/testario-demo/",
     "code": 200,
     "comprobado": "2026-11-14T17:45:42Z"
+  },
+  {
+    "slug": "cdmplab",
+    "campo": "demo",
+    "url": "https://davidperezvelasco.github.io/CDMPLab/",
+    "code": 200,
+    "comprobado": "2026-12-15T17:00:00Z"
+  },
+  {
+    "slug": "cdmplab",
+    "campo": "repo",
+    "url": "https://github.com/davidperezvelasco/CDMPLab",
+    "code": 200,
+    "comprobado": "2026-12-15T17:00:00Z"
   }
 ]

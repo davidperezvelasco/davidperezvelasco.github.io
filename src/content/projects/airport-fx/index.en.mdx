@@ -30,6 +30,9 @@ captures:
 - src: /projects/airport-fx/ensayos.png
   alt: Terminal output of the three airport-fx incident drills, all passing
   caption: 'The three drills (failing server, incomplete response and a real kill) green, with their measured timings.'
+- src: /projects/airport-fx/idempotencia.png
+  alt: 'Terminal with the sample ingestion run twice; the second run reuses the partitions'
+  caption: 'The same load twice: the first publishes the partitions and the second reuses them, with no duplicated rows.'
 clave: 'Idempotent, recoverable daily exchange-rate ingestion: killing the process midway neither loses nor duplicates data.'
 thumb: /projects/airport-fx/thumb.png
 ---
