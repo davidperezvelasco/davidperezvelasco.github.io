@@ -333,6 +333,7 @@ footer[id] {
   font-family: var(--font-mono);
   font-size: 0.85em;
   color: var(--fg);
+  overflow-wrap: anywhere;
 }
 .prose-content pre {
   margin: 1.25rem 0;
@@ -343,11 +344,19 @@ footer[id] {
   padding: 1rem 1.15rem;
   color: var(--code-fg);
 }
+.prose-content pre.astro-code {
+  background-color: var(--code-bg) !important;
+  color: var(--code-fg) !important;
+}
+.prose-content pre.astro-code span[style*="#6A737D"] {
+  color: #b1b8c4 !important;
+}
 .prose-content pre code {
   border: 0;
   background: transparent;
   padding: 0;
   color: inherit;
+  overflow-wrap: normal;
 }
 .prose-content table {
   display: block;

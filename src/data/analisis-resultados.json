@@ -263,7 +263,7 @@
     }
   },
   "ventaja": {
-    "fecha": "2026-12-11",
+    "fecha": "2026-12-15",
     "temporada": "2025-26",
     "confianza": 95,
     "replicas": 10000,
@@ -306,8 +306,8 @@
       "ventaja": 0.49059003051881994
     },
     "excluidos": {
-      "programados": 52,
-      "desconocido": 12
+      "programados": 50,
+      "desconocido": 14
     },
     "tamano_grupos": {
       "min": 1,
