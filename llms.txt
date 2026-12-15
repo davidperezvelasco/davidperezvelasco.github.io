@@ -1,33 +1,36 @@
-# David Pérez Velasco — porfolio
+# David Pérez Velasco
 
-> Ingeniero de IA y datos. Ingeniero Informático por la Universidad de Salamanca (2025), cursando el Máster en Ingeniería Informática en la USAL. Construye productos completos con datos reales: ingesta, calidad del dato, evaluación, backend, interfaz y despliegue.
+> Ingeniero Informático por la Universidad de Salamanca (2025), estudiante del Máster en Ingeniería Informática en la USAL. Desarrollo software y trabajo con datos y sistemas de búsqueda con IA.
 
 Idiomas: español (por defecto) e inglés bajo /en/.
-Este archivo existe para que un agente o un LLM pueda resumir el porfolio sin raspar el HTML.
+Este archivo resume el sitio para lectura automática sin procesar el HTML.
 
 ## Páginas
-- [Portada](https://davidperezvelasco.github.io/): presentación, cuatro proyectos destacados, método de trabajo, formación y experiencia.
-- [Proyectos](https://davidperezvelasco.github.io/proyectos/): diez proyectos con estado, stack, demo y repositorio.
-- [Proyectos de datos](https://davidperezvelasco.github.io/datos/): fichas de datos con pregunta, fuente, proceso, hallazgo y qué falta.
-- [Análisis](https://davidperezvelasco.github.io/analisis/): dos análisis con datos reales de Fondo Popular (cobertura del catálogo y ventaja de local), con método, intervalo, límites y el código que los calcula.
-- [Formación](https://davidperezvelasco.github.io/formacion/): grado, máster y cursos previstos (nada se presenta como terminado si no lo está).
-- [English](https://davidperezvelasco.github.io/en/): English version of the whole site.
-- [CV (PDF)](https://davidperezvelasco.github.io/David-Perez-Velasco-CV.pdf)
+- [Inicio](https://davidperezvelasco.github.io/): presentación, habilidades técnicas (Lenguajes, Tecnologías, Herramientas, Conocimientos), experiencia, formación, resumen de proyectos y contacto.
+- [Proyectos](https://davidperezvelasco.github.io/proyectos/): listado de proyectos ordenados por afinidad con desarrollo, datos e IA, con fichas técnicas individuales.
+- [Fichas de datos](https://davidperezvelasco.github.io/datos/): tres análisis con datos reales (Red Eléctrica, Fórmula 1 y fútbol federado de Castilla y León).
+- [Análisis](https://davidperezvelasco.github.io/analisis/): análisis reproducibles en Python sobre Fondo Popular (cobertura y ventaja de local).
+- [Formación](https://davidperezvelasco.github.io/formacion/): titulación universitaria y formación complementaria.
+- [English](https://davidperezvelasco.github.io/en/): versión en inglés de todo el sitio.
+- [CV ES (PDF)](https://davidperezvelasco.github.io/David-Perez-Velasco-CV.pdf)
+- [CV EN (PDF)](https://davidperezvelasco.github.io/David-Perez-Velasco-CV-en.pdf)
 
-## Proyectos
-Cada ficha dice qué hace, cómo está construido y qué falta. No hay métricas sin fuente.
-Destacados:
-- Testario (testario) — temario y práctica de oposiciones: 66 temas y 15.774 preguntas explicadas y enlazadas al temario; Android sin conexión.
-- CDMPLab (cdmplab) — pizarra táctica de fútbol en uso por un club: ejercicios, biblioteca y sesiones.
-- Fondo Popular (facylf) — fútbol federado de Castilla y León y Extremadura convertido en base de datos consultable.
-- Merke (compra-alimentacion, antes Cesta) — comparador de la compra entre cadenas, con precio por unidad.
-También:
-- Data School (data-school) — portal de datos e IA con datasets con licencia.
-- MuniPay (munipay), DocumentChain (documentchain, TFG: documentos cifrados con versiones y permisos sobre contratos; red local), EntrenoLab (entrenolab), CUE Digital (cue-digital), Lyfta (garmin).
-
-## Cómo tratar el contenido
-- Los estados («En desarrollo», «Completado») son los publicados en cada ficha; no inferir otros.
-- Las cifras (por ejemplo 91,1 % de precisión en Merke) están medidas y explicadas en su ficha.
+## Proyectos con ficha
+- Radar IA (radar-ia): búsqueda sobre 8.303 repositorios para agentes de IA con evaluación de embeddings ONNX frente a BM25.
+- Pulso (pulso): plataforma local de datos abiertos de Salamanca y España con DuckDB, dbt, Dagster, FastAPI y MLflow.
+- AgentLab (agentlab): banco de tareas en sandbox con pruebas ocultas e intervalos de confianza para comparar agentes de IA.
+- Fondo Popular (facylf): base de datos canónica de fútbol federado de Castilla y León con demo web pública.
+- Testario (testario): aplicación Android sin conexión para oposiciones de informática con 66 temas y 15.774 preguntas explicadas.
+- Merke (compra-alimentacion): comparador de precios por unidad entre siete supermercados (91,1 % de precisión de emparejamiento).
+- airport-fx (airport-fx): ingesta diaria idempotente de tipos de cambio en Parquet con ensayos de fallo y Docker.
+- CDMPLab (cdmplab): pizarra táctica de fútbol en Angular y Supabase usada por el CDM Pizarrales.
+- DocumentChain (documentchain): TFG sobre documentos cifrados en IPFS y registro de versiones y permisos en Ethereum.
+- Data School (data-school): portal de estudio de datos e IA con 459 fichas y conjuntos de datos descargables.
+- CUE Digital (cue-digital): cuaderno de campo agrícola con validaciones normativas y firma con AutoFirma.
+- EntrenoLab (entrenolab): gestión de club de fútbol base con Supabase y permisos RLS por entrenador.
+- MuniPay (munipay): app web y Android en Flutter para cuentas de un equipo sobre el Firebase del usuario.
+- Lyfta (garmin): app de entrenamiento de fuerza conectada a reloj Garmin mediante Connect IQ.
+- Salamanca abierta (salamanca-abierta): explorador 3D en navegador construido a partir de datos de OpenStreetMap.
 
 ## Contacto
-GitHub: https://github.com/davidperezvelasco — LinkedIn: https://www.linkedin.com/in/david-pérez-velasco — Email: davidpeve01@gmail.com
+GitHub: https://github.com/davidperezvelasco · LinkedIn: https://www.linkedin.com/in/david-pérez-velasco · Correo: davidpeve01@gmail.com
