@@ -3,11 +3,13 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
 import { useTranslations } from "../../../i18n/ui";
 import DatosFicha from "../../../components/DatosFicha.astro";
+
 export async function getStaticPaths() {
   const fichas = await getCollection("datos", (f) => f.data.lang === "en");
   return fichas.map((ficha) => ({ params: { locale: "en", slug: ficha.id.split("/")[0] } }));
 }
-const locale = Astro.currentLocale ?? "en";
+
+const locale = "en";
 const t = useTranslations(locale);
 const slug = Astro.params.slug!;
 const fichas = await getCollection("datos", (f) => f.data.lang === "en");
@@ -17,37 +19,80 @@ const { Content } = await render(ficha);
 ---
 
 <BaseLayout title={ficha.data.title} description={ficha.data.description}>
-  <section class="mx-auto max-w-[88rem] px-5 py-10 sm:px-8 sm:py-14">
-    <a href="/en/datos/" class="font-mono text-[11px] font-bold uppercase tracking-wide text-muted underline-offset-4 hover:underline">{t.datos.volver}</a>
-    <div class="mt-8 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,47rem)_minmax(0,1fr)]">
+  <section class="container-page py-8 sm:py-12">
+    <a href="/en/datos/" class="inline-flex min-h-11 items-center text-sm font-medium text-muted transition-colors hover:text-primary">
+      {t.datos.volver}
+    </a>
+
+    <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,42rem)_minmax(0,1fr)]">
       <article class="min-w-0">
-        <p class="font-mono text-[11px] font-bold uppercase tracking-wide text-muted">{ficha.data.source} · {t.datos.estado[ficha.data.status]}</p>
-        <h1 class="editorial-title mt-4">{ficha.data.title}<span class="text-primary">.</span></h1>
-        <p class="mt-5 max-w-2xl text-xl leading-snug text-muted">{ficha.data.description}</p>
-        <DatosFicha source={ficha.data.source} tipo={ficha.data.datos} n={ficha.data.n} fecha={ficha.data.date} stack={ficha.data.stack} />
+        <p class="font-mono text-xs text-faint">{ficha.data.source}</p>
+        <h1 class="page-title mt-2">{ficha.data.title}</h1>
+        <p class="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{ficha.data.description}</p>
+
+        <DatosFicha
+          source={ficha.data.source}
+          tipo={ficha.data.datos}
+          n={ficha.data.n}
+          fecha={ficha.data.date}
+          stack={ficha.data.stack}
+        />
+
         {(ficha.data.clave || ficha.data.claveEn) && (
-          <p class="mt-6 border-l-4 border-primary bg-surface p-4 text-base font-semibold">
-            {(ficha.data.claveEn ?? ficha.data.clave)}
+          <p class="mt-6 rounded-r-lg border-l-3 border-primary bg-surface/70 px-4 py-3.5 text-sm font-medium text-foreground">
+            {ficha.data.claveEn ?? ficha.data.clave}
           </p>
         )}
-        <div class="mt-6 flex flex-wrap gap-4 text-sm">
-          {ficha.data.datasetUrl && <a href={ficha.data.datasetUrl} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-primary">{t.datos.dataset} →</a>}
-          {ficha.data.repoUrl && <a href={ficha.data.repoUrl} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-primary">{t.datos.repositorio} →</a>}
-          {ficha.data.casoUrl && <a href={ficha.data.casoUrl} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-primary">{t.datos.caso} →</a>}
-          {!ficha.data.datasetUrl && !ficha.data.repoUrl && !ficha.data.casoUrl && <p class="text-muted">{t.datos.pendienteUrl}</p>}
+
+        <div class="mt-5 flex flex-wrap gap-4 text-sm">
+          {ficha.data.datasetUrl && (
+            <a href={ficha.data.datasetUrl} target="_blank" rel="noopener" class="text-link">
+              {t.datos.dataset} →
+            </a>
+          )}
+          {ficha.data.repoUrl && (
+            <a href={ficha.data.repoUrl} target="_blank" rel="noopener" class="text-link">
+              {t.datos.repositorio} →
+            </a>
+          )}
+          {ficha.data.casoUrl && (
+            <a href={ficha.data.casoUrl} target="_blank" rel="noopener" class="text-link">
+              {t.datos.caso} →
+            </a>
+          )}
+          {!ficha.data.datasetUrl && !ficha.data.repoUrl && !ficha.data.casoUrl && (
+            <p class="text-muted">{t.datos.pendienteUrl}</p>
+          )}
         </div>
+
         {ficha.data.image && (
-          <figure class="ficha-figura mt-8 border border-foreground bg-surface">
-            <img src={ficha.data.image} alt={ficha.data.imageAlt ?? ficha.data.title} loading="lazy" class="block max-h-[22rem] w-full object-cover object-top" />
-            <figcaption class="border-t border-foreground px-4 py-2 font-mono text-[10px] uppercase tracking-wider text-muted">{ficha.data.imageAlt ?? ficha.data.title}</figcaption>
+          <figure class="ficha-figura mt-8 overflow-hidden rounded-lg border border-border bg-surface">
+            <img
+              src={ficha.data.image}
+              alt={ficha.data.imageAlt ?? ficha.data.title}
+              loading="lazy"
+              class="block max-h-[22rem] w-full object-cover object-top"
+            />
+            <figcaption class="border-t border-border px-4 py-2.5 text-xs text-muted">
+              {ficha.data.imageAlt ?? ficha.data.title}
+            </figcaption>
           </figure>
         )}
-        <div class="prose-content mt-10"><Content /></div>
+
+        <div class="prose-content mt-8">
+          <Content />
+        </div>
       </article>
-      <aside class="ficha-indice h-fit border-t-8 border-primary bg-surface p-6">
-        <p class="font-mono text-[11px] font-bold uppercase tracking-wide text-muted">{t.datos.estructuraTitulo}</p>
-        <ol class="mt-4 grid gap-2 text-sm">
-          {t.datos.secciones.map((s, i) => <li><span class="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span> {s}</li>)}
+
+      <aside class="ficha-indice h-fit rounded-lg border border-border bg-surface/60 p-5">
+        <p class="font-display text-sm font-bold text-foreground">{t.datos.estructuraTitulo}</p>
+        <ol class="mt-3 space-y-2 text-sm text-muted">
+          {t.datos.secciones.map((s, i) => (
+            <li>
+              <span class="mr-2 font-mono text-xs text-faint">{String(i + 1).padStart(2, "0")}</span>
+              {s}
+            </li>
+          ))}
         </ol>
       </aside>
     </div>

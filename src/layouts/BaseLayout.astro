@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
@@ -18,7 +17,12 @@ const t = useTranslations(locale);
 const fullTitle = title ? `${title} · ${site.name}` : t.metaTitle;
 const desc = description ?? t.metaDescription;
 const canonical = new URL(Astro.url.pathname, site.url);
-const socialImage = image === undefined ? new URL("/og.jpg", site.url) : image ? new URL(image, site.url) : null;
+const socialImage =
+  image === undefined
+    ? new URL("/og.jpg", site.url)
+    : image
+      ? new URL(image, site.url)
+      : null;
 ---
 
 <!doctype html>
@@ -35,122 +39,66 @@ const socialImage = image === undefined ? new URL("/og.jpg", site.url) : image ?
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={locale === "en" ? "en-US" : "es-ES"} />
+    <meta property="og:locale" content={locale === "en" ? "en_US" : "es_ES"} />
     <meta property="og:site_name" content={site.name} />
     {socialImage && <meta property="og:image" content={socialImage} />}
-    {socialImage && <meta property="og:image:alt" content={title ?? "David Pérez Velasco — Ingeniero Informático"} />}
+    {socialImage && (
+      <meta
+        property="og:image:alt"
+        content={title ?? (locale === "en" ? "David Pérez Velasco — Computer Engineer" : "David Pérez Velasco — Ingeniero Informático")}
+      />
+    )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={desc} />
     {socialImage && <meta name="twitter:image" content={socialImage} />}
-    <meta name="theme-color" content="#08090c" />
-    <script is:inline>document.documentElement.classList.add("js");</script>
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: site.name,
-      url: site.url,
-      jobTitle: site.jobTitle,
-      description: desc,
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad de Salamanca" },
-      sameAs: [social.github, social.linkedin].filter(Boolean),
-    })} />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: site.name,
-      url: site.url,
-      inLanguage: locale === "en" ? "en" : "es",
-    })} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111317" />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: site.name,
+        url: site.url,
+        jobTitle: site.jobTitle,
+        description: desc,
+        alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad de Salamanca" },
+        sameAs: [social.github, social.linkedin].filter(Boolean),
+      })}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: site.name,
+        url: site.url,
+        inLanguage: locale === "en" ? "en" : "es",
+      })}
+    />
     <meta name="generator" content={Astro.generator} />
-    <ClientRouter />
-
   </head>
-  <body class="min-h-screen bg-background text-foreground" data-tema="noche">
-    <div class="progress-bar" aria-hidden="true"></div>
-    <a href="#contenido" class="skip-link">{locale === "es" ? "Saltar al contenido" : "Skip to content"}</a>
+  <body class="flex min-h-dvh flex-col bg-background text-foreground">
+    <a href="#contenido" class="skip-link">
+      {locale === "es" ? "Saltar al contenido" : "Skip to content"}
+    </a>
     <Nav />
 
-    <main id="contenido" class="relative z-10">
+    <main id="contenido" class="flex-1">
       <slot />
     </main>
 
     <Footer />
-
-    <script>
-      // Scroll-reveal. IntersectionObserver que añade .in-view a los .reveal.
-      // Se re-ejecuta en cada navegación (astro:page-load).
-      let io: IntersectionObserver | null = null;
-
-      function observeAll() {
-        const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal:not(.in-view)"));
-        if (!els.length) return;
-
-        // Lo que ya está en pantalla se revela en el primer fotograma: la entrada no
-        // depende de que el IntersectionObserver llegue a disparar (capturas,
-        // lectores automáticos, navegadores sin soporte).
-        const revealAboveFold = () => {
-          for (const el of els) {
-            if (el.getBoundingClientRect().top < window.innerHeight * 0.94) el.classList.add("in-view");
-          }
-        };
-        requestAnimationFrame(revealAboveFold);
-        setTimeout(revealAboveFold, 900);
-
-        if (!("IntersectionObserver" in window)) {
-          els.forEach((el) => el.classList.add("in-view"));
-          return;
-        }
-        if (!io) {
-          io = new IntersectionObserver(
-            (entries) => {
-              for (const e of entries) {
-                if (e.isIntersecting) {
-                  e.target.classList.add("in-view");
-                  io!.unobserve(e.target);
-                }
-              }
-            },
-            { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
-          );
-        }
-        els.forEach((el) => { if (!el.classList.contains("in-view")) io!.observe(el); });
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", observeAll);
-      } else {
-        observeAll();
-      }
-      document.addEventListener("astro:page-load", observeAll);
-
-      // Barra de progreso de lectura + foco de luz que sigue al puntero.
-      const bar = document.querySelector(".progress-bar") as HTMLElement | null;
-      const onScroll = () => {
-        if (!bar) return;
-        const h = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.setProperty("--p", String(h > 0 ? Math.min(window.scrollY / h, 1) : 0));
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-
-      // Parallax suave del halo del hero (solo si no se pide menos movimiento).
-      const aurora = document.querySelector(".aurora") as HTMLElement | null;
-      if (aurora && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        window.addEventListener("scroll", () => {
-          aurora.style.transform = `translate3d(0, ${Math.min(window.scrollY * 0.12, 160)}px, 0)`;
-        }, { passive: true });
-      }
-
-      if (window.matchMedia("(pointer: fine)").matches) {
-        document.addEventListener("pointermove", (e) => {
-          for (const el of document.querySelectorAll<HTMLElement>(".spotlight")) {
-            const r = el.getBoundingClientRect();
-            el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-            el.style.setProperty("--my", `${e.clientY - r.top}px`);
-          }
-        }, { passive: true });
-      }
-    </script>
   </body>
 </html>

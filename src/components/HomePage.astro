@@ -1,0 +1,206 @@
+---
+import { getCollection } from "astro:content";
+import { site, social } from "../config/site";
+import {
+  education,
+  experience,
+  homeProjectSlugs,
+  personalSkills,
+  skillGroups,
+  spokenLanguages,
+} from "../data/perfil";
+import { localePath, useTranslations, type Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const allProjects = await getCollection(
+  "projects",
+  ({ data }) => data.type === "project" && (data.lang ?? "es") === locale,
+);
+const selectedProjects = homeProjectSlugs
+  .map((slug) => allProjects.find((entry) => entry.id.split("/")[0] === slug))
+  .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+---
+
+<section id="sobre-mi" class="container-page pt-12 pb-12 sm:pt-16 sm:pb-16">
+  <div class="max-w-3xl">
+    <h1 class="page-title">{site.name}</h1>
+    <p class="mt-2 font-mono text-sm text-muted">{t.home.subtitle}</p>
+    <p class="mt-6 text-base leading-relaxed text-foreground/90 sm:text-lg sm:leading-relaxed">
+      {t.home.bio}
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a href={t.cvUrl} class="button-primary">
+        {t.home.downloadCv}
+      </a>
+      <a href="#contacto" class="button-secondary">
+        {t.home.contactCta}
+      </a>
+    </div>
+
+    <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+      <a href={social.github} target="_blank" rel="noopener" class="text-link inline-flex min-h-11 items-center">
+        GitHub ↗
+      </a>
+      <a href={social.linkedin} target="_blank" rel="noopener" class="text-link inline-flex min-h-11 items-center">
+        LinkedIn ↗
+      </a>
+      <a href={social.email} class="text-link inline-flex min-h-11 items-center font-mono text-xs sm:text-sm">
+        {social.emailAddress}
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="habilidades" class="container-page border-t border-border py-12 sm:py-16" aria-labelledby="habilidades-heading">
+  <h2 id="habilidades-heading" class="section-heading">{t.home.skillsTitle}</h2>
+
+  <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {skillGroups.map((group) => (
+      <div class="rounded-lg border border-border bg-surface/60 p-4">
+        <h3 class="font-display text-sm font-bold text-primary">{group.title[locale]}</h3>
+        <ul class="mt-3 space-y-1.5 text-sm text-foreground">
+          {group.items[locale].map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-8 grid gap-8 border-t border-border pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+    <div>
+      <h3 class="font-display text-sm font-bold text-foreground">{t.home.languagesTitle}</h3>
+      <p class="mt-2 text-sm text-muted">{spokenLanguages[locale]}</p>
+    </div>
+
+    <div>
+      <h3 class="font-display text-sm font-bold text-foreground">{t.home.personalSkillsTitle}</h3>
+      <dl class="mt-2 grid gap-3 sm:grid-cols-3">
+        {personalSkills[locale].map((item) => (
+          <div>
+            <dt class="text-sm font-semibold text-foreground">{item.title}</dt>
+            <dd class="mt-0.5 text-xs leading-relaxed text-muted">{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia" class="container-page border-t border-border py-12 sm:py-16" aria-labelledby="experiencia-heading">
+  <div class="grid gap-6 md:grid-cols-[14rem_1fr] md:gap-10">
+    <h2 id="experiencia-heading" class="section-heading">{t.home.experienceTitle}</h2>
+
+    <div class="space-y-6">
+      <div>
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-display text-base font-bold text-foreground">
+            {experience.it.company} · <span class="font-normal text-muted">{experience.it.role[locale]}</span>
+          </h3>
+          <span class="font-mono text-xs tabular-nums text-faint">{experience.it.period}</span>
+        </div>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          {experience.it.summary[locale]}
+        </p>
+      </div>
+
+      <p class="border-t border-border pt-4 text-sm text-muted">
+        <span class="font-semibold text-foreground">{experience.other.label[locale]}:</span>{" "}
+        {experience.other.text[locale]}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="formacion" class="container-page border-t border-border py-12 sm:py-16" aria-labelledby="formacion-heading">
+  <div class="grid gap-6 md:grid-cols-[14rem_1fr] md:gap-10">
+    <h2 id="formacion-heading" class="section-heading">{t.home.educationTitle}</h2>
+
+    <div>
+      <ul class="divide-y divide-border">
+        {education.map((item) => (
+          <li class="flex flex-wrap items-baseline justify-between gap-2 py-3.5 first:pt-0 last:pb-0">
+            <div>
+              <p class="font-display text-base font-bold text-foreground">{item.degree[locale]}</p>
+              <p class="mt-0.5 text-sm text-muted">{item.institution[locale]}</p>
+            </div>
+            <span class="font-mono text-xs tabular-nums text-faint">{item.period[locale]}</span>
+          </li>
+        ))}
+      </ul>
+
+      <p class="mt-5">
+        <a href={localePath(locale, "/formacion/")} class="text-link inline-flex min-h-11 items-center text-sm font-medium">
+          {t.home.educationMore} →
+        </a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos" class="container-page border-t border-border py-12 sm:py-16" aria-labelledby="proyectos-heading">
+  <div class="flex flex-wrap items-baseline justify-between gap-4">
+    <div>
+      <h2 id="proyectos-heading" class="section-heading">{t.home.projectsTitle}</h2>
+      <p class="mt-1.5 max-w-xl text-sm text-muted">{t.home.projectsIntro}</p>
+    </div>
+    <a href={localePath(locale, "/proyectos/")} class="text-link inline-flex min-h-11 items-center text-sm font-medium">
+      {t.home.projectsAll} ({allProjects.length}) →
+    </a>
+  </div>
+
+  <ul class="mt-6 divide-y divide-border border-y border-border">
+    {selectedProjects.map((entry) => {
+      const slug = entry.id.split("/")[0];
+      const p = entry.data;
+      return (
+        <li class="py-4">
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <a
+                  href={localePath(locale, `/proyectos/${slug}/`)}
+                  class="font-display text-base font-bold text-foreground transition-colors hover:text-primary"
+                >
+                  {p.title}
+                </a>
+                {p.demo && (
+                  <a
+                    href={p.demo}
+                    target="_blank"
+                    rel="noopener"
+                    class="text-link text-xs font-medium"
+                  >
+                    {t.projectsPage.demo} ↗
+                  </a>
+                )}
+              </div>
+              <p class="mt-1 text-sm leading-relaxed text-muted">{p.tagline ?? p.description}</p>
+            </div>
+            {p.stack?.length ? (
+              <p class="shrink-0 font-mono text-xs text-faint sm:max-w-[21rem] sm:text-right">
+                {p.stack.slice(0, 4).join(" · ")}
+              </p>
+            ) : null}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+
+  <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+    <span>{t.home.dataNote}</span>
+    <a href={localePath(locale, "/datos/")} class="text-link inline-flex min-h-11 items-center">
+      {t.home.dataLink} →
+    </a>
+    <a href={localePath(locale, "/analisis/")} class="text-link inline-flex min-h-11 items-center">
+      {t.home.analysisLink} →
+    </a>
+  </div>
+</section>
