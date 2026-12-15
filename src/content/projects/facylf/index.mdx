@@ -1,20 +1,17 @@
 ---
 type: project
+orden: 1
 title: Fondo Popular
-description: 'Base de datos y web de consulta del fútbol federado de Castilla y León:
-  recolección, modelo canónico, agregados y cobertura medida.'
-tagline: Convertir los portales de la federación en una base de datos consultable
-  del fútbol federado de Castilla y León.
+description: Base de datos y web de consulta del fútbol y el fútbol sala federado de Castilla y León, con clasificaciones, jornadas, actas y cobertura medida.
+tagline: Consultar clasificaciones, jornadas y actas del fútbol federado de Castilla y León sin abrir decenas de portales.
 demo: https://davidperezvelasco.github.io/fondo-popular-demo/
 image: /projects/facylf/01-inicio.png
-imageAlt: Portada de Fondo Popular con la búsqueda de equipos, jugadores y clubes
-  y las competiciones de la temporada
+imageAlt: Portada de la demo de Fondo Popular con una jornada de ejemplo y el selector de competiciones de la temporada 2026-27
 color: '#7a1f2b'
 status: active
 year: '2026'
 role: 'Proyecto personal: datos, ETL y web'
-highlight: 15 temporadas recolectadas; 98/98 tablas idénticas entre la base publicada
-  y el canónico.
+highlight: 15 temporadas recolectadas; 98/98 tablas idénticas entre la base publicada y la canónica.
 tags:
 - ETL
 - modelo de datos
@@ -26,104 +23,50 @@ stack:
 - SQLite
 - Next.js
 - Selenium
-order: 4
-featured: false
 captures:
-- src: /projects/facylf/390-inicio.png
-  alt: Inicio de la demo con las competiciones de la temporada
-  caption: 'Inicio de la demo móvil: competiciones de la temporada, sin scroll horizontal.'
-- src: /projects/facylf/390-competiciones.png
-  alt: Selector de competiciones con filtros
-  caption: El selector de competiciones a 390 px, con los filtros de temporada, categoría
-    y provincia.
-- src: /projects/facylf/390-clasificacion.png
-  alt: Clasificación de una competición con sus jornadas
-  caption: Una competición real con su clasificación y sus jornadas, a 390 px.
-clave: 'Base canónica del fútbol federado de Castilla y León: 867 competiciones, clasificaciones
-  y actas con cobertura medida.'
+- src: /projects/facylf/competiciones.webp
+  alt: 'Lista de competiciones de fútbol y fútbol sala con filtros por federación, temporada, categoría, modalidad, género, provincia y nivel'
+  caption: 'El buscador de competiciones de la demo: filtros por provincia y categoría, y recuento de partidos y actas de cada grupo.'
+- src: /projects/facylf/competicion-clasificacion.webp
+  alt: 'Clasificación de la Tercera Federación, Primera Fase, Grupo VIII, con la jornada 10 y la lista de goleadores'
+  caption: 'Una competición real: clasificación, forma de los últimos partidos, jornada y goleadores.'
+- src: /projects/facylf/jornada-resultados.webp
+  alt: 'Jornada 1 de la Tercera Federación con los partidos, resultados, campo, hora y árbitro de cada encuentro'
+  caption: 'Jornada 1 con resultados, campos, árbitros y enlace al acta de cada partido.'
+- src: /projects/facylf/acta.webp
+  alt: 'Acta del partido Santa Marta 2-0 Júpiter Leonés con la cronología de goles, tarjetas y cambios, las alineaciones y el árbitro'
+  caption: 'Acta de un partido: cronología, alineaciones, cambios, árbitro, cara a cara y estado del acta.'
+- src: /projects/facylf/fin-de-semana.webp
+  alt: 'Vista «Fin de semana» con filtros por federación, competición, campo y árbitro; 401 de 416 partidos con hora, campo y árbitros'
+  caption: 'La vista «Fin de semana» reúne los partidos en una lista filtrable por federación, competición, campo y árbitro (captura del 8 de diciembre de 2026).'
+clave: 'Base canónica del fútbol federado de Castilla y León: 867 competiciones, clasificaciones y actas con cobertura medida.'
 thumb: /projects/facylf/thumb.png
 ---
 
-Fondo Popular (nombre interno y de repositorio, **FACyLF**) reúne en una base de datos canónica el
-fútbol federado de Castilla y León, fútbol sala incluido, y publica una web para consultarlo:
-clasificaciones, calendarios, resultados, alineaciones, goleadores y trayectorias.
+Fondo Popular reúne en una base de datos el fútbol y el fútbol sala federado de Castilla y León y lo publica en una web de consulta. Sirve para responder en un minuto qué competiciones hay, cómo va una clasificación o qué pasó en una jornada, sin abrir decenas de portales de la federación. He hecho la recolección, el modelo de datos, la publicación y la web; en el repositorio y en el código el proyecto se llama FACyLF.
 
-## Qué es, para qué sirve y qué he hecho
+## Qué se puede consultar
 
-**Qué es.** Una base de datos canónica del fútbol y el fútbol sala federado de Castilla y León, con una web para consultarla: clasificaciones, calendarios, actas, goleadores y trayectorias.
+La demo pública permite buscar equipos, jugadores y clubes, filtrar competiciones por temporada, categoría y provincia, y entrar en cada grupo. Dentro de una competición hay clasificación, jornadas, calendario, estadísticas, goleadores, disciplina y equipos. Cada partido enlaza a su acta con la cronología, las alineaciones, los cambios y el árbitro.
 
-**Para qué sirve.** Para responder preguntas que hoy exigen abrir decenas de portales de federación: cuántos partidos tienen acta, qué equipos han jugado en categoría nacional o cómo ha cambiado una clasificación.
+## Cómo lo he construido
 
-**Qué he hecho yo.** La recolección con Selenium y una cola SQLite reanudable, el importador idempotente a PostgreSQL, los esquemas `core`, `analytics`, `source` y `ops`, la proyección de agregados y la web. También la publicación con cotejo: la base publicada se compara tabla a tabla con la canónica.
+- **Recolección:** Selenium y Chrome headless recorren los portales de la federación. Cada página pasa por una cola SQLite antes de parsearse, así que un corte se retoma sin empezar de nuevo.
+- **Importación:** un importador idempotente a PostgreSQL usa claves naturales y se puede relanzar sin duplicar filas.
+- **Modelo:** esquemas separados para el modelo canónico (`core`), los agregados (`analytics`), la evidencia de origen (`source`) y la operación (`app`, `ops`). El club, el equipo de una temporada y su inscripción en una competición son entidades distintas.
+- **Publicación:** la base publicada se compara tabla a tabla con la canónica. La última publicación cotejó 98 de 98 tablas y 123.601.068 filas idénticas.
+- **Web:** Next.js sirve la demo estática con datos reales de la temporada 2026-27. La aplicación completa, con todas las temporadas, está en un servidor propio.
 
-**Decisión que puedo señalar:** El recolector guarda cada página en una cola SQLite antes de parsearla y el importador usa claves naturales: si se corta a mitad, se relanza y no duplica nada.
+## Datos y cobertura
 
-**Qué no he hecho.** Los datos no son míos: los publica la federación. No incluyo escudos sin permiso del club y la aplicación completa no está abierta al público; lo que está publicado es una demo estática con datos reales.
+Hay 15 temporadas recolectadas (2012-13 a 2026-27), 867 competiciones, 3.961 grupos, 328.100 partidos y 312.897 actas. Una edición cuenta como completa cuando todos sus grupos tienen calendario, jornadas con resultado y actas correctas: hay 206 de 867 completas, el 23,8 %. El comprobador de codificación detecta doble codificación y UTF-8 inválido; en Castilla y León no encontró problemas.
 
-## El problema
+## Predicción
 
-Los calendarios, jornadas, clasificaciones y actas viven en portales HTML de la federación, con una
-página por temporada, y los nombres de club y equipo cambian entre fuentes. Sin una base canónica,
-preguntas como «¿cuántos partidos de la temporada 2014-15 tienen acta?» exigen abrir decenas de
-pestañas y no se pueden comprobar.
+La pestaña «Predicción» mide si un modelo sencillo acierta más que decir siempre «gana el local». Sobre 103.693 partidos de 2024-25 y 2025-26 tiene un registro de pérdida (log-loss) de 0,9115 frente a 0,9576 de las frecuencias históricas, y acierta el 55,9 % frente al 48,9 %. El detalle y los límites están en esa pestaña.
 
-## Enfoque
+## Límites y disponibilidad
 
-- **Recolecta** los portales con Selenium y Chrome headless, con una cola SQLite por federación
-  (trabajos, actas y peticiones) que reintenta y se reanuda.
-- **Importa** a PostgreSQL con un importador idempotente: un corte no pierde trabajo ni duplica datos.
-- **Publica** con dos puertas de cotejo: la base publicada debe coincidir con la canónica.
-- **Sirve una web** con búsqueda, selector de provincia, competiciones, clasificaciones, actas,
-  historial de jugador y rankings.
-- **Opera** con una tarea diaria; en el camino feliz imprime una sola línea con la cobertura.
+La demo estática está publicada con datos reales de la temporada 2026-27. La aplicación completa vive en un servidor propio con todas las temporadas y un pipeline diario programado. Los datos no son míos: los publica la federación, y no incluyo escudos sin permiso del club.
 
-## Datos y modelo
-
-El modelo separa esquemas, que es la parte más cercana a un Data Mart:
-
-| Esquema | Contenido |
-|---|---|
-| `core` | modelo canónico: competiciones, grupos, partidos, actas, clubes, equipos-temporada e inscripciones |
-| `analytics` | agregados: clasificaciones, rankings y trayectorias |
-| `source` | evidencia de la ingesta de origen |
-| `app` y `ops` | usuarios y operación |
-
-- Entidades distintas para **club**, **equipo-temporada** e **inscripción**, para no mezclar la
-  entidad con su participación en una competición.
-- Cada dato conserva procedencia y marcas de tiempo; migraciones versionadas y roles de solo lectura.
-- Volumen actual: 15 temporadas (2012-13 a 2026-27), 867 competiciones, 3.961 grupos, 328.100
-  partidos y 312.897 actas.
-- **KPI de cobertura:** una edición es «completa» cuando todos sus grupos tienen el checkpoint
-  correspondiente. Hay 206 de 867 completas (23,8 %); la tabla por temporada se publica y se
-  actualiza sola.
-- **Calidad:** el comprobador de codificación detecta doble codificación y UTF-8 inválido (0
-  problemas en Castilla y León); la idempotencia se demuestra con recuentos antes y después; la
-  última publicación cotejó 98/98 tablas y 123.601.068 filas idénticas.
-
-## Fases
-
-- **Hecho:** recolección con Selenium, cola SQLite reanudable e importador idempotente a PostgreSQL.
-- **Hecho:** esquemas `core`, `analytics`, `source` y `ops`, agregados y web de consulta; demo estática publicada con datos reales.
-- **Pendiente:** abrir la aplicación completa al público y resolver escudos y derechos de imagen.
-
-## Qué he aprendido con este proyecto
-
-- **Modelos de datos y Data Marts:** esquemas separados y entidades que distinguen el club de su
-  inscripción en una competición.
-- **ETL:** recolección, cola con reanudación, importación idempotente y publicación con cotejo.
-- **KPIs:** una definición única de «edición completa» y cobertura medida por temporada y grupo,
-  no por intuición.
-- **Calidad de dato:** comprobador de codificación, presupuestos de consulta y pruebas de contrato
-  contra el canónico.
-
-## Disponibilidad y límites
-
-**Hecho y comprobable:** demo estática publicada con datos reales de la temporada 2026-27, app
-completa en servidor propio con todas las temporadas y pipeline diario programado.
-
-**Pendiente:** 178 ediciones no son recuperables con las fuentes actuales y el resto sigue en
-recolección; faltan cuadros de mando de calidad de dato para la operación y una métrica de uso real
-del portal.
-
-El nombre FACyLF se mantiene en el repositorio y en el código; de cara al público el producto se
-llama Fondo Popular.
+Faltan cuadros de mando de calidad de dato para la operación y una métrica de uso real del portal. 178 ediciones no se pueden recuperar con las fuentes actuales y el resto sigue en recolección.

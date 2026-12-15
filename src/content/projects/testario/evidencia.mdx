@@ -24,6 +24,6 @@ Conjunto de revisión contrastada: 36 preguntas con fragmento decisorio (35 clav
 
 ## Resultado y límite honesto
 
-En la tubería completa, la evidencia decisoria aparece en **31 de 98 dudas firmes (32 %)**: el 0,861 es recall condicionado a que exista fragmento decisorio, no la tasa sobre todas las dudas. Y el cuello de botella no es recuperar el fragmento, sino adjudicar qué opción sostiene: el detector léxico solo detectó **3 de 35** claves erróneas; una segunda versión de reglas llegó a 2. Se probó además un cross-encoder neuronal local (entrenado en inglés, sobre texto jurídico español): con umbral agresivo detectaba 9, pero apoyaba la clave falsa en 8, así que **no se adoptó**. El siguiente paso es la adjudicación con un modelo adecuado al dominio, no otro recuperador.
+En la tubería completa, la evidencia decisoria aparece en **31 de 98 dudas firmes (32 %)**: el 0,861 es recall condicionado a que exista fragmento decisorio, no la tasa sobre todas las dudas. El cuello de botella está en adjudicar qué opción sostiene ese fragmento, no en recuperarlo: el detector léxico solo detectó **3 de 35** claves erróneas; una segunda versión de reglas llegó a 2. Se probó además un cross-encoder neuronal local (entrenado en inglés, sobre texto jurídico español): con umbral agresivo detectaba 9, pero apoyaba la clave falsa en 8, así que **no se adoptó**. El siguiente paso es la adjudicación con un modelo adecuado al dominio, no otro recuperador.
 
 Es una muestra pequeña y de preguntas difíciles ya disputadas: cifras de laboratorio, no del banco completo.

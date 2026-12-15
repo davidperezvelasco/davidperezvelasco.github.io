@@ -1,9 +1,11 @@
 ---
 type: project
+oculto: true
+orden: 2
 lang: en
 title: Pulso
-description: A local open-data platform for Salamanca and Spain (weather, air quality, electricity price and population) with ingestion, transformation, API and web.
-tagline: Every figure with its source and date, every forecast with its backtest error.
+description: A local open-data app for Salamanca and Spain (weather, air quality, electricity price and population), with the source and date of every figure.
+tagline: See how Salamanca is doing with the source and date of every figure, and the real error of every forecast.
 image: /projects/pulso/web-1280.png
 imageAlt: Pulso home page with temperature, air, electricity price and population for Salamanca
 thumb: /projects/pulso/thumb.png
@@ -23,31 +25,38 @@ stack:
 - Dagster
 - FastAPI
 - MLflow
-order: 2
-featured: false
 captures:
 - src: /projects/pulso/web-1280.png
   alt: 'Panel "today in Salamanca" with four series and their source'
-  caption: Temperature, air quality, electricity price and population, each with source and date.
+  caption: 'Temperature, air quality, electricity price and population, each with source and date.'
 - src: /projects/pulso/dbt-lineage-1280.png
-  alt: Dependency graph of the dbt models
-  caption: Lineage of the dbt models from ingestion to the tables the web serves.
+  alt: 'Dependency graph of the dbt models'
+  caption: 'Lineage of the dbt models from ingestion to the tables the web serves.'
 ---
 
-Pulso gathers keyless public sources (Open-Meteo, Copernicus CAMS, ESIOS/REE, INE and MITECO) into DuckDB, transforms them with dbt, orchestrates them with Dagster, serves them through a versioned FastAPI API and renders them in a static web page. It is for anyone asking "how is Salamanca doing?" who wants the answer with an official source and a date.
+Pulso is the provisional name of a local app that gathers public data for Salamanca and Spain: temperature, air quality, electricity price and population. It shows how the city or the country is doing with the source and date of every figure, without opening four different websites. It currently runs only on my computer; it is not published or deployed.
 
-## Decisions
+## What it shows
 
-- **Forecasts are published with their error.** The temperature backtest beats the naive baseline. The electricity-price one does not, and the page says so.
-- **Idempotent ingestion**: if a source goes down the last good data is kept, and a load whose volume drops by more than 50 % is rejected.
-- **Daylight-saving changes covered by tests**, using March and October 2026 dates in Europe/Madrid. The hourly price key is `(ts, fold)`.
-- **Freshness and drift** are measured and monitored, with 12 MLflow runs recorded.
-- A cross review found 4 serious defects (air-quality rows dated in the future, an API returning stale rows, a UTC/Madrid offset and licence attribution). They were fixed before closing.
+The home page has four cards with today's value and its source: temperature, air quality, electricity price and population. Below them are seven-day charts and a methodology page with sources and licences. The electricity price licence is not confirmed, so the web page shows a visible notice.
 
-## Tests
+Forecasts are published with their backtest error. Daily temperature has a mean absolute error of 0.71 °C against 1.17 °C for the simple baseline; hourly temperature is 1.05 against 1.17. Electricity price does not beat the baseline (€7.02/MWh daily and €30.11/MWh hourly) and the page says so.
 
-209 tests, `dbt build` with 58 passing checks, clean `ruff` and `mypy`, Kubernetes manifests validated with kubeconform, and Dagster running in Docker Compose.
+## What I have checked
 
-## Availability and limits
+- Real ingestion stored 733 weather rows, 720 electricity-price rows, 744 air-quality rows and 62 population quarters; MITECO has 5,406 daily rows from 2023 in raw form.
+- 209 tests pass against the real database. `dbt build` gives 58 passing checks: 10 models, 48 data tests and 2 singular tests for the `(ts, fold)` key around daylight-saving changes.
+- The `/api/v1` API serves health and weather, air, price and population series, with optional ranges, a 1–1000 row limit, 60 requests per minute per IP and 422, 429 and 503 errors without stack traces.
+- Dagster has 5 assets and a daily job at 06:00 Madrid time. The web server responds in Docker Compose and the weather asset was materialised from the container.
+- The API Docker image was built and its healthcheck returns `ok`. The four Kubernetes manifests validate with kubeconform (ConfigMap, Deployment, Service and a 1 GiB PVC), but they have not been run on a real cluster.
+- `ruff` and `mypy` pass; `actionlint` reports no errors; the March (23 h) and October (25 h) daylight-saving changes are tested, as is rejecting a load whose volume drops by more than 50%.
 
-Works locally and is not published. The reuse licence of the electricity price (ESIOS/REE) is unconfirmed, so the web shows a visible notice. The Kubernetes manifests are validated but have not been run on a real cluster.
+## Limits and availability
+
+It works locally and is not published. The reuse licence of the electricity price (ESIOS/REE) is unconfirmed, so the web page shows a notice. Air quality comes from the CAMS model and temperature from ERA5 reanalysis, not from a municipal station in real time.
+
+The data covers 30 days, so forecasts are provisional. The Kubernetes manifests are validated but have not been tried on a cluster, and the PVC starts empty. The Dagster schedule needs a separate process that is not in the Compose file. Salamanca city council's open-data portal returned 502 on 14 Dec 2026 and is not used. Pulso is a provisional name: it will have to change before publication.
+
+## Technical details
+
+Ingestion reads keyless public sources (Open-Meteo for weather and air, ESIOS/REE for electricity price, INE for population and MITECO for daily air quality) into DuckDB. dbt builds staging models and final tables; Dagster coordinates loads; FastAPI serves the series; the web page is static HTML with SVG generated in Python and no JavaScript; the model registry is local MLflow with 12 runs. Forecasts use a regression with calendar features and a walk-forward backtest. Freshness and drift are monitored with tests. Open-Meteo is CC BY 4.0 with a non-commercial free plan, Copernicus, INE and MITECO are CC-BY-4.0, and the PVPC licence is still unconfirmed.

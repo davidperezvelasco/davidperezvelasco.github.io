@@ -1,8 +1,9 @@
 ---
 type: project
+orden: 4
 title: Testario
-description: Academia personal para Técnico Auxiliar de Informática y Soporte Informático de Castilla y León, con práctica y apuntes sin conexión en Android.
-tagline: Responder, entender la corrección y abrir el apartado del temario desde la misma pantalla.
+description: Aplicación para preparar las oposiciones de Técnico Auxiliar de Informática y Soporte Informático de Castilla y León, con práctica, temario y apuntes sin conexión en Android.
+tagline: Responder una pregunta, entender la corrección y abrir el apartado del temario en la misma pantalla.
 image: /projects/testario/tablet-temario.png
 imageAlt: Temario de Testario organizado por bloques en pantalla horizontal
 thumb: /projects/testario/thumb.png
@@ -22,31 +23,29 @@ stack:
 - PDF.js
 - LaTeX
 - Playwright
-order: 5
-featured: false
 captures:
 - src: /projects/testario/tablet-temario.png
-  alt: Biblioteca organizada por programa, bloque y tema
-  caption: Cada tema reúne práctica, resumen, esquema y PDF.
+  alt: 'Biblioteca de Testario organizada por programa, bloque y tema'
+  caption: 'Cada tema reúne práctica, resumen, esquema y PDF.'
 - src: /projects/testario/tablet-correccion.png
-  alt: Pregunta corregida a la izquierda y apartado del temario a la derecha
-  caption: La corrección y el apartado del PDF se pueden consultar juntos y sin conexión.
+  alt: 'Pregunta corregida a la izquierda y el apartado del temario a la derecha'
+  caption: 'La corrección y el apartado del PDF se pueden consultar juntos y sin conexión.'
 ---
 
-Testario reúne temario, preguntas y supuestos para preparar TAI y Soporte Informático de Castilla y León. La sesión de estudio gira en torno a una pregunta, su explicación y el apartado de los apuntes que permite resolver otra parecida.
+Testario es una aplicación para preparar las oposiciones de Técnico Auxiliar de Informática (TAI) y Soporte Informático de Castilla y León. Sirve para estudiar un tema, responder preguntas y ver en la misma pantalla por qué una respuesta es correcta y qué apartado del temario la explica. Funciona en Android y guarda una copia para estudiar sin conexión.
 
-## Experiencia de estudio
+## Estudiar
 
 - Selección por programa, bloque y tema, con tandas nuevas, tarjetas rápidas y repaso espaciado.
-- Corrección con razonamiento, términos y referencias. El PDF se abre junto a la pregunta en una tablet horizontal.
+- Corrección con razonamiento, términos y referencias. En una tablet en horizontal, el PDF se abre junto a la pregunta.
 - Simulacros y supuestos con contexto, preguntas explicadas y ejercicios escritos. Las sesiones de práctica se pueden retomar.
-- Aplicación Android que actualiza la biblioteca por Wi-Fi y conserva una copia para estudiar sin conexión. El progreso se guarda en el dispositivo.
+- La aplicación Android actualiza la biblioteca por Wi-Fi y conserva una copia local. El progreso se guarda en el dispositivo.
 
-## Tratamiento del material
+## Cómo trato el material
 
-El banco integra cuadernillos, plantillas, apuntes, mazos y capturas. Cada aporte se cataloga y se cruza por huella y contenido. Las claves se contrastan con el solucionario y las rectificaciones. Las preguntas ambiguas quedan identificadas para revisión. El flujo genera el banco y los índices de lectura desde datos versionados y mantiene la procedencia hasta el apartado, figura o ejercicio publicado.
+El banco reúne cuadernillos, plantillas, apuntes, mazos y capturas. Cada aporte se cataloga y se cruza por huella y contenido. Las claves se contrastan con el solucionario y las rectificaciones, y las preguntas ambiguas quedan marcadas para revisión. El flujo genera el banco y los índices de lectura desde datos versionados y guarda la procedencia de cada apartado, figura o ejercicio publicado.
 
-La evidencia de las preguntas dudosas se recupera en local sobre 12.066 fragmentos del temario, con procedencia y versión de fuente, y se adjunta a la publicación sin tocar la clave. Medido sobre la revisión contrastada (36 preguntas con fragmento decisorio; 35 claves erróneas confirmadas), BM25 con solo el enunciado alcanza recall@5 = 0,861 (IC95 0,713–0,939). En la tubería completa, la evidencia decisoria aparece en 31 de 98 dudas firmes (32 %). Adjudicar qué opción sostiene esa evidencia solo detectó 3 de 35 errores: el cuello de botella es la adjudicación, no la recuperación, y un cross-encoder neuronal probado no se adoptó. El detalle está en la pestaña «Evidencia verificable».
+Para las preguntas dudosas, el sistema busca en 12.066 fragmentos del temario el apartado que sostiene la respuesta. Sobre 36 preguntas revisadas con fragmento decisorio, la búsqueda por palabras con el enunciado encuentra ese fragmento entre los cinco primeros en el 86,1 % de los casos (IC 95 % 0,713–0,939). En el recorrido completo, la evidencia decisoria aparece en 31 de 98 dudas firmes (32 %). Decidir qué opción defiende ese fragmento solo detectó 3 de los 35 errores confirmados: el cuello de botella está en adjudicar la opción, no en encontrar el texto. El detalle está en la pestaña «Evidencia verificable».
 
 ## Alcance y disponibilidad
 

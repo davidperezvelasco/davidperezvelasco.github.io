@@ -1,21 +1,18 @@
 ---
 type: project
+orden: 1
 lang: en
 title: Fondo Popular
-description: 'A database and web front end for federated football in Castile and León:
-  collection, canonical model, aggregates and measured coverage.'
-tagline: Turn the federation portals into a queryable database of federated football
-  in Castile and León.
+description: A database and web front end for federated football and futsal in Castile and León, with standings, matchdays, match reports and measured coverage.
+tagline: Check standings, fixtures and match reports for federated football in Castile and León without opening dozens of federation portals.
 demo: https://davidperezvelasco.github.io/fondo-popular-demo/
 image: /projects/facylf/01-inicio.png
-imageAlt: Fondo Popular home page with team search, Castile and León competitions
-  and matches with results
+imageAlt: Fondo Popular demo home page with a sample matchday and the 2026-27 competition selector
 color: '#7a1f2b'
 status: active
 year: '2026'
 role: 'Personal project: data, ETL and web'
-highlight: 15 seasons collected; 98/98 tables identical between the published database
-  and the canonical one.
+highlight: 15 seasons collected; 98/98 tables identical between the published database and the canonical one.
 tags:
 - ETL
 - data model
@@ -27,101 +24,50 @@ stack:
 - SQLite
 - Next.js
 - Selenium
-order: 4
-featured: false
 captures:
-- src: /projects/facylf/390-inicio.png
-  alt: Demo home screen with the season's competitions
-  caption: 'Start of the mobile demo: season competitions, no horizontal scroll.'
-- src: /projects/facylf/390-competiciones.png
-  alt: Competition selector with filters
-  caption: Competition picker at 390 px with season, category and province filters.
-- src: /projects/facylf/390-clasificacion.png
-  alt: Standings table and matchdays for a competition
-  caption: A real competition with its table and matchdays at 390 px.
-clave: 'Canonical database of federated football in Castile and León: 867 competitions,
-  tables and match reports with measured coverage.'
+- src: /projects/facylf/competiciones.webp
+  alt: 'List of football and futsal competitions with filters for federation, season, category, format, gender, province and level'
+  caption: 'The demo competition finder: province and category filters, with match and match-report counts for each group.'
+- src: /projects/facylf/competicion-clasificacion.webp
+  alt: 'Tercera Federación, First Phase, Group VIII standings with matchday 10 and the top scorers list'
+  caption: 'A real competition: table, recent form, matchday and top scorers.'
+- src: /projects/facylf/jornada-resultados.webp
+  alt: 'Matchday 1 in Tercera Federación with fixtures, scores, ground, time and referee for each match'
+  caption: 'Matchday 1 with scores, grounds, referees and a link to each match report.'
+- src: /projects/facylf/acta.webp
+  alt: 'Match report for Santa Marta 2-0 Júpiter Leonés with goals, cards and substitutions timeline, line-ups and referee'
+  caption: 'A match report: timeline, line-ups, substitutions, referee, head-to-head record and report status.'
+- src: /projects/facylf/fin-de-semana.webp
+  alt: 'Weekend view with filters for federation, competition, ground and referee; 401 of 416 matches with time, ground and referees'
+  caption: 'The weekend view lists matches with filters by federation, competition, ground and referee (captured on 8 December 2026).'
+clave: 'Canonical database of federated football in Castile and León: 867 competitions, tables and match reports with measured coverage.'
 thumb: /projects/facylf/thumb.png
 ---
 
-Fondo Popular (internal and repository name, **FACyLF**) brings federated football in Castile and
-León, futsal included, into a canonical database and publishes a web front end to explore it:
-standings, fixtures, results, line-ups, top scorers and player histories.
+Fondo Popular brings federated football and futsal in Castile and León into one database and publishes a web front end to query it. It answers in a minute which competitions exist, how a table looks or what happened on a matchday, without opening dozens of federation portals. I built the collection, the data model, the publication checks and the web front end; the repository and code still use the name FACyLF.
 
-## What it is, what it is for and what I built
+## What you can look up
 
-**What it is.** A canonical database of federated football and futsal in Castile and León, with a web front end to query it: standings, fixtures, match reports, top scorers and player histories.
+The public demo lets you search teams, players and clubs, filter competitions by season, category and province, and open each group. Inside a competition you get standings, matchdays, fixtures, statistics, top scorers, discipline and teams. Every match links to its report with the timeline, line-ups, substitutions and referee.
 
-**What it is for.** To answer questions that today take dozens of federation portals: how many matches have a report, which teams have played at national level or how a table has changed.
+## How I built it
 
-**What I built.** Collection with Selenium and a resumable SQLite queue, the idempotent PostgreSQL importer, the `core`, `analytics`, `source` and `ops` schemas, the aggregate projection and the web front end. Also the publishing step with a check: the published database is compared table by table with the canonical one.
+- **Collection:** Selenium and headless Chrome crawl the federation portals. Every page goes into a SQLite queue before parsing, so an interrupted run resumes where it stopped.
+- **Import:** an idempotent PostgreSQL importer uses natural keys and can be re-run without duplicating rows.
+- **Model:** separate schemas for the canonical model (`core`), aggregates (`analytics`), source evidence (`source`) and operations (`app`, `ops`). Club, team-season and competition registration are distinct entities.
+- **Publication:** the published database is compared table by table with the canonical one. The last publication reconciled 98 of 98 tables and 123,601,068 identical rows.
+- **Web:** Next.js serves the static demo with real 2026-27 data. The full application, with every season, runs on a private server.
 
-**Decision I can point to:** The collector stores every page in a SQLite queue before parsing, and the importer uses natural keys: if it stops halfway, it can be resumed without duplicating rows.
+## Data and coverage
 
-**What I did not do.** The data is not mine: the federation publishes it. I do not include club crests without permission and the full application is not public; what is published is a static demo with real data.
+There are 15 collected seasons (2012-13 to 2026-27), 867 competitions, 3,961 groups, 328,100 matches and 312,897 match reports. An edition counts as complete when every group has a fixture list, matchdays with results and correct match reports: 206 of 867 are complete, 23.8%. The encoding checker catches double encoding and invalid UTF-8; it found no problems in Castile and León.
 
-## The problem
+## Prediction
 
-Fixtures, matchdays, standings and match reports live on federation HTML portals, with one page per
-season, and club and team names change between sources. Without a canonical database, a question
-such as "how many 2014-15 matches have a match report?" means opening dozens of tabs and cannot be
-verified.
+The "Prediction" tab measures whether a simple model beats always saying "home win". On 103,693 matches from 2024-25 and 2025-26 it gets a log-loss of 0.9115 against 0.9576 for historical frequencies, and predicts 55.9% correctly against 48.9%. The details and limits are in that tab.
 
-## Approach
+## Limits and availability
 
-- **Collects** the portals with Selenium and headless Chrome, using a per-federation SQLite queue
-  (jobs, reports and requests) that retries and resumes.
-- **Imports** into PostgreSQL with an idempotent importer: an interruption neither loses work nor
-  duplicates data.
-- **Publishes** behind two reconciliation gates: the published database must match the canonical one.
-- **Serves a web app** with search, a province selector, competitions, standings, match reports,
-  player history and rankings.
-- **Runs** a daily scheduled task; on the happy path it prints a single coverage line.
+The static demo is published with real 2026-27 data. The full application runs on a private server with every season and a daily scheduled pipeline. The data belongs to the federation, and I do not include club crests without permission.
 
-## Data and data model
-
-The model separates schemas, which is the part closest to a real Data Mart:
-
-| Schema | Content |
-|---|---|
-| `core` | canonical model: competitions, groups, matches, match reports, clubs, team-seasons and registrations |
-| `analytics` | aggregates: standings, rankings and player histories |
-| `source` | evidence of the source ingestion |
-| `app` and `ops` | users and operations |
-
-- Separate entities for **club**, **team-season** and **registration**, so an entity is not confused
-  with its participation in a competition.
-- Every record keeps provenance and timestamps; versioned migrations and read-only roles.
-- Current volume: 15 seasons (2012-13 to 2026-27), 867 competitions, 3,961 groups, 328,100 matches
-  and 312,897 match reports.
-- **Coverage KPI:** an edition is "complete" when all its groups have the corresponding checkpoint.
-  206 of 867 are complete (23.8%); the per-season table is published and updates itself.
-- **Quality:** the encoding checker catches double encoding and invalid UTF-8 (0 problems in Castile
-  and León); idempotency is shown with before/after counts; the last publication reconciled 98/98
-  tables and 123,601,068 identical rows.
-
-## Phases
-
-- **Done:** Selenium collection, resumable SQLite queue and idempotent PostgreSQL importer.
-- **Done:** `core`, `analytics`, `source` and `ops` schemas, aggregates and the query front end; static demo published with real data.
-- **Pending:** opening the full application to the public and settling crests and image rights.
-
-## What I learned building it
-
-- **Data models and Data Marts:** separate schemas and entities that distinguish a club from its
-  registration in a competition.
-- **ETL:** collection, a resumable queue, idempotent import and publication with reconciliation.
-- **KPIs:** a single definition of "complete edition" and coverage measured per season and group
-  rather than guessed.
-- **Data quality:** encoding checker, query budgets and contract tests against the canonical database.
-
-## Availability and limits
-
-**Done and verifiable:** a static demo published with real 2026-27 data, the full app on a private
-server with every season, and a daily scheduled pipeline.
-
-**Pending:** 178 editions cannot be recovered from the current sources and the rest are still being
-collected; data-quality dashboards for operations and a real usage metric are still missing.
-
-The FACyLF name remains in the repository and the code; publicly, the product is called Fondo
-Popular.
+Data-quality dashboards for operations and a real usage metric are still missing. 178 editions cannot be recovered from the current sources and the rest are still being collected.

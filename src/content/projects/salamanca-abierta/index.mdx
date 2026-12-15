@@ -1,5 +1,6 @@
 ---
 type: project
+orden: 10
 title: Salamanca abierta
 description: Explorador de ciudad abierta en el navegador con la Salamanca real, construida a partir de datos de OpenStreetMap y modelada de forma procedural en 3D.
 tagline: Pasear, conducir y completar misiones por una ciudad hecha con sus calles y edificios reales.
@@ -21,26 +22,36 @@ stack:
 - Rapier
 - Vite
 - Playwright
-order: 15
-featured: false
 captures:
 - src: /projects/salamanca-abierta/plaza-mayor-1280.png
-  alt: Plaza Mayor modelada de forma procedural con arcos y balcones
-  caption: La Plaza Mayor, con sus arcos y balcones generados a partir de datos y reglas.
+  alt: 'Plaza Mayor de Salamanca modelada de forma procedural con arcos y balcones, con el HUD de objetivo, hora y velocímetro'
+  caption: 'La Plaza Mayor, con sus arcos y balcones generados a partir de datos y reglas.'
+- src: /projects/salamanca-abierta/menu-1280.webp
+  alt: 'Menú principal de Salamanca abierta con los botones Explorar Salamanca, Elegir misión y Ajustes y la atribución ODbL de OpenStreetMap'
+  caption: 'El menú principal muestra la atribución ODbL de OpenStreetMap antes de cargar la ciudad.'
+- src: /projects/salamanca-abierta/calle-1280.webp
+  alt: 'Calle estrecha del casco antiguo de Salamanca con edificios extruidos y un coche aparcado en la vista 3D'
+  caption: 'Calle Rúa Mayor, entre la Plaza Mayor y la Casa de las Conchas, con edificios generados desde las huellas reales de OpenStreetMap.'
+- src: /projects/salamanca-abierta/coche-1280.webp
+  alt: 'Coche azul conduciendo por la Calle Consuelo a 51 km/h con tráfico y mobiliario urbano'
+  caption: 'Conducción por la Calle Consuelo: el motor de física se carga la primera vez que se entra al coche.'
 - src: /projects/salamanca-abierta/mapa-2d-1280.png
-  alt: Mapa 2D con edificios y calles reales y puntos de interés
-  caption: El mapa 2D funciona sin conexión y marca los monumentos.
+  alt: 'Mapa 2D con edificios y calles reales y puntos de interés'
+  caption: 'El mapa 2D funciona sin conexión y marca los monumentos.'
+- src: /projects/salamanca-abierta/movil-juego-390.webp
+  alt: 'Vista de juego en móvil a 390 px con controles táctiles, cruceta y botones de coche, mapa y pausa'
+  caption: 'La vista de juego en móvil con controles táctiles y sin solapamientos en el HUD.'
 ---
 
-Salamanca abierta es una aplicación estática, sin servidor ni telemetría ni cuentas, que carga la ciudad real: calles, edificios y alturas de OpenStreetMap, convertidos a un grafo y extruidos en 3D en el navegador. Se puede caminar, conducir, ver el tráfico y los peatones, recorrer ocho monumentos y completar tres misiones.
+Salamanca abierta es una aplicación para el navegador que reconstruye la ciudad con datos reales de OpenStreetMap: 10.424 edificios y 25.560 tramos de calle convertidos en un mapa 3D. Sirve para pasear, conducir, ver el tráfico y los peatones, recorrer ocho monumentos y completar tres misiones sin instalar nada ni crear una cuenta. Todo corre en el navegador, sin servidor ni telemetría.
 
 ## Decisiones técnicas
 
-- **Datos reales**: 10.424 edificios y 25.560 tramos de calle, con su atribución ODbL visible en la aplicación.
+- **Datos reales:** calles, edificios y alturas de OpenStreetMap, con la atribución ODbL visible en la aplicación.
 - **Tráfico y peatones sobre el grafo de calles**, con búsqueda de rutas A* y respeto de los sentidos de circulación.
-- **Física en diferido**: el motor Rapier solo se carga cuando se conduce por primera vez.
+- **Física en diferido:** el motor Rapier solo se carga cuando se conduce por primera vez.
 - **Audio procedural** con WebAudio, sin ficheros de sonido, y guardado local validado.
-- **Rendimiento**: celdas, descarte por frustum y niveles de detalle. Pasó de 4 a unos 20 FPS en un renderizado por software de calidad baja.
+- **Rendimiento:** celdas, descarte por frustum y niveles de detalle. Pasó de 4 a unos 20 FPS en un renderizado por software de calidad baja.
 
 ## Medido
 

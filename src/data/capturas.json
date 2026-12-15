@@ -20,22 +20,22 @@
       }
     ]
   },
-  "entrenolab": {
-    "titulo": "EntrenoLab",
+  "trainlab": {
+    "titulo": "TrainLab",
     "fuente": "demo publicada, 390×844",
     "capturas": [
       {
-        "archivo": "/projects/entrenolab/390-inicio.png",
-        "alt": "Inicio de EntrenoLab con el club de ejemplo",
+        "archivo": "/projects/trainlab/390-inicio.png",
+        "alt": "Inicio de TrainLab con el club de ejemplo",
         "pie": "El inicio de la demo en móvil, con el club de ejemplo y el resumen."
       },
       {
-        "archivo": "/projects/entrenolab/390-plantilla.png",
+        "archivo": "/projects/trainlab/390-plantilla.png",
         "alt": "Plantilla del club con minutos y partidos",
         "pie": "La plantilla a 390 px, con minutos, partidos y estado de cada jugador."
       },
       {
-        "archivo": "/projects/entrenolab/390-sesiones.png",
+        "archivo": "/projects/trainlab/390-sesiones.png",
         "alt": "Sesiones de entrenamiento del club",
         "pie": "Las sesiones en móvil, con el catálogo de ejercicios y la sesión abierta."
       }

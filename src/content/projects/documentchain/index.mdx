@@ -1,16 +1,15 @@
 ---
 type: project
+orden: 6
 title: DocumentChain
-description: Trabajo de Fin de Grado sobre documentos cifrados, historial de versiones
-  y permisos con Ethereum e IPFS.
+description: Trabajo de Fin de Grado sobre documentos cifrados, historial de versiones y permisos con Ethereum e IPFS.
 tagline: Guardar documentos cifrados y conservar un registro de sus versiones y permisos.
 repo: https://github.com/davidperezvelasco/DocumentChain
 color: '#f0522d'
 status: complete
 year: '2026'
 role: TFG · arquitectura y desarrollo completo
-highlight: Prototipo académico de TFG, con código, entorno Docker y documentación disponibles en
-  GitHub.
+highlight: Prototipo académico de TFG, con código, entorno Docker y documentación disponibles en GitHub.
 stack:
 - Solidity
 - Ethereum
@@ -18,77 +17,57 @@ stack:
 - React
 - Node.js
 - Docker
-order: 9
-featured: false
 image: /projects/documentchain/01-portada.png
-imageAlt: Portada de DocumentChain con el registro documental en blockchain
+imageAlt: Portada de DocumentChain con el acceso a la verificación y el registro de documentos
 captures:
 - src: /projects/documentchain/flujo-versiones.png
-  alt: Ficha de un documento de DocumentChain con la pestaña Versiones, la versión 2 activa y la versión 1
-  caption: Un acta con dos versiones; la segunda se subió cifrada con un comentario y se registró en la cadena.
+  alt: 'Ficha de un documento de DocumentChain con la pestaña Versiones, la versión 2 activa y la versión 1'
+  caption: 'Un acta con dos versiones; la segunda se subió cifrada con un comentario y se registró en la cadena.'
 - src: /projects/documentchain/flujo-historial-cadena.png
-  alt: Historial de un documento con cuatro eventos y el hash de la transacción de cada uno
-  caption: El historial del mismo documento sale de la cadena local, con el hash de cada transacción; incluye el permiso concedido y retirado.
+  alt: 'Historial de un documento con cuatro eventos y el hash de la transacción de cada uno'
+  caption: 'El historial del mismo documento sale de la cadena local, con el hash de cada transacción; incluye el permiso concedido y retirado.'
 - src: /projects/documentchain/flujo-verificacion-ok.png
-  alt: Resultado «Documento verificado» al subir el archivo de la versión 2
+  alt: 'Resultado «Documento verificado» al subir el archivo de la versión 2'
   caption: 'Verificar por archivo, con el mismo PDF: el hash coincide con el registrado y aparecen el propietario y la versión.'
 - src: /projects/documentchain/flujo-verificacion-alterado.png
-  alt: Resultado «Documento no encontrado» al subir una copia modificada del mismo PDF
-  caption: La misma acta con unos bytes añadidos ya no coincide con nada de lo registrado.
-clave: Registra documentos cifrados con versiones y permisos en contratos; la red
-  es local y no hay auditoría externa.
+  alt: 'Resultado «Documento no encontrado» al subir una copia modificada del mismo PDF'
+  caption: 'La misma acta con unos bytes añadidos ya no coincide con nada de lo registrado.'
+- src: /projects/documentchain/390-portada.webp
+  alt: 'Portada de DocumentChain en móvil con el botón «Verificar Documento» y el acceso a la cuenta'
+  caption: 'La portada en móvil, con la verificación de un documento como acción principal.'
+clave: 'Registra documentos cifrados con versiones y permisos en contratos; la red es local y no hay auditoría externa.'
 thumb: /projects/documentchain/thumb.png
 ---
 
-DocumentChain es mi Trabajo de Fin de Grado. Explora cómo gestionar documentos cifrados y mantener un registro de sus versiones, permisos y operaciones usando Ethereum e IPFS.
+DocumentChain es mi Trabajo de Fin de Grado. Sirve para guardar documentos cifrados y dejar constancia de sus versiones, permisos y operaciones sin subir el contenido a la cadena: el archivo se cifra en el navegador, se almacena en IPFS y en Ethereum solo quedan el hash, las versiones y los permisos. La red que se usa en la demo es local, así que es un prototipo académico y no un servicio listo para una empresa.
 
-## Qué es, para qué sirve y qué he hecho
+## Cómo funciona
 
-**Qué es.** Mi Trabajo de Fin de Grado: gestión documental con blockchain e IPFS. Los documentos se cifran en el cliente, las versiones y los permisos se registran en contratos y el contenido se guarda fuera de la cadena.
-
-**Para qué sirve.** Para estudiar y demostrar cómo se registra un documento y se conserva la traza de sus versiones y accesos. **No sirve tal cual para uso empresarial**: la red es local y no hay auditoría externa.
-
-**Qué he hecho yo.** La arquitectura, los contratos en Solidity, el cifrado en el cliente, el backend en Node, el frontend en React y el entorno Docker con Hardhat e IPFS.
-
-**Decisión que puedo señalar:** El documento se cifra en el cliente y a la cadena solo van el hash, las versiones y los permisos: el contenido nunca se publica.
-
-**Qué no he hecho.** No está desplegado, no ha pasado una auditoría de seguridad y no tiene usuarios reales. Los requisitos y la instalación están en el README del repositorio.
-
-## El recorrido de un documento
-
-El archivo se cifra antes de almacenarse en IPFS. Los contratos de Ethereum registran la información de versiones y permisos, y una aplicación web permite consultar los documentos y trabajar con ellos.
-
-El contenido y su registro se guardan en piezas distintas: el documento no se almacena dentro de la blockchain.
+El archivo se cifra antes de almacenarse en IPFS. Los contratos de Ethereum registran la información de versiones y permisos, y una aplicación web permite consultar los documentos y trabajar con ellos. El contenido y su registro viven en piezas distintas: el documento nunca se publica en la cadena.
 
 ## Qué incluye
 
 - Subida y consulta de documentos cifrados.
 - Versiones y trazabilidad de las operaciones.
 - Permisos para compartir acceso.
-- Almacenamiento cifrado en IPFS mediante un proveedor configurable: en el proyecto, el servicio Pinata; el código admite también un nodo propio.
+- Almacenamiento cifrado en IPFS mediante un proveedor configurable: el proyecto usa Pinata y el código admite también un nodo propio.
 - Interfaz web y un entorno de ejecución con Docker.
 
 ## Decisiones del trabajo
 
-El proyecto combina cifrado en el cliente, contratos en Solidity y almacenamiento distribuido. La coordinación entre estas piezas fue una parte importante del TFG, especialmente al actualizar o retirar contenido.
+El proyecto combina cifrado en el cliente, contratos en Solidity y almacenamiento distribuido. Coordinar esas piezas fue una parte importante del TFG, sobre todo al actualizar o retirar contenido.
 
-## Disponibilidad
+## Disponibilidad y límites
 
-El trabajo académico se entregó como TFG en 2025. [El repositorio](https://github.com/davidperezvelasco/DocumentChain) contiene el código y las instrucciones para reproducir el entorno.
+[El repositorio](https://github.com/davidperezvelasco/DocumentChain) contiene el código y las instrucciones para reproducir el entorno. No hay una aplicación pública desplegada, no ha pasado una auditoría de seguridad y no tiene usuarios reales.
 
-No tiene una aplicación pública desplegada. Utiliza una red de desarrollo y su alcance es el de un prototipo académico.
+Las cuatro capturas de escritorio son de la ejecución local del 11/12/2026: backend y frontend en local, y PostgreSQL, Hardhat e IPFS (nodo Kubo) en Docker. No hay demo pública ni imágenes de maqueta. La captura de móvil corresponde a la portada de esa misma ejecución.
 
-Las cuatro capturas de esta ficha son de la ejecución local del 11/12/2026: backend y frontend en
-local, y PostgreSQL, Hardhat e IPFS (nodo Kubo) en Docker. No hay demo pública ni imágenes de
-maqueta; el código que se ve es el del repositorio público más las correcciones de una rama local.
-
-**Pruebas del contrato:** la memoria cita 127; la copia pública trae 108 y, al ejecutarlas, pasan 106
-y fallan 2 (archivar y desarchivar un documento que ya estaba en ese estado). El detalle está en la
-pestaña «El TFG».
+Las pruebas del contrato tienen una diferencia entre la memoria y la copia pública: la memoria cita 127; la copia pública trae 108 y, al ejecutarlas, pasan 106 y fallan 2 (archivar y desarchivar un documento que ya estaba en ese estado). El detalle está en la pestaña «El TFG».
 
 ## Cómo probarlo en local
 
-Solo hace falta **Docker Desktop** y Git. El repositorio arranca entero con un comando y viene con datos de demostración:
+Solo hace falta **Docker Desktop** y Git. El repositorio arranca con un comando y viene con datos de demostración:
 
 ```bash
 git clone https://github.com/davidperezvelasco/DocumentChain.git
@@ -96,21 +75,17 @@ cd DocumentChain
 docker compose up --build      # o iniciar.cmd / iniciar.ps1 / iniciar.sh
 ```
 
-Levanta PostgreSQL, un nodo blockchain local (Anvil) con el contrato desplegado automáticamente, IPFS, el backend y la web, y al terminar muestra la dirección que hay que abrir. La primera vez tarda unos 5 minutos (descarga e imágenes); después, un minuto y medio.
+Levanta PostgreSQL, un nodo blockchain local (Anvil) con el contrato desplegado automáticamente, IPFS, el backend y la web, y al terminar muestra la dirección que hay que abrir. La primera vez tarda unos 5 minutos por las descargas e imágenes; después, alrededor de minuto y medio.
 
-- **Usuario de demo:** `demo` / `Demo1234!`, con un acta de dos versiones ya registradas en la cadena, para ver el historial y la verificación nada más entrar.
+- **Usuario de demo:** `demo` / `Demo1234!`, con un acta de dos versiones ya registradas en la cadena para ver el historial y la verificación al entrar.
 - **Sin MetaMask:** la demo firma con una cuenta de prueba del nodo local. MetaMask sigue disponible si se quiere.
-- **La cadena se conserva** entre reinicios; la verificación comprueba contra la cadena, y el arranque avisa si la base de datos y la cadena no casan.
+- **La cadena se conserva** entre reinicios; la verificación comprueba contra la cadena y el arranque avisa si la base de datos y la cadena no coinciden.
 - **Comprobado:** arranque desde un clon limpio, 20 de 20 comprobaciones automáticas (`verify-demo.js`) y el recorrido completo en navegador: entrar, ver versiones, verificar un documento auténtico y uno alterado, subir y versionar.
 
 Es una demo para el propio equipo: los puertos solo escuchan en `127.0.0.1`. El [README](https://github.com/davidperezvelasco/DocumentChain#readme) explica el recorrido de dos minutos, cómo parar, reanudar y borrar, y los problemas frecuentes.
 
-## Enfoque y qué no
-
-Despliega una **blockchain local** para la demostración: sirve para estudiar el flujo de registro, versiones y permisos, pero no está preparada como servicio empresarial tal como está. La instalación y los requisitos exactos están en el README del repositorio.
-
 ## Fases
 
-- **Hecho:** contratos en Solidity, cifrado en cliente, backend Node, frontend React y entorno Docker con Hardhat e IPFS.
+- **Hecho:** contratos en Solidity, cifrado en el cliente, backend Node, frontend React y entorno Docker con Hardhat e IPFS.
 - **Hecho:** flujo de subida, versiones y permisos probado en local con red propia.
 - **Pendiente:** despliegue en red pública, auditoría de seguridad y pruebas con usuarios reales.

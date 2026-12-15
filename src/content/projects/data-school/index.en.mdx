@@ -1,16 +1,14 @@
 ---
 type: project
+orden: 7
 lang: en
 title: Data School
-description: 'A data and AI portal with verified material and an ordered catalogue:
-  every sheet has executed code and every dataset has a licence and provenance.'
-tagline: A data and AI portal where every published figure has executed code and a
-  test behind it.
+description: A data and AI portal with verified material and an ordered catalogue; every study sheet includes executed code and every dataset has a licence and provenance.
+tagline: Study data and AI with sheets that include the code behind every figure and datasets with a licence and provenance.
 demo: https://davidperezvelasco.github.io/data-school-site/
 repo: https://github.com/davidperezvelasco/data-school
 image: /projects/data-school/01-portada.png
-imageAlt: Data School report with population and GDP-per-capita charts for five economies,
-  2000 versus 2023
+imageAlt: Data School home page with the search box, syllabus phases and links to the syllabus and projects
 color: '#1d6fa3'
 status: active
 year: '2026'
@@ -27,87 +25,51 @@ stack:
 - Playwright
 - PWA
 - Python
-order: 10
-featured: false
 captures:
 - src: /projects/data-school/390-portada.png
-  alt: Data School home screen with figures and main links
-  caption: The Data School home on mobile with figures and main entries.
+  alt: 'Data School home screen on mobile with figures and main links'
+  caption: 'The Data School home on mobile with figures and main entries.'
 - src: /projects/data-school/390-proyectos.png
-  alt: Data School project catalogue
-  caption: The project catalogue at 390 px with filters and cards.
+  alt: 'Data School project catalogue on mobile'
+  caption: 'The project catalogue at 390 px with filters and cards.'
 - src: /projects/data-school/390-aprender.png
-  alt: Data School learning path
-  caption: The learning path on mobile with stops and duration.
+  alt: 'Data School learning path on mobile'
+  caption: 'The learning path on mobile with stops and duration.'
+- src: /projects/data-school/02-temario.webp
+  alt: 'Data School syllabus page with 459 topics grouped by level and phase and the count of topics read'
+  caption: 'The syllabus groups the 459 sheets by level and phase; from there you can open each sheet or review what you missed.'
+- src: /projects/data-school/03-proyectos.webp
+  alt: 'Data School project catalogue with filters by collection, level and role and cards showing duration and result'
+  caption: 'The project catalogue filters by collection, level and role; each card shows duration and what is delivered.'
 thumb: /projects/data-school/thumb.png
 ---
 
-Data School has two parts: a study and practice portal for data and AI, and the ordered catalogue of
-the content that feeds it. The rule is the same in both: nothing goes in without executed code, a
-licence and a test that backs it up.
+Data School is a portal for studying data and artificial intelligence with material you can check. Every study sheet includes the code that produces its figures and every dataset has a licence and provenance; if a number cannot be reproduced, it is not published. I built the catalogue, the portal, the datasets and the automated checks.
 
-## What it is, what it is for and what I built
+## What is inside
 
-**What it is.** A data and AI portal with study sheets, licensed datasets and the code behind every figure so it can be reproduced.
+The portal has a syllabus of 459 sheets across 13 phases (`f00` to `f12`), from mathematical foundations to communication and career. Each sheet carries frontmatter with an identifier, phase, level, routes, prerequisites, tags, summary and sources. There is a learning index with hours and prerequisites, downloadable packages with their own verifier and search with synonyms.
 
-**What it is for.** To study data with verifiable material: every published number has the code that produces it and the dataset source underneath.
+The catalogue gathers 32 checked sources with licence, cost, language and status; 15 only allow a link and our own summary, so they are not copied. It also publishes 10 synthetic datasets under CC0-1.0, with SHA-256 checksum, fixed-seed generator and quality profile.
 
-**What I built.** The catalogue and its content pipeline, the datasets and their quality sheets, search, the PWA and the automated checks that validate the manifest, links and nulls.
+## How it is maintained
 
-**Decision I can point to:** Every published figure carries the script that produces it and the dataset it comes from; if it cannot be reproduced, it is not published.
-
-**What I did not do.** The datasets belong to third parties and keep their licence: I do not create them. It is not a platform with accounts and it does not issue certificates; some content is still pending.
-
-## The problem
-
-Learning data and AI is easy to start and hard to prove: courses stay in videos and projects stay in
-notebooks nobody can open. The material itself was spread across five different origins, with
-duplicated content and no shared rule for licences, data or tests.
-
-## Approach
-
-- **Publishes** a portal with 459 sheets, downloadable packages with their own verifier and a
-  learning index with hours and prerequisites; search handles synonyms.
-- **Orders the catalogue**: 32 checked sources with licence, cost, language and status; 15 only allow
-  a link and our own summary, so they are not copied.
-- **Publishes its own data**: 10 synthetic datasets under CC0-1.0, with SHA-256 checksum, a fixed-seed
-  generator and a quality profile.
-- **Checks**: a link checker with a weekly task and decision documents (`ESPECIFICACION.md`,
-  `DECISIONES.md`, `DOCTRINA-CALIDAD.md`) recording what enters and what is dropped.
-
-## Data and data model
-
-- **Portal model:** sheets ↔ phases ↔ routes ↔ prerequisites; projects with a package, rubric and
-  milestones; packages with verified bytes and `sha256`.
-- **13 phases** (`f00`–`f12`), from mathematical foundations to communication and career. Each sheet
-  carries frontmatter with `id`, `titulo`, `fase`, `nivel`, `rutas`, `prerequisitos`, `tags`,
-  `resumen` and `fuentes`.
-- **Figures with provenance:** 350 Python scripts generate 370 SVGs and each figure points to its
-  source.
+- **Model:** sheets, phases, routes and prerequisites; projects with a package, rubric and milestones; packages with verified bytes and `sha256`.
+- **Figures with provenance:** 350 Python scripts generate 370 SVGs and each figure points to its source.
 - **Entry rule:** every concept with executed code; every dataset with a licence and provenance.
-- **Automated gates:** checks for usability, spacing, library, downloads and offline use; ZIP
-  validation against the manifest.
-- **Data quality:** 10/10 CSVs load, 63/63 columns and types correct, 0 nulls and 0 duplicates; 82
-  links checked (79 live, 3 redirect, 0 dead).
+- **Automated checks:** usability, spacing, library, downloads and offline use; ZIP validation against the manifest.
+- **Data quality:** 10 of 10 CSVs load, 63 of 63 columns and types correct, 0 nulls and 0 duplicates; 82 links checked (79 live, 3 redirect, 0 dead).
+- **Decision documents:** `ESPECIFICACION.md`, `DECISIONES.md` and `DOCTRINA-CALIDAD.md` record what enters and what is dropped. One correction is noted: the "link-only" sources are 15, not 11.
 
-## What I learned building it
+## What I learned
 
-- **Data models and Data Marts:** the sheet–phase–route–prerequisite relationship, packages with
-  `sha256` and datasets with a sheet and a quality profile.
-- **ETL:** Markdown and YAML turned into semantic HTML, a search index, a glossary, datasets and an
-  offline manifest.
-- **KPIs and coverage:** coverage measured per phase and per dataset, with a count of checks in every
-  automated gate.
-- **Quality and debugging:** ZIP validation against the manifest, 0 nulls and 0 duplicates in the
-  CSVs, a link checker and a documented correction of a wrong figure (the "link-only" sources are
-  15, not 11).
+- **Data models:** the sheet–phase–route–prerequisite relationship, packages with `sha256` and datasets with a sheet and a quality profile.
+- **ETL:** Markdown and YAML turned into semantic HTML, a search index, a glossary, datasets and an offline manifest.
+- **Coverage:** measured per phase and per dataset, with a count of checks in every automated gate.
+- **Quality:** ZIP validation against the manifest, 0 nulls and 0 duplicates in the CSVs, a link checker and a documented correction of a wrong figure.
 
 ## Availability and limits
 
-**Done and verifiable:** portal published on GitHub Pages with the index, search and downloadable
-packages; catalogue consolidated and measured from five origins; automated gates green. No GitHub
-Actions: everything runs locally.
+**Done and verifiable:** portal published on GitHub Pages with the index, search and downloadable packages; catalogue consolidated and measured from five origins; automated checks green. No GitHub Actions: everything runs locally.
 
-**Pending:** 9 legal fields for the site owner that the portal itself marks as missing, a dark theme
-in progress, ten project sheets still to complete and a real usage metric (downloads and sessions) to
-turn coverage into impact.
+**Pending:** 9 legal fields for the site owner that the portal itself marks as missing, a dark theme in progress, ten project sheets still to complete and a real usage metric (downloads and sessions) to turn coverage into impact. The datasets belong to third parties and keep their licence; I do not create them. The portal has no accounts and some content is still pending.

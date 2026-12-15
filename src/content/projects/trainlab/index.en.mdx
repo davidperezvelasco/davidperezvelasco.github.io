@@ -1,0 +1,71 @@
+---
+type: project
+orden: 8
+lang: en
+title: TrainLab
+description: 'A web app for youth and amateur football coaches: tactics board, exercise library, sessions with attendance, squad, matches, fines and expenses, and local videos.'
+tagline: Plan sessions, draw drills and keep the team squad, matches and accounts on a computer or phone.
+demo: https://davidperezvelasco.github.io/entrenolab-demo/
+color: '#274c77'
+status: active
+year: '2026'
+role: 'Own commercial project: product, frontend and testing'
+highlight: 'Working demo with 18 of 18 E2E tests and 50 unit tests passing; data is stored only in the browser.'
+tags:
+- product
+- frontend
+- testing
+stack:
+- Angular
+- TypeScript
+- PWA
+- IndexedDB
+- Playwright
+image: /projects/trainlab/1280-01-inicio.webp
+imageAlt: TrainLab home dashboard with training and match attendance, recent form, pending fines and next session for Juvenil A
+captures:
+- src: /projects/trainlab/1280-01-inicio.webp
+  alt: 'TrainLab home dashboard for Juvenil A with training and match attendance, recent form, pending fines and next session'
+  caption: 'The home page summarises the active team: attendance, recent form, pending fines, next session and next match.'
+- src: /projects/trainlab/1280-03-sesion.webp
+  alt: 'Session editor for "Presión alta y salida" with one exercise block, 15 minutes, attendance list and print button'
+  caption: 'The session editor brings blocks, total duration, notes and attendance together; printing uses the browser print dialog.'
+- src: /projects/trainlab/1280-04-pizarra.webp
+  alt: 'TrainLab tactics board for "Salida bajo presión": full pitch, numbered players, a cone and a passing arrow'
+  caption: 'The tactics board lets you place players, equipment and drawings, and save the drill to the library.'
+- src: /projects/trainlab/1280-05-biblioteca.webp
+  alt: 'TrainLab exercise library with "Salida bajo presión" and the new exercise button'
+  caption: 'The library stores drills and opens them on the board for editing.'
+- src: /projects/trainlab/1280-08-economia.webp
+  alt: 'TrainLab finance screen with pending collection, collected amount, expenses, balance, a partial fine and a balls expense'
+  caption: 'Finance brings the team fines, payments, expenses and sanctions together on one screen.'
+- src: /projects/trainlab/390-01-inicio.webp
+  alt: 'TrainLab home on a 390 px mobile screen with attendance, recent form, pending fines and next session cards'
+  caption: 'The mobile home page, with the bottom navigation between Home, Sessions, Board, Team and More.'
+thumb: /projects/trainlab/thumb.webp
+---
+
+TrainLab is a web app for youth and amateur football coaches. It brings together a tactics board, an exercise library, session planning with attendance, the squad, matches, a record of fines and expenses, and local videos for reviewing plays. It works on desktop and mobile.
+
+## What you can do
+
+- **Home:** dashboard with training and match attendance, recent form, pending fines, next session and next match.
+- **Sessions:** list and week view, editor with exercise blocks, total duration, notes, ordering and attendance; printing or PDF output uses the browser print dialog.
+- **Tactics board:** pitches, players, equipment, drawing, animated phases, PNG export and saving to the library.
+- **Library:** search exercises by title, goal or tag; open them on the board for editing.
+- **Team:** squad and players, matches, finance with fines, payments, expenses and sanctions, and local videos with bookmarks.
+- **Account:** sign-in, team creation, settings and legal pages.
+
+## Demo and tests
+
+It is currently a working demo: you can create a local account, set up a team and walk through the full flow with data stored only in the browser. The public demo is at [the demo site](https://davidperezvelasco.github.io/entrenolab-demo/); the interface matches the development build.
+
+Checked on 15 Dec 2026: 50 unit tests pass and 18 of 18 E2E tests cover sign-in, teams, squad, matches, finance, videos, board and sessions. The development build was tested locally under `/entrenolab-demo/`, and the public demo was checked at 390 px: local sign-up, team creation, home and board work with no console or network errors.
+
+## Limits and what is missing
+
+Production with Supabase is not certified: the SQL migration has not been applied, and real email/SMTP sign-in, confirmation, password recovery, real account deletion and cross-device sync have not been tested against the real project. Cloud sync only has a unit test with a simulated backend.
+
+There is no club multi-user support with roles, coordinators, billing, subscriptions or payment gateway. Fines and expenses are an internal record: TrainLab does not hold funds. Video is a local blob limited to 150 MB; video analysis, remote video hosting, GIF or WebM export and advanced editing are not implemented. Legal pages are pilot templates with owner, tax ID, address and contact email still missing, and they need professional review; fines in youth categories need legal and ethical review.
+
+The demo repository keeps the name `entrenolab-demo`, and its base href and canonical links will stay that way until it is renamed. Opening an internal route directly on GitHub Pages returns the static 404, which loads the app as a fallback. The source code is in a private repository and is not published.

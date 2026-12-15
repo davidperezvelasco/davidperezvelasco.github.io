@@ -1,9 +1,10 @@
 ---
 type: project
+orden: 11
 lang: en
 title: DevOps Platform
-description: An internal platform with a task app (API, worker, web and Postgres) that goes through Compose, Kubernetes with Helm, GitOps with Argo CD, Kyverno policies, observability and Terraform.
-tagline: A reproducible base to deploy my other projects, with evidence for every piece.
+description: An internal platform with a task app (API, worker, web panel and Postgres) deployed with Docker Compose and Kubernetes, with observability, GitOps, admission policies, Terraform and CI.
+tagline: A reproducible base to deploy my other projects, with evidence for every piece and limits in plain sight.
 image: /projects/plataforma-devops/grafana-1280.png
 imageAlt: Grafana dashboard with healthy targets, HTTP requests and tasks created and completed
 thumb: /projects/plataforma-devops/thumb.png
@@ -23,36 +24,55 @@ stack:
 - Argo CD
 - Kyverno
 - Terraform
-order: 30
-featured: false
 captures:
 - src: /projects/plataforma-devops/grafana-1280.png
-  alt: Grafana dashboard with real data from the application
-  caption: Grafana with healthy targets, HTTP requests and tasks created and completed.
+  alt: 'Grafana dashboard with healthy targets, HTTP requests and tasks created and completed'
+  caption: 'Grafana with real data from the API and the worker: healthy targets, HTTP requests and tasks created and completed.'
+- src: /projects/plataforma-devops/web-panel.webp
+  alt: 'Taller web panel at 1280 px showing a task completed by the worker'
+  caption: 'The task panel served by nginx in Docker Compose: a task created in the web panel is completed by the worker.'
 - src: /projects/plataforma-devops/argo-cd-1280.png
-  alt: Argo CD with the taller-gitops-demo application in sync
-  caption: Argo CD syncs from a local git repository and leaves the application Synced and Healthy.
+  alt: 'Argo CD with the taller-gitops-demo Application in Synced and Healthy state'
+  caption: 'Argo CD syncs a demo Application (a ConfigMap) from a local git repository and leaves it Synced and Healthy; the full production chart was not synced.'
 - src: /projects/plataforma-devops/tempo-1280.png
-  alt: Trace of the POST /api/tareas request in Grafana Tempo
-  caption: The trace is found from the trace_id that appears in the Loki logs.
+  alt: 'Trace of the POST /api/tareas request from taller-api in Grafana Tempo'
+  caption: 'Grafana Explore with Tempo shows the POST /api/tareas trace from taller-api (15 ms), found by the trace_id that appears in the Loki logs.'
+- src: /projects/plataforma-devops/grafana-movil.webp
+  alt: 'The same Grafana dashboard on a 390 px mobile screen'
+  caption: 'The same Grafana view at 390 px.'
 ---
 
-It is built so that every piece it claims comes with its command and its output. A task app (Python API, worker, nginx web panel and Postgres) goes through Compose locally, a kind cluster with ingress-nginx and Helm, Argo CD, Kyverno, Terraform and CI. Radar IA, Pulso and Salamanca abierta are meant to run as workloads on top of it.
+Taller is an internal platform for practising and demonstrating how a task application moves from a laptop to a cluster, with tests and measurements at every step. It is used to deploy other projects and to separate what actually works from what is only defined. The sample application has a Python API, a worker, an nginx web panel and a Postgres database.
+
+## What the screenshots show
+
+The flow starts in the web panel: a task is created, the worker moves it from pending to completed, and metrics, logs and traces reach the observability stack. In the kind cluster, the same application is served through ingress-nginx and Argo CD syncs a demo Application from a local git repository.
+
+- **Grafana:** healthy targets, HTTP requests, and tasks created and completed, with real data from the API and the worker.
+- **Web panel:** the task completed by the worker after being created in the web panel.
+- **Argo CD:** the `taller-gitops-demo` Application in `Synced` and `Healthy` state, synced from a local git repository with a sample ConfigMap.
+- **Tempo:** the `POST /api/tareas` trace from `taller-api` (15 ms), located by the `trace_id` that appears in the Loki logs.
+- **Grafana on mobile:** the same dashboard view at 390 px.
 
 ## What has been checked
 
-- **Kyverno with CEL.** The policies were migrated to `ValidatingPolicy`. In the cluster, a pod with no resource limits, one using `:latest` and an initContainer without resources are denied; a correct pod passes.
-- **A real SLO alert.** Scaling the API to zero replicas turned the Prometheus `ApiCaida` alert to `firing` after a minute, and restoring it left the alert list empty.
-- **Linked logs and traces.** The API writes `trace_id` in every log line. From Loki the trace opens in Tempo, and back to the logs.
-- **Retention.** Read from the live configuration: 7 days in Prometheus, Loki and Tempo. On a temporary Loki instance, a 48-hour-old log went from 2 entries to 0 in 40 seconds.
-- **Persistence.** The Loki and Tempo containers were recreated and the earlier log and trace were still there.
-- **GitOps.** Argo CD synced a local git repository and the application ended up `Synced` and `Healthy`.
-- **Terraform 1.9.8.** Clean `fmt`, `validate` in 3 environments, tests 3/3 and 1/1, and a `plan` of 2 resources to add, not applied.
+- **Task app in Docker Compose:** database, API, worker and web panel; a task created in the web panel is completed by the worker. The 13 API tests with the OpenTelemetry SDK pass.
+- **Real Kubernetes cluster:** kind v0.24.0 with Kubernetes v1.30.0. The full application is deployed in the `taller` namespace with db, api, worker and web at `1/1 Running`; the worker completes a task inside the cluster and ingress-nginx returns HTTP 200 with `Host: taller.local`.
+- **Observability:** the API writes a `trace_id` into every log and exports traces over OTLP. Loki logs lead to the same `trace_id` in Tempo and the Grafana configuration links logs and traces; that configuration was checked through the Grafana API, not by clicking in the UI.
+- **Availability alert:** with Prometheus in kind and the `taller-disponibilidad` rule group (5 rules), scaling the API to zero replicas turned the `ApiCaida` alert to `firing`; restoring it left the alert list empty.
+- **Persistence and retention:** recreating the Loki and Tempo containers preserved the earlier log and trace. Active retention is 7 days in Prometheus, Loki and Tempo. On a temporary Loki instance, a 48-hour-old log went from 2 entries to 0 in 40 seconds.
+- **Argo CD and cert-manager:** cert-manager v1.16.3 with 3 of 3 pods running; Argo CD with 7 of 7 pods. The real sync tested is the local `taller-gitops-demo` Application; the production Application still has a placeholder `repoURL` and syncs nothing real.
+- **Kyverno v1.20 with CEL:** two `ValidatingPolicy` resources (`require-resource-limits` and `forbid-latest-tag`) deny a pod with no resource limits, one using `:latest` and an initContainer without resources, and accept a correct pod. The policies were removed after the test to unblock Argo CD.
+- **Radar IA as a workload:** its Helm chart was installed in kind and the deployment reached `1/1 Ready`; the health check returns `{"ok":true,"documentos":8303,"proveedor_vector":"tfidf-svd"}`. The SLO rules for workloads are defined but not operational because Radar IA exposes JSON metrics, not Prometheus format.
+- **Terraform 1.9.8:** clean `fmt`, successful `init -backend=false` and `validate` in three environments, tests 3/3 and 1/1, and a `plan` of 2 resources to add, not applied. Nothing was applied to Hetzner.
+- **CI:** `actionlint` exits without errors and the workflows define tests, manifests, Terraform, Trivy and SBOM images, GHCR publication, cosign signing and promotion of the same digest. Running locally with `act` does not reach the test job because this machine denies the process access to the Docker Desktop named pipe.
 
-## A bug that showed up in testing
+## A bug found while testing
 
-In kind the web pod started as `1/1` but went into CrashLoop: nginx resolved the Compose name `api`, and the Kubernetes Service is named differently. An alias Service fixed it, and the `/api/readyz` proxy, which returned 404, was fixed too.
+In kind the web pod started as `1/1` but went into CrashLoop: nginx resolved the Compose name `api`, and the Kubernetes Service has a different name. An alias Service fixed it. The `/api/readyz` proxy was also fixed after returning 404; it now returns `{"estado":"listo"}`.
 
-## Availability and limits
+## Limits and what is not verified
 
-Working and tested locally, unpublished. The GitHub publish and promote steps (no GHCR, cosign or OIDC), `terraform apply`, real cert-manager certificates and accelerated Tempo retention were not run. Radar IA and Pulso do not emit Prometheus-format metrics, so their rules are defined but not operational. `act` cannot start the test job on this machine because of a Docker Desktop socket permission.
+It works and has been tested locally, without publishing. The GitHub publish and promote steps (no GHCR, cosign or OIDC), `terraform apply`, real cert-manager certificates and accelerated Tempo retention were not run. The 7-day retention was checked by reading the live configuration and with accelerated deletion in Loki, not by waiting seven days.
+
+`act` cannot start the test job on this machine because of a Docker Desktop socket permission. The Kyverno policies were tested live and removed afterwards; the kind node was stopped at the end. Terraform's default `cx22` type is discontinued and the successor `CX23` is waiting for a decision. Docker Desktop's VM memory (~4.8 GiB) forced other stacks to be stopped while working with the full cluster.

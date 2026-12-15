@@ -1,5 +1,6 @@
 ---
 type: project
+orden: 10
 lang: en
 title: Salamanca abierta
 description: An open-city explorer in the browser with the real Salamanca, built from OpenStreetMap data and modelled procedurally in 3D.
@@ -22,26 +23,36 @@ stack:
 - Rapier
 - Vite
 - Playwright
-order: 15
-featured: false
 captures:
 - src: /projects/salamanca-abierta/plaza-mayor-1280.png
-  alt: Procedurally modelled Plaza Mayor with arches and balconies
-  caption: The Plaza Mayor, with arches and balconies generated from data and rules.
+  alt: 'Procedurally modelled Plaza Mayor of Salamanca with arches and balconies and the objective, time and speed HUD'
+  caption: 'The Plaza Mayor, with arches and balconies generated from data and rules.'
+- src: /projects/salamanca-abierta/menu-1280.webp
+  alt: 'Salamanca abierta main menu with Explore Salamanca, Choose a mission and Settings, plus the OpenStreetMap ODbL attribution'
+  caption: 'The main menu shows the OpenStreetMap ODbL attribution before the city loads.'
+- src: /projects/salamanca-abierta/calle-1280.webp
+  alt: 'Narrow old-town street in Salamanca with extruded buildings and a parked car in the 3D view'
+  caption: 'Rúa Mayor, between the Plaza Mayor and the Casa de las Conchas, with buildings generated from real OpenStreetMap footprints.'
+- src: /projects/salamanca-abierta/coche-1280.webp
+  alt: 'Blue car driving along Calle Consuelo at 51 km/h with traffic and street furniture'
+  caption: 'Driving along Calle Consuelo: the physics engine loads the first time you get into the car.'
 - src: /projects/salamanca-abierta/mapa-2d-1280.png
-  alt: 2D map with real buildings and streets and points of interest
-  caption: The 2D map works offline and marks the monuments.
+  alt: '2D map with real buildings, streets and points of interest'
+  caption: 'The 2D map works offline and marks the monuments.'
+- src: /projects/salamanca-abierta/movil-juego-390.webp
+  alt: 'Game view on a 390 px mobile screen with touch controls, joystick and car, map and pause buttons'
+  caption: 'The mobile game view with touch controls and no overlaps in the HUD.'
 ---
 
-Salamanca abierta is a static application with no server, telemetry or accounts that loads the real city: streets, buildings and heights from OpenStreetMap, converted into a graph and extruded in 3D in the browser. You can walk, drive, watch traffic and pedestrians, visit eight monuments and complete three missions.
+Salamanca abierta is a browser app that rebuilds the city from real OpenStreetMap data: 10,424 buildings and 25,560 street segments turned into a 3D map. You can walk, drive, watch traffic and pedestrians, visit eight monuments and complete three missions without installing anything or creating an account. It all runs in the browser, with no server and no telemetry.
 
 ## Technical decisions
 
-- **Real data**: 10,424 buildings and 25,560 street segments, with the ODbL attribution visible in the app.
+- **Real data:** streets, buildings and heights from OpenStreetMap, with the ODbL attribution visible in the app.
 - **Traffic and pedestrians run on the street graph**, with A* routing that respects one-way streets.
-- **Lazy physics**: the Rapier engine only loads the first time you drive.
+- **Lazy physics:** the Rapier engine only loads the first time you drive.
 - **Procedural audio** with WebAudio, no sound files, and validated local saves.
-- **Performance**: cells, frustum culling and levels of detail. It went from 4 to about 20 FPS in low-quality software rendering.
+- **Performance:** cells, frustum culling and levels of detail. It went from 4 to about 20 FPS in low-quality software rendering.
 
 ## Measured
 

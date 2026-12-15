@@ -1,9 +1,9 @@
 ---
 type: project
+orden: 6
 lang: en
 title: DocumentChain
-description: A final degree project on encrypted documents, version history and permissions
-  with Ethereum and IPFS.
+description: A final degree project on encrypted documents, version history and permissions with Ethereum and IPFS.
 tagline: Store encrypted documents and keep a record of versions and permissions.
 repo: https://github.com/davidperezvelasco/DocumentChain
 color: '#f0522d'
@@ -18,74 +18,53 @@ stack:
 - React
 - Node.js
 - Docker
-order: 9
-featured: false
 image: /projects/documentchain/01-portada.png
-imageAlt: DocumentChain landing page with the blockchain document registry
+imageAlt: DocumentChain landing page with document verification and registry access
 captures:
 - src: /projects/documentchain/flujo-versiones.png
-  alt: DocumentChain document page on the Versions tab, with version 2 active and version 1
-  caption: A set of minutes with two versions; the second was uploaded encrypted with a comment and recorded on the chain.
+  alt: 'DocumentChain document page on the Versions tab, with version 2 active and version 1'
+  caption: 'A set of minutes with two versions; the second was uploaded encrypted with a comment and recorded on chain.'
 - src: /projects/documentchain/flujo-historial-cadena.png
-  alt: Document history with four events and the transaction hash for each one
-  caption: The same document's history comes from the local chain, with each transaction hash; it includes the permission granted and withdrawn.
+  alt: 'Document history with four events and the transaction hash for each one'
+  caption: 'The same document history comes from the local chain, with each transaction hash; it includes the permission granted and withdrawn.'
 - src: /projects/documentchain/flujo-verificacion-ok.png
   alt: '"Document verified" result after uploading the version 2 file'
-  caption: Verifying by file with the same PDF; the hash matches the registered one and the owner and version are shown.
+  caption: 'Verifying by file with the same PDF; the hash matches the registered one and the owner and version are shown.'
 - src: /projects/documentchain/flujo-verificacion-alterado.png
   alt: '"Document not found" result after uploading a modified copy of the same PDF'
-  caption: The same minutes with a few bytes added no longer match anything that was registered.
-clave: Registers encrypted documents with versions and permissions in contracts; the
-  network is local and there is no external audit.
+  caption: 'The same minutes with a few bytes added no longer match anything that was registered.'
+- src: /projects/documentchain/390-portada.webp
+  alt: 'DocumentChain mobile landing page with the "Verify document" button and account sign-in'
+  caption: 'The mobile landing page, with document verification as the main action.'
+clave: Registers encrypted documents with versions and permissions in contracts; the network is local and there is no external audit.
 thumb: /projects/documentchain/thumb.png
 ---
 
-DocumentChain is my final degree project. It explores managing encrypted documents and recording versions, permissions and operations using Ethereum and IPFS.
+DocumentChain is my final degree project. It stores encrypted documents and keeps a record of their versions, permissions and operations without putting the content on chain: the file is encrypted in the browser, stored in IPFS and only the hash, versions and permissions go to Ethereum. The network used in the demo is local, so it is an academic prototype rather than a service ready for a company.
 
-## What it is, what it is for and what I built
+## How it works
 
-**What it is.** My final degree project: document management with blockchain and IPFS. Documents are encrypted on the client, versions and permissions are recorded in contracts and the content is stored off-chain.
-
-**What it is for.** To study and demonstrate how a document is registered and how its version and access trail is kept. **It is not ready for business use as it stands**: the network is local and there is no external audit.
-
-**What I built.** The architecture, the Solidity contracts, client-side encryption, the Node backend, the React front end and the Docker environment with Hardhat and IPFS.
-
-**Decision I can point to:** The document is encrypted on the client and only the hash, versions and permissions go on-chain: the content is never published.
-
-**What I did not do.** It is not deployed, it has not passed a security audit and it has no real users. Requirements and installation are in the repository README.
-
-## A document's journey
-
-Files are encrypted before being stored in IPFS. Ethereum contracts record version and permission information, while a web application lets users view and manage documents.
-
-Content and its record are stored separately: the document itself does not live on the blockchain.
+The file is encrypted before being stored in IPFS. Ethereum contracts record version and permission information, and a web app lets users view and manage documents. Content and its record live in separate places: the document itself is never published on chain.
 
 ## What it includes
 
-- Uploading and viewing encrypted documents.
+- Upload and view encrypted documents.
 - Versions and operation history.
 - Permissions for sharing access.
-- Encrypted storage in IPFS through a configurable provider: the project uses the Pinata service, and the code also supports your own node.
+- Encrypted storage in IPFS through a configurable provider: the project uses Pinata and the code also supports your own node.
 - A web interface and a Docker execution environment.
 
 ## Project decisions
 
-The project combines client-side encryption, Solidity contracts and distributed storage. Coordinating these pieces was an important part of the work, especially when updating or removing content.
+The project combines client-side encryption, Solidity contracts and distributed storage. Coordinating those pieces was an important part of the thesis, especially when updating or removing content.
 
-## Availability
+## Availability and limits
 
-The thesis was submitted in 2025. [The repository](https://github.com/davidperezvelasco/DocumentChain) contains the code and instructions to reproduce its environment.
+[The repository](https://github.com/davidperezvelasco/DocumentChain) contains the code and instructions to reproduce the environment. There is no deployed public application, it has not passed a security audit and it has no real users.
 
-There is no deployed public application. It uses a development network and remains an academic prototype.
+The four desktop screenshots come from the local run of 11 Dec 2026: backend and frontend run locally, while PostgreSQL, Hardhat and IPFS (a Kubo node) run in Docker. There is no public demo and no mock-up imagery. The mobile screenshot shows the landing page from the same run.
 
-The four screenshots in this entry come from the local run of 11 Dec 2026: backend and frontend
-run locally, while PostgreSQL, Hardhat and IPFS (a Kubo node) run in Docker. There is no public demo
-and no mock-up imagery; the code shown is the public repository's code plus the fixes from a local
-branch.
-
-**Contract tests:** the thesis cites 127; the public copy ships 108 and, when run, 106 pass and 2
-fail (archiving and unarchiving a document that was already in that state). See the "The thesis" tab
-for details.
+Contract tests differ between the thesis and the public copy: the thesis cites 127; the public copy ships 108 and, when run, 106 pass and 2 fail (archiving and unarchiving a document that was already in that state). Details are in the "The thesis" tab.
 
 ## How to try it locally
 
@@ -97,18 +76,14 @@ cd DocumentChain
 docker compose up --build      # or iniciar.cmd / iniciar.ps1 / iniciar.sh
 ```
 
-It starts PostgreSQL, a local blockchain node (Anvil) with the contract deployed automatically, IPFS, the backend and the web app, and prints the address to open. The first run takes about 5 minutes (downloads and images); later runs, about a minute and a half.
+It starts PostgreSQL, a local blockchain node (Anvil) with the contract deployed automatically, IPFS, the backend and the web app, and prints the address to open. The first run takes about 5 minutes for downloads and images; later runs take about a minute and a half.
 
-- **Demo user:** `demo` / `Demo1234!`, with a two-version document already registered on chain, so history and verification show up straight away.
+- **Demo user:** `demo` / `Demo1234!`, with a two-version document already registered on chain so history and verification show up straight away.
 - **No MetaMask needed:** the demo signs with a test account from the local node. MetaMask is still supported.
-- **The chain persists** across restarts; verification checks against the chain, and startup warns if the database and the chain do not match.
+- **The chain persists** across restarts; verification checks against the chain and startup warns if the database and the chain do not match.
 - **Checked:** start from a clean clone, 20 of 20 automated checks (`verify-demo.js`) and the full browser walkthrough: sign in, view versions, verify an authentic and a tampered document, upload and version.
 
 It is a demo for your own machine: ports only listen on `127.0.0.1`. The [README](https://github.com/davidperezvelasco/DocumentChain#readme) covers the two-minute walkthrough, how to stop, resume and wipe, and common problems.
-
-## Approach and what it does not
-
-It runs a **local blockchain** for the demo: it is useful to study the registry, versioning and permissions flow, but it is not ready as an enterprise service as it stands. Exact installation steps and requirements are in the repository README.
 
 ## Phases
 

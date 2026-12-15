@@ -1,0 +1,70 @@
+---
+type: project
+orden: 8
+title: TrainLab
+description: 'Aplicación web para entrenadores de fútbol base y amateur: pizarra táctica, biblioteca de ejercicios, sesiones con asistencia, plantilla, partidos, multas y gastos, y vídeos locales.'
+tagline: Preparar sesiones, dibujar ejercicios y llevar la plantilla, los partidos y las cuentas del equipo desde el ordenador o el móvil.
+demo: https://davidperezvelasco.github.io/entrenolab-demo/
+color: '#274c77'
+status: active
+year: '2026'
+role: 'Proyecto comercial propio: producto, frontend y pruebas'
+highlight: 'Demo funcional con 18 de 18 pruebas E2E y 50 unitarias en verde; los datos se guardan en el navegador.'
+tags:
+- producto
+- frontend
+- pruebas
+stack:
+- Angular
+- TypeScript
+- PWA
+- IndexedDB
+- Playwright
+image: /projects/trainlab/1280-01-inicio.webp
+imageAlt: Panel de inicio de TrainLab con asistencia a entrenamientos y partidos, forma reciente, multas pendientes y próxima sesión del Juvenil A
+captures:
+- src: /projects/trainlab/1280-01-inicio.webp
+  alt: 'Panel de inicio de TrainLab con el equipo Juvenil A, asistencia al entrenamiento y a los partidos, forma reciente, multas pendientes y próxima sesión'
+  caption: 'El inicio resume el equipo activo: asistencia, forma reciente, multas pendientes, próxima sesión y próximo partido.'
+- src: /projects/trainlab/1280-03-sesion.webp
+  alt: 'Editor de la sesión «Presión alta y salida» con un bloque de ejercicio, 15 minutos, lista de asistencia y botón de imprimir'
+  caption: 'El editor de sesión reúne los bloques, la duración total, las notas y la asistencia; la impresión usa la opción del navegador.'
+- src: /projects/trainlab/1280-04-pizarra.webp
+  alt: 'Pizarra táctica de TrainLab con el ejercicio «Salida bajo presión»: campo completo, jugadores numerados, un cono y una flecha de pase'
+  caption: 'La pizarra táctica permite colocar jugadores, material y dibujo, y guardar el ejercicio en la biblioteca.'
+- src: /projects/trainlab/1280-05-biblioteca.webp
+  alt: 'Biblioteca de ejercicios de TrainLab con el ejercicio «Salida bajo presión» y el botón de nuevo ejercicio'
+  caption: 'La biblioteca guarda los ejercicios y los abre en la pizarra para editarlos.'
+- src: /projects/trainlab/1280-08-economia.webp
+  alt: 'Pantalla de Economía de TrainLab con pendiente de cobro, cobrado, gastos, saldo, una multa parcial y un gasto en balones'
+  caption: 'Economía reúne multas, pagos, gastos y sanciones del equipo en una sola pantalla.'
+- src: /projects/trainlab/390-01-inicio.webp
+  alt: 'Inicio de TrainLab en móvil a 390 px con las tarjetas de asistencia, forma reciente, multas pendientes y próxima sesión'
+  caption: 'El inicio en móvil, con la barra inferior de navegación entre Inicio, Sesiones, Pizarra, Equipo y Más.'
+thumb: /projects/trainlab/thumb.webp
+---
+
+TrainLab es una aplicación web para entrenadores de fútbol base y amateur. Reúne la pizarra táctica, la biblioteca de ejercicios, la preparación de sesiones con asistencia, la plantilla, los partidos, un registro de multas y gastos y vídeos locales para revisar jugadas. Funciona en ordenador y móvil.
+
+## Qué se puede hacer
+
+- **Inicio:** panel con asistencia a entrenamientos y partidos, forma reciente, multas pendientes, próxima sesión y próximo partido.
+- **Sesiones:** lista y vista de semana, editor con bloques de ejercicios, duración total, notas, orden y asistencia; la impresión o el PDF salen de la función de impresión del navegador.
+- **Pizarra táctica:** campos, jugadores, material, dibujo, fases animadas, exportación a PNG y guardado en la biblioteca.
+- **Biblioteca:** buscador de ejercicios por título, objetivo o etiqueta; se abren en la pizarra para editarlos.
+- **Equipo:** plantilla y jugadores, partidos, economía con multas, pagos, gastos y sanciones, y vídeos locales con marcadores.
+- **Cuenta:** acceso, creación de equipo, ajustes y páginas legales.
+
+## Demo y pruebas
+
+Ahora mismo es una demo funcional: se puede crear una cuenta local, montar un equipo y recorrer el flujo completo con los datos guardados solo en el navegador. La demo publicada está en [la web de la demo](https://davidperezvelasco.github.io/entrenolab-demo/); la interfaz es la misma que la de la build de desarrollo.
+
+Comprobado el 15/12/2026: 50 pruebas unitarias pasan y 18 de 18 pruebas E2E cubren acceso, equipos, plantilla, partidos, economía, vídeos, pizarra y sesiones. La build de desarrollo se probó en local bajo `/entrenolab-demo/` y la demo publicada se comprobó a 390 px: registro local, crear equipo, inicio y pizarra funcionan sin errores de consola ni de red.
+
+## Límites y lo que falta
+
+La producción con Supabase no está certificada: la migración SQL no está aplicada y el acceso con correo y SMTP real, la confirmación, la recuperación de contraseña, el borrado de cuenta real y la sincronización entre dispositivos no se han probado contra el proyecto real. La nube solo tiene una prueba unitaria con nube simulada.
+
+No hay multiusuario de club con roles, coordinadores, facturación, suscripciones ni pasarela de pago. Las multas y los gastos son un registro interno: TrainLab no custodia fondos. El vídeo es un blob local con límite de 150 MB; el análisis de vídeo, el alojamiento remoto, la exportación GIF o WebM y la edición avanzada no están implementados. Los textos legales son plantillas de piloto con titular, NIF, domicilio y correo sin completar, y falta revisión profesional; las multas en categorías infantiles requieren revisión legal y ética.
+
+El repositorio de la demo conserva el nombre `entrenolab-demo`, el `base href` y los enlaces canónicos mientras no se renombre. Entrar directo a una ruta interna en GitHub Pages devuelve el 404 estático, que carga la app como fallback. El código fuente está en un repositorio privado y no se publica.

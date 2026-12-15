@@ -1,17 +1,18 @@
 ---
 type: project
+orden: 2
 lang: en
 title: Radar IA
-description: Search over a catalogue of 8,303 repositories for AI agents, measured against a query benchmark, plus a daily digest that cites the source of every claim.
-tagline: Ask which tool fits a need and see its licence and limit without opening another page.
+description: A GitHub repository catalogue with meaning-based search and a daily digest that cites the source of every claim.
+tagline: Find a tool for a specific need and see its licence, what it does and what limits it straight away.
 image: /projects/radar-ia/busqueda-1280.png
-imageAlt: Radar IA searching "ocr" with the licence and limit of each result
+imageAlt: Radar IA search screen for "ocr" with results including OCRmyPDF, its MPL-2.0 licence and main limit
 thumb: /projects/radar-ia/thumb.png
 color: '#264f7a'
 status: active
 year: '2026'
 role: 'Personal project: search, evaluation and API'
-highlight: 'With ONNX embeddings, recall@5 of 0.459 against 0.277 for BM25 on 110 queries.'
+highlight: 'On 110 test queries, the optional semantic model puts the expected repository in the top five in 45.9% of cases; keyword search does so in 27.7%.'
 tags:
 - search
 - evaluation
@@ -22,36 +23,54 @@ stack:
 - ONNX
 - FastAPI
 - Docker
-order: 1
-featured: false
 captures:
 - src: /projects/radar-ia/busqueda-1280.png
-  alt: Results for "ocr" with licence and main limit
-  caption: Each result shows the licence and the limit that decides whether it fits.
+  alt: 'Radar IA results for "ocr": OCRmyPDF first, with MPL-2.0 licence, what it does and when not to choose it'
+  caption: 'A real example: searching for "ocr" returns OCRmyPDF (MPL-2.0) first, with a summary of what it does and when it is not a good fit.'
+- src: /projects/radar-ia/ficha-1280.png
+  alt: 'OCRmyPDF repository page with MPL-2.0 licence, office category, what it is for, when not to choose it and a link to the original repository'
+  caption: 'A repository page brings licence, category, purpose, limit and GitHub link together without leaving the search.'
 - src: /projects/radar-ia/resumen-1280.png
-  alt: Daily digest linking the source of each item
-  caption: Every digest item links its source and a verifier checks the citation.
+  alt: 'Radar IA daily digest with 12 items, each with its licence, limit and source'
+  caption: 'The daily digest collects 12 entries and links the source of every claim; a verifier checks the citations against the local catalogue.'
+- src: /projects/radar-ia/inforepositorios-catalogo.webp
+  alt: 'Inforepositorios catalogue in the browser with search, filters and repository cards showing licence and limit'
+  caption: 'The other side is Inforepositorios: a local repository catalogue (8,372 entries on 15 Dec 2026, 19 curated lists) that opens in the browser with search, filters, a page per repository and a bin that moves repositories to a deleted folder instead of destroying them.'
+- src: /projects/radar-ia/busqueda-390.webp
+  alt: 'Radar IA on a 390 px mobile screen with the "ocr" search and results in one column'
+  caption: 'The same search on mobile, in one column and with the same licence and limit information.'
+clave: 'Repository catalogue with natural-language search and a daily digest with verified citations; it all runs locally.'
 ---
 
-Radar IA indexes 8,303 repositories built for agents (models, harnesses, skills, MCP, automation) with public metadata and its own summary of each tool's limit. Queries are natural language and each result says what it is, its licence and what limits it.
+Radar IA combines a catalogue of more than 8,300 repositories of tools for AI agents with a search box that understands needs written in plain language. You type something like "recognise text in scanned invoices" and every result tells you what the tool is, which licence it uses and when it is not a good choice. It also builds a daily digest that links the source of every item; everything runs locally, with no API keys and no cost per query.
 
-## What is measured
+The project has two sides built around the same idea. **Inforepositorios** is the local catalogue of GitHub repositories I have been collecting (8,372 entries on 15 Dec 2026, grouped into 19 curated lists, with meaning-based search). **Radar IA** turns it into a web app, an API, an RSS feed and a daily digest with citation checks.
 
-Default search is BM25 over SQLite FTS5. It was compared with a classic vector variant and with optional ONNX neural embeddings, on a benchmark of 110 queries with hand-verified answers.
+## The problem it solves
 
-| Method | recall@5 | MRR@5 |
-|---|---|---|
-| BM25 | 0.277 | 0.248 |
-| ONNX embeddings | 0.459 | 0.331 |
+Repository lists usually give a name and little else. They do not say whether the licence allows use, what the tool really does or where it falls short, and checking twenty pages by hand takes too long. This project keeps that information in a short page and lets you search by what you want to do, not by a single word in the name.
 
-The daily digest cites the source of every claim. A deterministic verifier checks the citations against the catalogue (12 of 12) and two models from different families judge faithfulness, with an agreement of 0.883.
+## A search example
 
-## Engineering
+The first screenshot shows the query "ocr". The first result is OCRmyPDF, under MPL-2.0. The card says it adds an OCR text layer to scanned PDFs and warns that the repository has not been cloned, installed or run: the entry is documentary evidence from the catalogue. Opening the result shows its page with licence, category, purpose, when not to choose it and a separate link to the original GitHub repository.
 
-- API with validation, limits and defined errors (86 tests), Prometheus-format metrics and idempotent collection and digest jobs.
-- UI checked with axe-core: no WCAG A/AA violations at 1280 and 390 px.
-- Runs locally with `docker compose up --build`, no keys and zero cost per query.
+## What the user sees
 
-## Availability and limits
+- **Search:** a text box, filters for mode, category and result count, and cards with licence, purpose and limit.
+- **Repository page:** licence, category, tags, summary, when not to choose it and a GitHub link.
+- **Daily digest:** twelve entries with linked sources and the share of verified citations; previous days can be selected.
+- **Inforepositorios catalogue:** opens in the browser without a server, with search, filters, a page per repository, a view of the curated lists and a bin button that moves a repository to a deleted folder instead of destroying it.
 
-Working and tested locally. Not yet published or deployed. The evaluation uses 110 queries of my own: it compares methods with each other, it is not a general figure.
+## Limits and availability
+
+It works and has been tested locally, but it is not published or deployed. Search puts the expected repository in the top five in just under half of the test queries (45.9% with the optional semantic model, 27.7% with keyword search): it compares methods with each other, not as a general quality figure.
+
+The catalogue does not run the repositories it describes; it shows their documentation and metadata. The digest citation verifier checks against the local catalogue, not whether a URL is still live on GitHub. Some catalogue entries have a `sin-licencia` or `no-verificada` licence; check them before reusing anything. The optional semantic model is 118 MB and takes about 12 minutes on CPU to build the vectors, so it is not included in the default Docker image.
+
+## Technical details
+
+Radar IA indexes 8,303 entries in SQLite with FTS5 (BM25 search by default) and TF-IDF/SVD vectors. The `multilingual-e5-small` neural model in ONNX is optional (`RADAR_ONNX=1`). On 110 queries with verified answers, `recall@5` / `MRR@5` are 0.277 / 0.248 with BM25, 0.459 / 0.331 with ONNX vectors and 0.436 / 0.332 with the ONNX hybrid. The suite has 86 tests and 1 optional test with the real model; the Docker image starts with `/health` reporting `healthy` and 8,303 documents.
+
+The daily digest is extractive; the deterministic verifier reproduces 12 of 12 citations (fidelity 1.0) and two models from different families approved 12 of 12, with exact agreement on 0.883. The API exposes `/buscar`, `/resumen`, `/repo/{id}`, `/health`, `/rss` and `/metrics` in Prometheus format, with request, error and latency metrics. The interface passed axe-core with no WCAG A/AA violations at 1280 and 390 px.
+
+Inforepositorios stores 8,372 entries in `indice.json` (updated on 15 Dec 2026) and 1,437 repositories inside 19 curated lists. Its local search (`consultar.py`) builds an index of 10,613 documents with SQLite FTS5, `sqlite-vec` and the e5-small multilingual ONNX model (with TF-IDF/SVD as fallback), and fuses results with RRF. It also holds 828 saved items imported from Instagram, TikTok and YouTube. This part has been tested locally and its guide is in `RAG.md`.

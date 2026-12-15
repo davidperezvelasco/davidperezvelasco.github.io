@@ -25,6 +25,6 @@ Cross-checked review set: 36 questions with a decisive fragment (35 confirmed wr
 
 ## Result and honest limit
 
-Across the full pipeline, the decisive evidence appears in **31 of 98 firm disputes (32%)**: 0.861 is recall conditional on a decisive fragment existing, not the rate over all disputes. And the bottleneck is not retrieving the fragment, but adjudicating which option it supports: the lexical detector caught only **3 of 35** wrong keys; a second rule set reached 2. A local neural cross-encoder was also tried (trained on English, run over Spanish legal text): with an aggressive threshold it caught 9, but backed the wrong key 8 times, so **it was not adopted**. The next step is adjudication with a model suited to the domain, not another retriever.
+Across the full pipeline, the decisive evidence appears in **31 of 98 firm disputes (32%)**: 0.861 is recall conditional on a decisive fragment existing, not the rate over all disputes. The bottleneck is deciding which option the evidence supports, not finding the fragment: the lexical detector caught only **3 of 35** wrong keys; a second rule set reached 2. A local neural cross-encoder was also tried (trained on English, run over Spanish legal text): with an aggressive threshold it caught 9, but backed the wrong key 8 times, so **it was not adopted**. The next step is adjudication with a model suited to the domain, not another retriever.
 
 This is a small sample of already-disputed hard questions: laboratory figures, not the full bank.
