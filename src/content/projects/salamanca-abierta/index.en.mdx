@@ -1,0 +1,58 @@
+---
+type: project
+lang: en
+title: Salamanca abierta
+description: An open-city explorer in the browser with the real Salamanca, built from OpenStreetMap data and modelled procedurally in 3D.
+tagline: Walk, drive and complete missions through a city made from its real streets and buildings.
+image: /projects/salamanca-abierta/plaza-mayor-1280.png
+imageAlt: The Plaza Mayor of Salamanca in 3D with a car in the foreground
+thumb: /projects/salamanca-abierta/thumb.png
+color: '#8a5a2b'
+status: active
+year: '2026'
+role: 'Personal project: 3D graphics, geographic data and performance'
+highlight: '10,424 real buildings and 25,560 street segments; 223 tests and 60 FPS on a GTX 1660 SUPER.'
+tags:
+- 3D
+- geographic data
+- performance
+stack:
+- TypeScript
+- Three.js
+- Rapier
+- Vite
+- Playwright
+order: 23
+featured: false
+captures:
+- src: /projects/salamanca-abierta/plaza-mayor-1280.png
+  alt: Procedurally modelled Plaza Mayor with arches and balconies
+  caption: The Plaza Mayor, with arches and balconies generated from data and rules.
+- src: /projects/salamanca-abierta/mapa-2d-1280.png
+  alt: 2D map with real buildings and streets and points of interest
+  caption: The 2D map works offline and marks the monuments.
+---
+
+Salamanca abierta is a static application with no server, telemetry or accounts that loads the real city: streets, buildings and heights from OpenStreetMap, converted into a graph and extruded in 3D in the browser. You can walk, drive, watch traffic and pedestrians, visit eight monuments and complete three missions.
+
+## Technical decisions
+
+- **Real data**: 10,424 buildings and 25,560 street segments, with the ODbL attribution visible in the app.
+- **Traffic and pedestrians run on the street graph**, with A* routing that respects one-way streets.
+- **Lazy physics**: the Rapier engine only loads the first time you drive.
+- **Procedural audio** with WebAudio, no sound files, and validated local saves.
+- **Performance**: cells, frustum culling and levels of detail. It went from 4 to about 20 FPS in low-quality software rendering.
+
+## Measured
+
+| Environment | FPS |
+|---|---|
+| GTX 1660 SUPER | 60 |
+| Software rendering (SwiftShader), 1280×800 | 20–21 |
+| Mobile emulation 390×844 (SwiftShader) | 38–39 |
+
+Plus: 223 tests, clean typecheck, an end-to-end test with touch controls and no automated accessibility violations in the menus.
+
+## Status and limits
+
+Playable and tested locally, unpublished. It has not been measured on integrated graphics or a physical phone: software rendering is a stand-in. Contrast over the canvas still needs a manual check.

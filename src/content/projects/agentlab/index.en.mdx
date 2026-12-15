@@ -1,0 +1,62 @@
+---
+type: project
+lang: en
+title: AgentLab
+description: A task benchmark with hidden tests, a sandboxed runner, judges and statistics to compare AI agent models and configurations.
+tagline: Decide with numbers, and their uncertainty, which agent solves each kind of task best.
+image: /projects/agentlab/informe-1280.png
+imageAlt: AgentLab report with success rates, confidence intervals and results per task
+thumb: /projects/agentlab/thumb.png
+color: '#4a3f7a'
+status: active
+year: '2026'
+role: 'Personal project: agent evaluation and developer tooling'
+highlight: 'A 180-run pilot: 84/90 against 83/90, and the report says there is no conclusive difference.'
+tags:
+- evaluation
+- agents
+- statistics
+stack:
+- Python
+- Node.js
+- Docker
+- mypy
+- MkDocs
+order: 22
+featured: false
+captures:
+- src: /projects/agentlab/informe-1280.png
+  alt: Table of success rates per model with Wilson confidence intervals
+  caption: Every rate comes with its number of attempts and interval, and the table flags overlaps.
+- src: /projects/agentlab/informe-filtrado-1280.png
+  alt: Report filtered by provider and task status
+  caption: The web report filters by model, task and status, and every attempt has its trace.
+---
+
+AgentLab runs the same task with several providers, each in its own sandbox, and decides whether it is solved using hidden tests and a deterministic judge. Results are shown with the number of attempts, Wilson confidence intervals, stability across repetitions and tokens only when the provider reports them.
+
+## What is inside
+
+- **68 tasks** in Python and JavaScript (bugs, functions and refactors), each with a starter, hidden tests, a reference solution and a trap test in the harder ones.
+- **Real adapters** for agent CLIs and a patch-replay mode to exercise the pipeline without spending tokens.
+- **A judge from a different family** than the author, calibrated against the hidden tests.
+- Interactive web report, versioned-schema JSON and CSV.
+
+## What the pilot said
+
+30 hard tasks were run with 2 models and 3 repetitions each.
+
+| Model | Success | 95 % CI |
+|---|---|---|
+| Muse Ember | 84/90 | 86–98 % |
+| DeepSeek Flash | 83/90 | 85–97 % |
+
+The difference is −1 point, with an interval of −9 to +7. The report says it plainly: no conclusive difference, and 28 of 30 tasks are still at the ceiling. Two tasks with zero passes turned out to be task defects (a prompt that did not ask for what the hidden test checked, and an ambiguous sentence) and were fixed.
+
+## Checks
+
+95 tests, strict `mypy` with no errors, clean `ruff`, `mkdocs build --strict`, wheel and sdist passing `twine check`, a 339 MB Docker image and `actionlint` with no warnings.
+
+## Status
+
+A working prototype, tested locally and unpublished. Out of scope: the Claude and Codex adapters, which need credentials, and the PyPI package name, which is already taken.

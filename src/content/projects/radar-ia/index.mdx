@@ -1,0 +1,56 @@
+---
+type: project
+title: Radar IA
+description: Búsqueda sobre un catálogo de 8.303 repositorios para agentes de IA, medida contra un banco de consultas, y resumen diario con la fuente de cada afirmación.
+tagline: Preguntar qué herramienta sirve para algo y ver su licencia y su límite sin abrir otra página.
+image: /projects/radar-ia/busqueda-1280.png
+imageAlt: Radar IA buscando «ocr» con la licencia y el límite de cada resultado
+thumb: /projects/radar-ia/thumb.png
+color: '#264f7a'
+status: active
+year: '2026'
+role: 'Proyecto personal de búsqueda, evaluación y API'
+highlight: 'Con embeddings ONNX, recall@5 de 0,459 frente a 0,277 de BM25 sobre 110 consultas.'
+tags:
+- búsqueda
+- evaluación
+- agentes
+stack:
+- Python
+- SQLite FTS5
+- ONNX
+- FastAPI
+- Docker
+order: 20
+featured: false
+captures:
+- src: /projects/radar-ia/busqueda-1280.png
+  alt: Resultados de buscar «ocr» con licencia y límite principal
+  caption: Cada resultado muestra la licencia y el límite que decide si sirve.
+- src: /projects/radar-ia/resumen-1280.png
+  alt: Resumen diario con enlaces a la fuente de cada elemento
+  caption: Cada elemento del resumen enlaza su fuente y un verificador comprueba la cita.
+---
+
+Radar IA indexa 8.303 repositorios pensados para agentes (modelos, arneses, habilidades, MCP, automatización) con metadatos públicos y un resumen propio del límite de cada herramienta. Se busca en lenguaje natural y el resultado dice qué es, con qué licencia y qué lo limita.
+
+## Qué se mide
+
+La búsqueda por defecto es BM25 sobre SQLite FTS5. Se comparó con una variante vectorial clásica y con embeddings neuronales ONNX (opcionales), sobre un banco de 110 consultas con la respuesta verificada a mano.
+
+| Método | recall@5 | MRR@5 |
+|---|---|---|
+| BM25 | 0,277 | 0,248 |
+| Embeddings ONNX | 0,459 | 0,331 |
+
+El resumen diario cita la fuente de cada afirmación. Un verificador determinista comprueba las citas contra el catálogo (12 de 12) y dos modelos de familias distintas juzgan la fidelidad con un acuerdo de 0,883.
+
+## Técnica
+
+- API con validación, límites y errores definidos (86 pruebas), métricas en formato Prometheus y tareas de recolecta y resumen idempotentes.
+- Interfaz comprobada con axe-core sin violaciones WCAG A/AA en 1280 y 390 px.
+- Todo corre en local con `docker compose up --build`, sin claves y con coste cero por consulta.
+
+## Estado
+
+Funciona y está probado en local. Todavía no está publicado ni desplegado. La evaluación es sobre 110 consultas propias: sirve para comparar métodos entre sí, no como cifra general.

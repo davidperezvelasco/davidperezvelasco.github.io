@@ -1,0 +1,52 @@
+---
+type: project
+title: Pulso
+description: Plataforma local de datos abiertos de Salamanca y España (clima, aire, precio de la luz y población), con ingesta, transformación, API y web.
+tagline: Cada cifra con su fuente y su fecha, y cada previsión con su error de backtest.
+image: /projects/pulso/web-1280.png
+imageAlt: Portada de Pulso con temperatura, aire, precio de la luz y población de Salamanca
+thumb: /projects/pulso/thumb.png
+color: '#7a4b1e'
+status: active
+year: '2026'
+role: 'Proyecto personal de ingeniería de datos y modelado'
+highlight: '209 pruebas, 58 comprobaciones de dbt y previsiones publicadas aunque no batan al método simple.'
+tags:
+- ingeniería de datos
+- previsión
+- datos abiertos
+stack:
+- Python
+- DuckDB
+- dbt
+- Dagster
+- FastAPI
+- MLflow
+order: 21
+featured: false
+captures:
+- src: /projects/pulso/web-1280.png
+  alt: Panel «hoy en Salamanca» con cuatro series y su fuente
+  caption: Temperatura, aire, precio de la luz y población, cada una con fuente y fecha.
+- src: /projects/pulso/dbt-lineage-1280.png
+  alt: Grafo de dependencias de los modelos de dbt
+  caption: Linaje de los modelos de dbt desde la ingesta hasta las tablas que sirve la web.
+---
+
+Pulso reúne fuentes públicas sin clave (Open-Meteo, Copernicus CAMS, ESIOS/REE, INE y MITECO) en DuckDB, las transforma con dbt, las orquesta con Dagster, las sirve por una API FastAPI versionada y las pinta en una web estática. Está pensado para quien pregunta «¿cómo va Salamanca?» y quiere la respuesta con fuente oficial y fecha.
+
+## Decisiones
+
+- **La previsión se publica con su error.** El backtest de la temperatura bate al método ingenuo. El del precio de la luz no, y así se muestra en la página.
+- **Ingesta idempotente**: si una fuente cae no se borra el último dato bueno, y una carga con una caída de volumen superior al 50 % se rechaza.
+- **Cambio horario tratado con pruebas**, con fechas de marzo y octubre de 2026 en Europe/Madrid. La clave del precio horario es `(ts, fold)`.
+- **Frescura y deriva** medidas y vigiladas, con 12 ejecuciones de MLflow registradas.
+- Una revisión cruzada encontró 4 fallos graves (datos de aire con fechas futuras, API que devolvía filas antiguas, desfase UTC/Madrid y atribución de licencias). Se corrigieron antes del cierre.
+
+## Pruebas
+
+209 pruebas, `dbt build` con 58 comprobaciones correctas, `ruff` y `mypy` limpios, manifiestos de Kubernetes validados con kubeconform y Dagster levantado en Docker Compose.
+
+## Estado y límites
+
+Funciona en local y no está publicado. La licencia de reutilización del precio de la luz (ESIOS/REE) no está confirmada, y por eso la web lo avisa de forma visible. Los manifiestos de Kubernetes están validados pero no se han probado en un clúster real.

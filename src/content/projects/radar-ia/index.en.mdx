@@ -1,0 +1,57 @@
+---
+type: project
+lang: en
+title: Radar IA
+description: Search over a catalogue of 8,303 repositories for AI agents, measured against a query benchmark, plus a daily digest that cites the source of every claim.
+tagline: Ask which tool fits a need and see its licence and limit without opening another page.
+image: /projects/radar-ia/busqueda-1280.png
+imageAlt: Radar IA searching "ocr" with the licence and limit of each result
+thumb: /projects/radar-ia/thumb.png
+color: '#264f7a'
+status: active
+year: '2026'
+role: 'Personal project: search, evaluation and API'
+highlight: 'With ONNX embeddings, recall@5 of 0.459 against 0.277 for BM25 on 110 queries.'
+tags:
+- search
+- evaluation
+- agents
+stack:
+- Python
+- SQLite FTS5
+- ONNX
+- FastAPI
+- Docker
+order: 20
+featured: false
+captures:
+- src: /projects/radar-ia/busqueda-1280.png
+  alt: Results for "ocr" with licence and main limit
+  caption: Each result shows the licence and the limit that decides whether it fits.
+- src: /projects/radar-ia/resumen-1280.png
+  alt: Daily digest linking the source of each item
+  caption: Every digest item links its source and a verifier checks the citation.
+---
+
+Radar IA indexes 8,303 repositories built for agents (models, harnesses, skills, MCP, automation) with public metadata and its own summary of each tool's limit. Queries are natural language and each result says what it is, its licence and what limits it.
+
+## What is measured
+
+Default search is BM25 over SQLite FTS5. It was compared with a classic vector variant and with optional ONNX neural embeddings, on a benchmark of 110 queries with hand-verified answers.
+
+| Method | recall@5 | MRR@5 |
+|---|---|---|
+| BM25 | 0.277 | 0.248 |
+| ONNX embeddings | 0.459 | 0.331 |
+
+The daily digest cites the source of every claim. A deterministic verifier checks the citations against the catalogue (12 of 12) and two models from different families judge faithfulness, with an agreement of 0.883.
+
+## Engineering
+
+- API with validation, limits and defined errors (86 tests), Prometheus-format metrics and idempotent collection and digest jobs.
+- UI checked with axe-core: no WCAG A/AA violations at 1280 and 390 px.
+- Runs locally with `docker compose up --build`, no keys and zero cost per query.
+
+## Status
+
+Working and tested locally. Not yet published or deployed. The evaluation uses 110 queries of my own: it compares methods with each other, it is not a general figure.

@@ -1,0 +1,61 @@
+---
+type: project
+title: AgentLab
+description: Banco de tareas con pruebas ocultas, ejecutor en sandboxes, jueces y estadística para comparar modelos y configuraciones de agentes de IA.
+tagline: Decidir con números y con su incertidumbre qué agente resuelve mejor cada tipo de tarea.
+image: /projects/agentlab/informe-1280.png
+imageAlt: Informe de AgentLab con tasas de éxito, intervalos de confianza y resultados por tarea
+thumb: /projects/agentlab/thumb.png
+color: '#4a3f7a'
+status: active
+year: '2026'
+role: 'Proyecto personal de evaluación de agentes y herramientas de desarrollo'
+highlight: 'Piloto de 180 ejecuciones: 84/90 frente a 83/90, y el informe dice que no hay diferencia concluyente.'
+tags:
+- evaluación
+- agentes
+- estadística
+stack:
+- Python
+- Node.js
+- Docker
+- mypy
+- MkDocs
+order: 22
+featured: false
+captures:
+- src: /projects/agentlab/informe-1280.png
+  alt: Tabla de tasas de éxito por modelo con intervalo de confianza de Wilson
+  caption: Cada tasa va con su número de intentos y su intervalo, y la tabla avisa cuando se solapan.
+- src: /projects/agentlab/informe-filtrado-1280.png
+  alt: Informe filtrado por proveedor y estado de la tarea
+  caption: El informe web se filtra por modelo, tarea y estado, y cada intento tiene su traza.
+---
+
+AgentLab ejecuta la misma tarea con varios proveedores, cada uno en su sandbox, y decide si está resuelta con pruebas ocultas y un juez determinista. Presenta los resultados con el número de intentos, intervalos de confianza de Wilson, estabilidad entre repeticiones y tokens solo cuando el proveedor los reporta.
+
+## Qué hay dentro
+
+- **68 tareas** de Python y JavaScript (bugs, funciones y refactors), cada una con su arranque, pruebas ocultas, solución de referencia y una prueba trampa en las difíciles.
+- **Adaptadores reales** para las CLI de agentes y un modo de repetición de parches para probar la tubería sin gastar tokens.
+- **Juez de otra familia** que el autor, calibrado contra las pruebas ocultas.
+- Informe web interactivo, JSON con esquema versionado y CSV.
+
+## Qué dijo el piloto
+
+Se ejecutaron 30 tareas difíciles con 2 modelos y 3 repeticiones cada una.
+
+| Modelo | Éxito | IC95 |
+|---|---|---|
+| Muse Ember | 84/90 | 86–98 % |
+| DeepSeek Flash | 83/90 | 85–97 % |
+
+La diferencia es de −1 punto, con un intervalo de −9 a +7. El informe lo dice así: no hay diferencia concluyente, y 28 de 30 tareas siguen en el techo. Dos tareas con 0 aciertos resultaron ser defectos de la tarea (un enunciado que no pedía lo que comprobaba la prueba oculta y una frase ambigua), y se corrigieron.
+
+## Comprobaciones
+
+95 pruebas, `mypy` estricto sin errores, `ruff` limpio, `mkdocs build --strict`, paquete wheel y sdist con `twine check` correcto, imagen Docker de 339 MB y `actionlint` sin avisos.
+
+## Estado
+
+Prototipo funcional y probado en local, sin publicar. Quedan fuera los adaptadores de Claude y Codex, que necesitan credenciales, y el nombre del paquete en PyPI, que ya está ocupado.

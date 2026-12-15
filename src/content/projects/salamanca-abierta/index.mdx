@@ -1,0 +1,57 @@
+---
+type: project
+title: Salamanca abierta
+description: Explorador de ciudad abierta en el navegador con la Salamanca real, construida a partir de datos de OpenStreetMap y modelada de forma procedural en 3D.
+tagline: Pasear, conducir y completar misiones por una ciudad hecha con sus calles y edificios reales.
+image: /projects/salamanca-abierta/plaza-mayor-1280.png
+imageAlt: La Plaza Mayor de Salamanca en 3D con un coche en primer plano
+thumb: /projects/salamanca-abierta/thumb.png
+color: '#8a5a2b'
+status: active
+year: '2026'
+role: 'Proyecto personal de gráficos 3D, datos geográficos y rendimiento'
+highlight: '10.424 edificios y 25.560 tramos de calle reales; 223 pruebas y 60 FPS en una GTX 1660 SUPER.'
+tags:
+- 3D
+- datos geográficos
+- rendimiento
+stack:
+- TypeScript
+- Three.js
+- Rapier
+- Vite
+- Playwright
+order: 23
+featured: false
+captures:
+- src: /projects/salamanca-abierta/plaza-mayor-1280.png
+  alt: Plaza Mayor modelada de forma procedural con arcos y balcones
+  caption: La Plaza Mayor, con sus arcos y balcones generados a partir de datos y reglas.
+- src: /projects/salamanca-abierta/mapa-2d-1280.png
+  alt: Mapa 2D con edificios y calles reales y puntos de interés
+  caption: El mapa 2D funciona sin conexión y marca los monumentos.
+---
+
+Salamanca abierta es una aplicación estática, sin servidor ni telemetría ni cuentas, que carga la ciudad real: calles, edificios y alturas de OpenStreetMap, convertidos a un grafo y extruidos en 3D en el navegador. Se puede caminar, conducir, ver el tráfico y los peatones, recorrer ocho monumentos y completar tres misiones.
+
+## Decisiones técnicas
+
+- **Datos reales**: 10.424 edificios y 25.560 tramos de calle, con su atribución ODbL visible en la aplicación.
+- **Tráfico y peatones sobre el grafo de calles**, con búsqueda de rutas A* y respeto de los sentidos de circulación.
+- **Física en diferido**: el motor Rapier solo se carga cuando se conduce por primera vez.
+- **Audio procedural** con WebAudio, sin ficheros de sonido, y guardado local validado.
+- **Rendimiento**: celdas, descarte por frustum y niveles de detalle. Pasó de 4 a unos 20 FPS en un renderizado por software de calidad baja.
+
+## Medido
+
+| Entorno | FPS |
+|---|---|
+| GTX 1660 SUPER | 60 |
+| Renderizado por software (SwiftShader), 1280×800 | 20–21 |
+| Emulación de móvil 390×844 (SwiftShader) | 38–39 |
+
+Además: 223 pruebas, `typecheck` sin errores, prueba de extremo a extremo con controles táctiles y 0 violaciones de accesibilidad automáticas en menús.
+
+## Estado y límites
+
+Jugable y probado en local, sin publicar. No se ha medido en una gráfica integrada ni en un móvil físico: el renderizado por software es un sustituto. El contraste sobre el canvas necesita revisión manual.

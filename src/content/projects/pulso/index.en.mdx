@@ -1,0 +1,53 @@
+---
+type: project
+lang: en
+title: Pulso
+description: A local open-data platform for Salamanca and Spain (weather, air quality, electricity price and population) with ingestion, transformation, API and web.
+tagline: Every figure with its source and date, every forecast with its backtest error.
+image: /projects/pulso/web-1280.png
+imageAlt: Pulso home page with temperature, air, electricity price and population for Salamanca
+thumb: /projects/pulso/thumb.png
+color: '#7a4b1e'
+status: active
+year: '2026'
+role: 'Personal project: data engineering and modelling'
+highlight: '209 tests, 58 dbt checks, and forecasts published even when they do not beat the simple baseline.'
+tags:
+- data engineering
+- forecasting
+- open data
+stack:
+- Python
+- DuckDB
+- dbt
+- Dagster
+- FastAPI
+- MLflow
+order: 21
+featured: false
+captures:
+- src: /projects/pulso/web-1280.png
+  alt: 'Panel "today in Salamanca" with four series and their source'
+  caption: Temperature, air quality, electricity price and population, each with source and date.
+- src: /projects/pulso/dbt-lineage-1280.png
+  alt: Dependency graph of the dbt models
+  caption: Lineage of the dbt models from ingestion to the tables the web serves.
+---
+
+Pulso gathers keyless public sources (Open-Meteo, Copernicus CAMS, ESIOS/REE, INE and MITECO) into DuckDB, transforms them with dbt, orchestrates them with Dagster, serves them through a versioned FastAPI API and renders them in a static web page. It is for anyone asking "how is Salamanca doing?" who wants the answer with an official source and a date.
+
+## Decisions
+
+- **Forecasts are published with their error.** The temperature backtest beats the naive baseline. The electricity-price one does not, and the page says so.
+- **Idempotent ingestion**: if a source goes down the last good data is kept, and a load whose volume drops by more than 50 % is rejected.
+- **Daylight-saving changes covered by tests**, using March and October 2026 dates in Europe/Madrid. The hourly price key is `(ts, fold)`.
+- **Freshness and drift** are measured and monitored, with 12 MLflow runs recorded.
+- A cross review found 4 serious defects (air-quality rows dated in the future, an API returning stale rows, a UTC/Madrid offset and licence attribution). They were fixed before closing.
+
+## Tests
+
+209 tests, `dbt build` with 58 passing checks, clean `ruff` and `mypy`, Kubernetes manifests validated with kubeconform, and Dagster running in Docker Compose.
+
+## Status and limits
+
+Works locally and is not published. The reuse licence of the electricity price (ESIOS/REE) is unconfirmed, so the web shows a visible notice. The Kubernetes manifests are validated but have not been run on a real cluster.
