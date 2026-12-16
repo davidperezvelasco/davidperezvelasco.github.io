@@ -67,7 +67,7 @@ The flow starts in the web panel: a task is created, the worker moves it from pe
 
 ## How to try it
 
-It runs locally with Docker Compose; in about ten minutes a task is created in the panel, the worker completes it, and metrics, logs and traces show up in Grafana. Commands such as `docker compose -f docker-compose.yml -f docker-compose.persist.yml -f docker-compose.otel.yml --profile obs up -d --build` start all 11 containers. The repository page `docs/proyecto/index.html` explains every screenshot and what was checked.
+It runs locally with Docker Compose; in about ten minutes a task is created in the panel, the worker completes it, and metrics, logs and traces show up in Grafana. Commands such as `docker compose -f docker-compose.yml -f docker-compose.persist.yml -f docker-compose.otel.yml --profile obs up -d --build` start all 11 containers. The repository page `docs/proyecto/index.html` explains every screenshot and what was checked, and the `docs/APRENDER.md` guide turns it into nine progressive hands-on exercises: Compose, tests and Trivy, Helm and kubeconform, kind cluster, metrics and alerts, logs and traces, Argo CD, Kyverno CEL, and Terraform/CI.
 
 ## What has been checked
 

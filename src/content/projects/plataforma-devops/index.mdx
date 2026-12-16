@@ -66,7 +66,7 @@ El recorrido empieza en el panel web: se crea una tarea, el worker la pasa de pe
 
 ## Cómo se prueba
 
-En local se levanta con Docker Compose; en unos diez minutos se crea una tarea en el panel, el worker la completa y las métricas, los logs y las trazas aparecen en Grafana. Comandos como `docker compose -f docker-compose.yml -f docker-compose.persist.yml -f docker-compose.otel.yml --profile obs up -d --build` arrancan los 11 contenedores. La página `docs/proyecto/index.html` del repositorio explica cada captura y qué se comprobó.
+En local se levanta con Docker Compose; en unos diez minutos se crea una tarea en el panel, el worker la completa y las métricas, los logs y las trazas aparecen en Grafana. Comandos como `docker compose -f docker-compose.yml -f docker-compose.persist.yml -f docker-compose.otel.yml --profile obs up -d --build` arrancan los 11 contenedores. La página `docs/proyecto/index.html` del repositorio explica cada captura y qué se comprobó, y la guía `docs/APRENDER.md` organiza el aprendizaje en nueve prácticas progresivas: Compose, pruebas y Trivy, Helm y kubeconform, clúster kind, métricas y alertas, logs y trazas, Argo CD, Kyverno CEL y Terraform/CI.
 
 ## Qué se ha comprobado
 
