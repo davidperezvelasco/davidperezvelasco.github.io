@@ -16,15 +16,15 @@ export const skillGroups: SkillGroup[] = [
   {
     title: { es: "Tecnologías", en: "Technologies" },
     items: {
-      es: ["Node.js", "React", "Spring Framework", "FastAPI"],
-      en: ["Node.js", "React", "Spring Framework", "FastAPI"],
+      es: ["Node.js", "React", "Spring Framework", "FastAPI", "Next.js", "Angular", "Flutter", "PostgreSQL"],
+      en: ["Node.js", "React", "Spring Framework", "FastAPI", "Next.js", "Angular", "Flutter", "PostgreSQL"],
     },
   },
   {
     title: { es: "Herramientas", en: "Tools" },
     items: {
-      es: ["Git", "Docker"],
-      en: ["Git", "Docker"],
+      es: ["Git", "Docker", "Playwright"],
+      en: ["Git", "Docker", "Playwright"],
     },
   },
   {
@@ -34,7 +34,7 @@ export const skillGroups: SkillGroup[] = [
         "Orquestación de procesos y agentes de IA",
         "Integración de modelos y flujos RAG",
         "Búsqueda semántica y evaluación",
-        "Ingesta, calidad y orquestación de datos (dbt, Dagster)",
+        "Ingesta, calidad y orquestación de datos",
         "Desarrollo web full-stack",
         "Blockchain y seguridad",
       ],
@@ -42,7 +42,7 @@ export const skillGroups: SkillGroup[] = [
         "Process and AI agent orchestration",
         "Model integration and RAG workflows",
         "Semantic search and evaluation",
-        "Data ingestion, quality and orchestration (dbt, Dagster)",
+        "Data ingestion, quality and orchestration",
         "Full-stack web development",
         "Blockchain and security",
       ],
