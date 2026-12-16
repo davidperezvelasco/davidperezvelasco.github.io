@@ -23,7 +23,7 @@ export const ui = {
     },
     home: {
       subtitle: "Ingeniero Informático · Salamanca",
-      bio: "Graduado en Ingeniería Informática por la Universidad de Salamanca (2025) y estudiante del Máster en Ingeniería Informática. Desarrollo software y trabajo con datos y sistemas de búsqueda con IA. Busco incorporarme a un equipo de desarrollo o de ingeniería de datos.",
+      bio: "Graduado en Ingeniería Informática por la Universidad de Salamanca (2025) y estudiante del Máster en Ingeniería Informática. Desarrollo software y trabajo con datos e IA aplicada: búsqueda semántica, orquestación de procesos y agentes, integración de modelos y automatización de flujos.",
       downloadCv: "Descargar CV (PDF)",
       contactCta: "Contacto",
       skillsTitle: "Habilidades técnicas",
@@ -131,7 +131,7 @@ export const ui = {
     },
     home: {
       subtitle: "Computer Engineer · Salamanca, Spain",
-      bio: "Computer Engineering graduate from the University of Salamanca (2025), currently studying for the MSc in Computer Engineering. I build software and work with data pipelines and AI search systems. Looking to join a software development or data engineering team.",
+      bio: "Computer Engineering graduate from the University of Salamanca (2025), currently studying for the MSc in Computer Engineering. I build software and work with data and applied AI: semantic search, process and agent orchestration, model integration and workflow automation.",
       downloadCv: "Download CV (PDF)",
       contactCta: "Contact",
       skillsTitle: "Technical skills",

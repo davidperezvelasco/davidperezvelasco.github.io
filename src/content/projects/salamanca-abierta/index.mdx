@@ -4,7 +4,6 @@ orden: 10
 title: Salamanca abierta
 description: Juego de exploración en el navegador con la Salamanca real, construida a partir de datos de OpenStreetMap y modelada de forma procedural en 3D.
 tagline: Pasear, conducir y completar misiones por Salamanca sin instalar nada ni crear una cuenta.
-demo: https://davidperezvelasco.github.io/salamanca-abierta-demo/
 image: /projects/salamanca-abierta/plaza-mayor-1280.webp
 imageAlt: La Plaza Mayor de Salamanca en 3D con un coche en primer plano y el HUD de objetivo, hora y velocímetro
 thumb: /projects/salamanca-abierta/thumb.png
@@ -52,9 +51,9 @@ captures:
 
 Salamanca abierta es un juego de exploración en el navegador con la Salamanca real: 10.418 edificios y 25.560 calles tomados de OpenStreetMap (ODbL) y convertidos en 3D, y once monumentos modelados por código, entre ellos la Plaza Mayor, las catedrales, la Casa de las Conchas, el Puente Romano, el Palacio de Monterrey, la Torre del Clavero y la Casa Lis. Se juega a pie o en coche, con cinco misiones guiadas, mapa 2D, ciclo de día y noche y controles táctiles. No necesita servidor ni cuenta.
 
-## Cómo jugar
+## Cómo se juega
 
-La demo pública está en [davidperezvelasco.github.io/salamanca-abierta-demo](https://davidperezvelasco.github.io/salamanca-abierta-demo/). Se abre en Chrome, Edge, Firefox o Safari con WebGL y se pulsa «Jugar». El arranque descarga unos 1,1 MB de datos de la ciudad y el resto se completa mientras se juega.
+El juego no está publicado como demo pública. Se ejecuta en local con `npm run dev` o con la build estática, se abre en Chrome, Edge, Firefox o Safari con WebGL y se pulsa «Jugar». El arranque descarga unos 1,1 MB de datos de la ciudad y el resto se completa mientras se juega.
 
 A pie se mueve con W, A, S y D, se gira la vista arrastrando el ratón y se corre con Shift. Con E se entra o se sale del coche, se conduce con W, A, S y D y se frena con Espacio. M abre el mapa; Escape abre la pausa y los ajustes. En pantallas táctiles aparecen una cruceta y botones para cambiar entre coche y a pie, abrir el mapa y pausar.
 
@@ -79,6 +78,6 @@ Además: 240 pruebas unitarias y de integración pasan (1 omitida por Rapier en 
 
 ## Límites y disponibilidad
 
-No se ha medido en una gráfica integrada ni en un móvil físico: el renderizado por software es una cota pesimista y baja a unos 19 FPS en escritorio y 35 en móvil en calidad baja; en la GTX 1660 SUPER se mantienen 60 FPS. Las cinco rutas de misión están cubiertas por pruebas unitarias con A* sobre datos reales, pero el E2E prueba el inicio, el guardado y la restauración de una misión, no el recorrido completo de las nuevas en navegador.
+No está publicado: se ha probado en local. No se ha medido en una gráfica integrada ni en un móvil físico: el renderizado por software es una cota pesimista y baja a unos 19 FPS en escritorio y 35 en móvil en calidad baja; en la GTX 1660 SUPER se mantienen 60 FPS. Las cinco rutas de misión están cubiertas por pruebas unitarias con A* sobre datos reales, pero el E2E prueba el inicio, el guardado y la restauración de una misión, no el recorrido completo de las nuevas en navegador.
 
 El tráfico y los peatones se generan con las teselas iniciales (la zona céntrica); en las zonas que llegan después hay edificios, calles, colisión y mapa, pero no agentes nuevos. El cauce del río es sintético y está ajustado para pasar bajo el Puente Romano; otras vías o puentes de OpenStreetMap cruzan el cauce como cintas planas. 748 edificios mantienen una altura estimada y 6 edificios de OSM se ocultan bajo los cuatro monumentos con solares excluidos. La accesibilidad automática da 0 violaciones, con 2 avisos incompletos de contraste sobre el canvas que requieren revisión manual; no se ha probado con lector de pantalla real.

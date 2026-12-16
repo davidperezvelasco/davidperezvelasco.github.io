@@ -4,104 +4,97 @@
     "campo": "repo",
     "url": "https://github.com/davidperezvelasco/airport-fx-data-platform",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:27Z"
+    "comprobado": "2026-12-16T10:08:49Z"
   },
   {
     "slug": "cdmplab",
     "campo": "demo",
     "url": "https://davidperezvelasco.github.io/CDMPLab/",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:27Z"
+    "comprobado": "2026-12-16T10:08:49Z"
   },
   {
     "slug": "cdmplab",
     "campo": "repo",
     "url": "https://github.com/davidperezvelasco/CDMPLab",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:29Z"
+    "comprobado": "2026-12-16T10:08:55Z"
   },
   {
     "slug": "compra-alimentacion",
     "campo": "demo",
     "url": "https://davidperezvelasco.github.io/cesta-demo/",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:29Z"
+    "comprobado": "2026-12-16T10:08:56Z"
   },
   {
     "slug": "compra-alimentacion",
     "campo": "repo",
     "url": "https://github.com/davidperezvelasco/merke",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:30Z"
+    "comprobado": "2026-12-16T10:09:02Z"
   },
   {
     "slug": "cue-digital",
     "campo": "demo",
     "url": "https://davidperezvelasco.github.io/cuedigital-demo/",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:31Z"
+    "comprobado": "2026-12-16T10:09:02Z"
   },
   {
     "slug": "cue-digital",
     "campo": "repo",
     "url": "https://github.com/davidperezvelasco/CueDigital",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:32Z"
+    "comprobado": "2026-12-16T10:09:09Z"
   },
   {
     "slug": "data-school",
     "campo": "demo",
     "url": "https://davidperezvelasco.github.io/data-school-site/",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:32Z"
+    "comprobado": "2026-12-16T10:09:09Z"
   },
   {
     "slug": "data-school",
     "campo": "repo",
     "url": "https://github.com/davidperezvelasco/data-school",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:33Z"
+    "comprobado": "2026-12-16T10:09:15Z"
   },
   {
     "slug": "documentchain",
     "campo": "repo",
     "url": "https://github.com/davidperezvelasco/DocumentChain",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:34Z"
+    "comprobado": "2026-12-16T10:09:20Z"
   },
   {
     "slug": "facylf",
     "campo": "demo",
     "url": "https://davidperezvelasco.github.io/fondo-popular-demo/",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:34Z"
+    "comprobado": "2026-12-16T10:09:20Z"
   },
   {
     "slug": "garmin",
     "campo": "repo",
     "url": "https://github.com/davidperezvelasco/garmin-athletics",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:35Z"
+    "comprobado": "2026-12-16T10:09:27Z"
   },
   {
     "slug": "munipay",
     "campo": "repo",
     "url": "https://github.com/davidperezvelasco/MuniPay",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:35Z"
-  },
-  {
-    "slug": "salamanca-abierta",
-    "campo": "demo",
-    "url": "https://davidperezvelasco.github.io/salamanca-abierta-demo/",
-    "code": 200,
-    "comprobado": "2026-12-15T23:21:37Z"
+    "comprobado": "2026-12-16T10:09:33Z"
   },
   {
     "slug": "trainlab",
     "campo": "demo",
     "url": "https://davidperezvelasco.github.io/entrenolab-demo/",
     "code": 200,
-    "comprobado": "2026-12-15T23:21:37Z"
+    "comprobado": "2026-12-16T10:09:34Z"
   }
 ]

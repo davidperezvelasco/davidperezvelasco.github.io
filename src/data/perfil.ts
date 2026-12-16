@@ -16,8 +16,8 @@ export const skillGroups: SkillGroup[] = [
   {
     title: { es: "Tecnologías", en: "Technologies" },
     items: {
-      es: ["Node.js", "React", "Spring Framework"],
-      en: ["Node.js", "React", "Spring Framework"],
+      es: ["Node.js", "React", "Spring Framework", "FastAPI"],
+      en: ["Node.js", "React", "Spring Framework", "FastAPI"],
     },
   },
   {
@@ -31,16 +31,18 @@ export const skillGroups: SkillGroup[] = [
     title: { es: "Conocimientos", en: "Knowledge" },
     items: {
       es: [
+        "Orquestación de procesos y agentes de IA",
+        "Integración de modelos y flujos RAG",
         "Búsqueda semántica y evaluación",
-        "Agentes de IA para programar",
-        "Ingesta y calidad de datos",
+        "Ingesta, calidad y orquestación de datos (dbt, Dagster)",
         "Desarrollo web full-stack",
         "Blockchain y seguridad",
       ],
       en: [
+        "Process and AI agent orchestration",
+        "Model integration and RAG workflows",
         "Semantic search and evaluation",
-        "AI agents for coding",
-        "Data ingestion and quality",
+        "Data ingestion, quality and orchestration (dbt, Dagster)",
         "Full-stack web development",
         "Blockchain and security",
       ],
@@ -52,37 +54,37 @@ export const personalSkills: Record<Locale, { title: string; text: string }[]> =
   es: [
     {
       title: "Adaptación y aprendizaje rápido",
-      text: "Me adapto a nuevos entornos y tecnologías y los aplico en proyectos prácticos.",
+      text: "Capacidad para adaptarme rápidamente a nuevos entornos y tecnologías, con habilidad para adquirir nuevos conocimientos y aplicarlos en proyectos prácticos.",
     },
     {
       title: "Mentalidad creativa e innovadora",
-      text: "Enfoque creativo y pensamiento lateral para resolver problemas de desarrollo de software.",
+      text: "Enfoque creativo para abordar desafíos técnicos, buscando soluciones innovadoras y pensamiento lateral para resolver problemas complejos de desarrollo de software.",
     },
     {
-      title: "Autoaprendizaje y autonomía",
-      text: "Investigo y aplico soluciones técnicas sin necesidad de supervisión constante.",
+      title: "Habilidades de autoaprendizaje y autonomía",
+      text: "Capacidad para aprender de manera independiente nuevas tecnologías y frameworks, con iniciativa para investigar y aplicar soluciones técnicas sin necesidad de supervisión constante.",
     },
     {
       title: "Trabajo en equipo y comunicación",
-      text: "Colaboro en equipos y explico las ideas técnicas con claridad.",
+      text: "Habilidad para colaborar efectivamente en equipos multidisciplinares, con capacidad para comunicar ideas técnicas de forma clara y escuchar activamente las contribuciones de otros.",
     },
   ],
   en: [
     {
       title: "Adaptability and fast learning",
-      text: "I adapt to new environments and technologies and apply them in practical projects.",
+      text: "Ability to adapt quickly to new environments and technologies, acquiring new knowledge and applying it to practical projects.",
     },
     {
       title: "Creative and innovative mindset",
-      text: "Creative approach and lateral thinking to solve software development problems.",
+      text: "Creative approach to technical challenges, looking for innovative solutions and lateral thinking to solve complex software development problems.",
     },
     {
       title: "Self-learning and autonomy",
-      text: "I research and apply technical solutions without constant supervision.",
+      text: "Ability to learn new technologies and frameworks independently, with initiative to research and apply technical solutions without constant supervision.",
     },
     {
       title: "Teamwork and communication",
-      text: "I work well in teams and explain technical ideas clearly.",
+      text: "Ability to collaborate effectively in multidisciplinary teams, communicate technical ideas clearly and listen actively to others' contributions.",
     },
   ],
 };

@@ -5,7 +5,6 @@ lang: en
 title: Salamanca abierta
 description: A browser exploration game set in the real Salamanca, built from OpenStreetMap data and modelled procedurally in 3D.
 tagline: Walk, drive and complete missions around Salamanca without installing anything or creating an account.
-demo: https://davidperezvelasco.github.io/salamanca-abierta-demo/
 image: /projects/salamanca-abierta/plaza-mayor-1280.webp
 imageAlt: The Plaza Mayor of Salamanca in 3D with a car in the foreground and the objective, time and speed HUD
 thumb: /projects/salamanca-abierta/thumb.png
@@ -55,7 +54,7 @@ Salamanca abierta is a browser exploration game set in the real city of Salamanc
 
 ## How to play
 
-The public demo is at [davidperezvelasco.github.io/salamanca-abierta-demo](https://davidperezvelasco.github.io/salamanca-abierta-demo/). Open it in Chrome, Edge, Firefox or Safari with WebGL and press Play. It loads about 1.1 MB of map data upfront and fills in the rest of the city while you play.
+The game is not published as a public demo. It runs locally with `npm run dev` or from the static build; open it in Chrome, Edge, Firefox or Safari with WebGL and press Play. It loads about 1.1 MB of map data upfront and fills in the rest of the city while you play.
 
 On foot, move with W, A, S and D, drag the mouse to look around and hold Shift to run. Press E to get in or out of the car, drive with W, A, S and D and brake with Space. M opens the map; Escape opens pause and settings. On touch screens a pad and buttons appear to switch between car and on foot, open the map and pause.
 
@@ -80,6 +79,6 @@ Plus: 240 unit and integration tests pass (1 skipped because of Rapier on Node),
 
 ## Limits and availability
 
-It has not been measured on integrated graphics or a physical phone: software rendering is a pessimistic bound and drops to about 19 FPS on desktop and 35 on mobile at low quality; on the GTX 1660 SUPER it holds 60 FPS. All five mission routes are covered by unit tests with A* over real data, but the E2E test covers starting, saving and restoring one mission, not a full in-browser traversal of the new routes.
+It is not published: it has been tested locally. It has not been measured on integrated graphics or a physical phone: software rendering is a pessimistic bound and drops to about 19 FPS on desktop and 35 on mobile at low quality; on the GTX 1660 SUPER it holds 60 FPS. All five mission routes are covered by unit tests with A* over real data, but the E2E test covers starting, saving and restoring one mission, not a full in-browser traversal of the new routes.
 
 Traffic and pedestrians are generated from the initial tiles (the central area); later tiles bring buildings, streets, collision and map data, but no new agents. The river channel is synthetic and tuned to pass under the Roman Bridge; other OpenStreetMap roads or bridges cross it as flat ribbons. 748 buildings still have an estimated height and 6 OSM buildings are hidden under the four landmarks with excluded footprints. Automated accessibility reports 0 violations, with 2 incomplete contrast warnings over the canvas that need a manual check; it has not been tested with a real screen reader.
