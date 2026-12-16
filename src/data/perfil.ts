@@ -35,12 +35,14 @@ export const skillGroups: SkillGroup[] = [
         "Agentes de IA para programar",
         "Ingesta y calidad de datos",
         "Desarrollo web full-stack",
+        "Blockchain y seguridad",
       ],
       en: [
         "Semantic search and evaluation",
         "AI agents for coding",
         "Data ingestion and quality",
         "Full-stack web development",
+        "Blockchain and security",
       ],
     },
   },
@@ -51,6 +53,10 @@ export const personalSkills: Record<Locale, { title: string; text: string }[]> =
     {
       title: "Adaptación y aprendizaje rápido",
       text: "Me adapto a nuevos entornos y tecnologías y los aplico en proyectos prácticos.",
+    },
+    {
+      title: "Mentalidad creativa e innovadora",
+      text: "Enfoque creativo y pensamiento lateral para resolver problemas de desarrollo de software.",
     },
     {
       title: "Autoaprendizaje y autonomía",
@@ -65,6 +71,10 @@ export const personalSkills: Record<Locale, { title: string; text: string }[]> =
     {
       title: "Adaptability and fast learning",
       text: "I adapt to new environments and technologies and apply them in practical projects.",
+    },
+    {
+      title: "Creative and innovative mindset",
+      text: "Creative approach and lateral thinking to solve software development problems.",
     },
     {
       title: "Self-learning and autonomy",
